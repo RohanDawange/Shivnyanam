@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Shivnyanam — Certificate of Swarajya Knowledge</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Philosopher:ital,wght@0,400;0,700;1,400&family=Mukta:wght@300;400;600;700;800&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════════
+   ROOT & RESET
+══════════════════════════════════════════ */
+:root {
+  --saffron: #FF6B00;
+  --saffron-light: #FF8C38;
+  --saffron-pale: #FF6B0018;
+  --gold: #D4AF37;
+  --gold-light: #F5D370;
+  --gold-pale: #D4AF3712;
+  --gold-mid: #B8960C;
+  --dark: #0A0704;
+  --dark-2: #100B03;
+  --dark-3: #1A1006;
+  --dark-4: #26180A;
+  --dark-5: #32200E;
+  --dark-6: #3E2812;
+  --cream: #F5EDD5;
+  --cream-dim: #C8B98A;
+  --cream-pale: #F5EDD508;
+  --text: #E8D5B0;
+  --text-dim: #9A8050;
+  --border: #3A2810;
+  --border-gold: #D4AF3730;
+  --border-gold-bright: #D4AF3760;
+  --cert-bg: #0E0A04;
+  --cert-border: #B8960C;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  font-family:'Philosopher',serif;
+  background:var(--dark);
+  color:var(--text);
+  overflow-x:hidden;
+  min-height:100vh;
+}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--dark-2)}
+::-webkit-scrollbar-thumb{background:var(--saffron);border-radius:3px}
+
+/* ══════════════════════════════════════════
+   GLOBAL UTILITIES
+══════════════════════════════════════════ */
+.hidden{display:none!important}
+.gold{color:var(--gold)}
+.saffron{color:var(--saffron)}
+.center{text-align:center}
+
+/* ══════════════════════════════════════════
+   PAGE HEADER
+══════════════════════════════════════════ */
+.page-header{
+  background:linear-gradient(180deg,var(--dark-2) 0%,var(--dark-3) 100%);
+  border-bottom:1px solid var(--border-gold);
+  padding:1.2rem 2rem;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:1rem;
+  position:sticky;top:0;z-index:100;
+  backdrop-filter:blur(12px);
+}
+.header-logo{
+  font-family:'Cinzel Decorative',serif;
+  font-size:1.3rem;
+  font-weight:900;
+  background:linear-gradient(135deg,var(--saffron),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  letter-spacing:2px;
+}
+.header-logo span{
+  display:block;font-family:'Cinzel',serif;
+  font-size:0.6rem;letter-spacing:5px;
+  color:var(--text-dim);-webkit-text-fill-color:var(--text-dim);
+}
+.header-back{
+  padding:7px 18px;
+  font-family:'Cinzel',serif;font-size:0.7rem;letter-spacing:2px;
+  text-transform:uppercase;
+  background:transparent;border:1px solid var(--border-gold-bright);
+  color:var(--cream-dim);cursor:pointer;transition:all .3s;
+  text-decoration:none;display:inline-flex;align-items:center;gap:6px;
+}
+.header-back:hover{border-color:var(--saffron);color:var(--saffron)}
+
+/* ══════════════════════════════════════════
+   HERO BANNER
+══════════════════════════════════════════ */
+.cert-hero{
+  position:relative;overflow:hidden;
+  padding:4rem 2rem;text-align:center;
+  background:radial-gradient(ellipse at 50% 0%,#3A1A00 0%,transparent 70%),var(--dark-2);
+}
+.cert-hero-glow{
+  position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 50%,rgba(255,107,0,.08) 0%,transparent 70%);
+  animation:heroGlow 4s ease-in-out infinite;
+}
+@keyframes heroGlow{0%,100%{opacity:.5}50%{opacity:1}}
+.cert-hero-pattern{
+  position:absolute;inset:0;
+  background-image:
+    repeating-linear-gradient(45deg,transparent,transparent 60px,rgba(212,175,55,.02) 60px,rgba(212,175,55,.02) 61px),
+    repeating-linear-gradient(-45deg,transparent,transparent 60px,rgba(255,107,0,.015) 60px,rgba(255,107,0,.015) 61px);
+}
+.cert-hero-content{position:relative;z-index:2}
+.cert-hero-tag{
+  font-family:'Cinzel',serif;font-size:.7rem;letter-spacing:5px;
+  color:var(--saffron);text-transform:uppercase;display:block;margin-bottom:.8rem;
+}
+.cert-hero-title{
+  font-family:'Cinzel Decorative',serif;
+  font-size:clamp(1.8rem,5vw,3.5rem);
+  font-weight:900;
+  background:linear-gradient(180deg,#fff 0%,var(--gold-light) 50%,var(--saffron) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  line-height:1.15;margin-bottom:.5rem;
+}
+.cert-hero-sub{
+  font-family:'Cinzel',serif;font-size:clamp(.75rem,2vw,1rem);
+  letter-spacing:3px;color:var(--text-dim);margin-bottom:1.5rem;
+}
+.cert-hero-desc{
+  font-size:clamp(.9rem,2vw,1.05rem);color:var(--text-dim);
+  max-width:560px;margin:0 auto;line-height:1.8;
+}
+
+/* ══════════════════════════════════════════
+   SECTION DIVIDER
+══════════════════════════════════════════ */
+.divider{
+  display:flex;align-items:center;justify-content:center;
+  gap:1rem;margin:2rem auto;max-width:400px;
+}
+.divider::before,.divider::after{
+  content:'';flex:1;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold));
+}
+.divider::after{background:linear-gradient(90deg,var(--gold),transparent)}
+.divider-sym{color:var(--gold);font-size:1.1rem}
+
+/* ══════════════════════════════════════════
+   STEP TABS
+══════════════════════════════════════════ */
+.steps-container{
+  max-width:900px;margin:0 auto;
+  padding:3rem 1.5rem;
+}
+.steps-nav{
+  display:flex;gap:0;margin-bottom:3rem;
+  border:1px solid var(--border-gold);
+  overflow:hidden;
+  border-radius:2px;
+}
+.step-btn{
+  flex:1;padding:1rem .5rem;
+  background:var(--dark-3);
+  border:none;border-right:1px solid var(--border-gold);
+  color:var(--text-dim);cursor:pointer;
+  transition:all .3s;
+  display:flex;flex-direction:column;align-items:center;gap:.3rem;
+  position:relative;
+}
+.step-btn:last-child{border-right:none}
+.step-btn.active{background:linear-gradient(135deg,var(--dark-4),var(--dark-5));color:var(--gold)}
+.step-btn.done{background:var(--dark-4)}
+.step-btn.active::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;
+  height:2px;background:linear-gradient(90deg,var(--saffron),var(--gold));
+}
+.step-num{
+  font-family:'Cinzel Decorative',serif;font-size:1.1rem;font-weight:900;
+  color:inherit;line-height:1;
+}
+.step-btn.done .step-num{color:var(--saffron)}
+.step-label{
+  font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:2px;
+  text-transform:uppercase;color:inherit;
+}
+.step-check{
+  position:absolute;top:6px;right:8px;
+  font-size:.7rem;color:var(--saffron);
+}
+
+/* ══════════════════════════════════════════
+   STEP PANELS
+══════════════════════════════════════════ */
+.step-panel{display:none}
+.step-panel.active{display:block;animation:fadeIn .4s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* ══════════════════════════════════════════
+   STEP 1 — USER DETAILS
+══════════════════════════════════════════ */
+.form-card{
+  background:var(--dark-3);
+  border:1px solid var(--border-gold);
+  padding:2.5rem;
+  margin-bottom:2rem;
+}
+.form-card-title{
+  font-family:'Cinzel',serif;font-size:.75rem;letter-spacing:3px;
+  text-transform:uppercase;color:var(--saffron);
+  margin-bottom:1.5rem;
+  display:flex;align-items:center;gap:.8rem;
+}
+.form-card-title::after{
+  content:'';flex:1;height:1px;
+  background:linear-gradient(90deg,var(--saffron),transparent);
+}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.form-group{display:flex;flex-direction:column;gap:.4rem}
+.form-group.full{grid-column:1/-1}
+.form-label{
+  font-family:'Cinzel',serif;font-size:.62rem;letter-spacing:2px;
+  text-transform:uppercase;color:var(--text-dim);
+}
+.form-input,.form-select,.form-textarea{
+  padding:12px 16px;
+  background:var(--dark-4);
+  border:1px solid var(--border-gold);
+  color:var(--text);
+  font-family:'Philosopher',serif;font-size:.95rem;
+  outline:none;transition:border-color .3s,box-shadow .3s;
+  width:100%;
+  -webkit-appearance:none;
+}
+.form-input:focus,.form-select:focus,.form-textarea:focus{
+  border-color:var(--saffron);
+  box-shadow:0 0 0 2px var(--saffron-pale);
+}
+.form-input::placeholder{color:var(--text-dim)}
+.form-select{cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23D4AF37' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+.form-select option{background:var(--dark-4);color:var(--text)}
+.form-textarea{resize:vertical;min-height:80px}
+
+/* Achievement badges picker */
+.badge-picker{
+  display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.4rem;
+}
+.badge-opt{
+  padding:6px 14px;
+  background:var(--dark-4);
+  border:1px solid var(--border);
+  color:var(--text-dim);
+  font-family:'Cinzel',serif;font-size:.62rem;letter-spacing:1px;
+  text-transform:uppercase;cursor:pointer;
+  transition:all .25s;user-select:none;
+}
+.badge-opt:hover{border-color:var(--gold);color:var(--gold)}
+.badge-opt.selected{
+  background:rgba(212,175,55,.15);
+  border-color:var(--gold);color:var(--gold);
+}
+
+/* Score display */
+.score-picker{
+  display:flex;flex-direction:column;gap:.8rem;
+}
+.score-slider{
+  -webkit-appearance:none;appearance:none;
+  width:100%;height:4px;
+  background:var(--dark-4);
+  outline:none;border-radius:2px;
+}
+.score-slider::-webkit-slider-thumb{
+  -webkit-appearance:none;
+  width:20px;height:20px;
+  background:linear-gradient(135deg,var(--saffron),var(--gold));
+  border-radius:50%;cursor:pointer;
+  box-shadow:0 0 10px var(--saffron-pale);
+}
+.score-display{
+  display:flex;justify-content:space-between;align-items:center;
+}
+.score-num{
+  font-family:'Cinzel Decorative',serif;font-size:2rem;
+  color:var(--saffron);line-height:1;
+}
+.score-label{font-family:'Cinzel',serif;font-size:.62rem;letter-spacing:2px;color:var(--text-dim);text-transform:uppercase}
+.score-grade{
+  padding:5px 14px;
+  font-family:'Cinzel',serif;font-size:.7rem;letter-spacing:2px;
+  text-transform:uppercase;border-radius:2px;
+}
+
+/* Theme picker */
+.theme-picker{display:flex;gap:1rem;flex-wrap:wrap}
+.theme-opt{
+  flex:1;min-width:120px;
+  padding:1rem .8rem;
+  border:2px solid var(--border);
+  cursor:pointer;transition:all .3s;text-align:center;
+  position:relative;overflow:hidden;
+}
+.theme-opt:hover{border-color:var(--gold)}
+.theme-opt.selected{border-color:var(--saffron)}
+.theme-opt.selected::after{
+  content:'✓';position:absolute;top:6px;right:8px;
+  font-size:.75rem;color:var(--saffron);
+}
+.theme-preview{
+  height:50px;border-radius:2px;margin-bottom:.6rem;
+}
+.theme-name{
+  font-family:'Cinzel',serif;font-size:.65rem;letter-spacing:1px;
+  text-transform:uppercase;color:var(--text-dim);
+}
+.theme-opt.selected .theme-name{color:var(--saffron)}
+
+/* ══════════════════════════════════════════
+   STEP 2 — CERTIFICATE PREVIEW
+══════════════════════════════════════════ */
+.cert-preview-area{
+  display:flex;flex-direction:column;align-items:center;
+  gap:2rem;
+}
+.cert-wrapper{
+  width:100%;max-width:800px;
+  position:relative;
+}
+.cert-canvas-container{
+  width:100%;
+  box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px var(--border-gold);
+  position:relative;overflow:hidden;
+}
+/* The actual certificate */
+canvas#certCanvas{
+  display:block;width:100%;height:auto;
+}
+
+/* Controls below preview */
+.cert-controls{
+  display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;
+  width:100%;max-width:800px;
+}
+.cert-ctrl-btn{
+  flex:1;min-width:140px;
+  padding:13px 20px;
+  font-family:'Cinzel',serif;font-size:.72rem;letter-spacing:2px;
+  text-transform:uppercase;
+  cursor:pointer;transition:all .3s;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  border:none;
+}
+.btn-download{
+  background:linear-gradient(135deg,var(--saffron),var(--saffron-light));
+  color:#fff;
+  box-shadow:0 4px 20px rgba(255,107,0,.3);
+  clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);
+}
+.btn-download:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(255,107,0,.4)}
+.btn-share{
+  background:transparent;
+  color:var(--gold);border:1px solid var(--gold);
+  clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);
+}
+.btn-share:hover{background:var(--gold-pale);transform:translateY(-2px)}
+.btn-regenerate{
+  background:var(--dark-4);
+  color:var(--text-dim);border:1px solid var(--border-gold);
+}
+.btn-regenerate:hover{color:var(--cream);border-color:var(--cream-dim)}
+
+/* Share panel */
+.share-panel{
+  width:100%;max-width:800px;
+  background:var(--dark-3);
+  border:1px solid var(--border-gold);
+  padding:1.5rem;
+  display:none;
+}
+.share-panel.open{display:block;animation:fadeIn .3s ease}
+.share-title{
+  font-family:'Cinzel',serif;font-size:.7rem;letter-spacing:3px;
+  text-transform:uppercase;color:var(--saffron);margin-bottom:1rem;
+}
+.share-link-row{display:flex;gap:.5rem}
+.share-link-input{
+  flex:1;padding:10px 14px;
+  background:var(--dark-4);border:1px solid var(--border-gold);
+  color:var(--text-dim);font-size:.8rem;font-family:'Philosopher',serif;
+  outline:none;
+}
+.share-copy-btn{
+  padding:10px 16px;background:var(--saffron);border:none;
+  color:#fff;cursor:pointer;font-family:'Cinzel',serif;
+  font-size:.65rem;letter-spacing:1px;text-transform:uppercase;
+  transition:background .3s;
+}
+.share-copy-btn:hover{background:var(--saffron-light)}
+.share-icons{display:flex;gap:.8rem;margin-top:1rem;flex-wrap:wrap}
+.share-icon{
+  padding:8px 16px;background:var(--dark-4);
+  border:1px solid var(--border-gold);
+  color:var(--text-dim);font-family:'Cinzel',serif;
+  font-size:.65rem;letter-spacing:1px;text-transform:uppercase;
+  cursor:pointer;transition:all .3s;
+  display:flex;align-items:center;gap:.5rem;
+}
+.share-icon:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ══════════════════════════════════════════
+   STEP 3 — ACHIEVEMENTS / LEADERBOARD
+══════════════════════════════════════════ */
+.achievements-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+  gap:1.2rem;margin-bottom:2rem;
+}
+.achievement-card{
+  background:var(--dark-3);border:1px solid var(--border-gold);
+  padding:1.5rem;text-align:center;
+  position:relative;overflow:hidden;transition:all .3s;
+  cursor:pointer;
+}
+.achievement-card.unlocked{border-color:var(--gold)}
+.achievement-card.unlocked::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--saffron),var(--gold));
+}
+.achievement-card.locked{opacity:.5;filter:grayscale(.6)}
+.ach-icon{font-size:2.5rem;margin-bottom:.8rem;display:block}
+.ach-name{
+  font-family:'Cinzel',serif;font-size:.8rem;font-weight:700;
+  color:var(--cream);margin-bottom:.3rem;
+}
+.ach-desc{font-size:.78rem;color:var(--text-dim);line-height:1.6}
+.ach-badge{
+  position:absolute;top:8px;right:8px;
+  font-size:.55rem;font-family:'Cinzel',serif;
+  letter-spacing:1px;text-transform:uppercase;
+  padding:2px 7px;border-radius:2px;
+}
+.ach-badge.gold{background:rgba(212,175,55,.2);color:var(--gold);border:1px solid var(--gold)}
+.ach-badge.locked-badge{background:rgba(100,100,100,.2);color:#666;border:1px solid #444}
+
+/* ══════════════════════════════════════════
+   LEADERBOARD
+══════════════════════════════════════════ */
+.lb-section{
+  background:var(--dark-3);border:1px solid var(--border-gold);
+  overflow:hidden;
+}
+.lb-header-bar{
+  padding:1rem 1.5rem;
+  background:linear-gradient(90deg,var(--dark-4),var(--dark-5));
+  border-bottom:1px solid var(--border-gold);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.lb-title{
+  font-family:'Cinzel',serif;font-size:.75rem;letter-spacing:3px;
+  color:var(--gold);text-transform:uppercase;
+}
+.lb-tabs{display:flex;gap:.5rem}
+.lb-tab{
+  padding:4px 12px;font-family:'Cinzel',serif;
+  font-size:.6rem;letter-spacing:1px;text-transform:uppercase;
+  background:var(--dark-4);border:1px solid var(--border);
+  color:var(--text-dim);cursor:pointer;transition:all .25s;
+}
+.lb-tab.active{background:var(--saffron);color:#fff;border-color:var(--saffron)}
+.lb-row{
+  padding:1rem 1.5rem;display:flex;align-items:center;gap:1.2rem;
+  border-bottom:1px solid var(--border);transition:background .2s;
+  cursor:pointer;
+}
+.lb-row:hover{background:var(--dark-4)}
+.lb-row:last-child{border-bottom:none}
+.lb-pos{
+  font-family:'Cinzel Decorative',serif;font-size:1.2rem;
+  font-weight:700;width:32px;text-align:center;flex-shrink:0;
+}
+.lb-pos.p1{color:var(--gold)}
+.lb-pos.p2{color:var(--cream-dim)}
+.lb-pos.p3{color:#CD7F32}
+.lb-pos.px{color:var(--text-dim)}
+.lb-trophy{font-size:1.1rem;flex-shrink:0}
+.lb-info{flex:1;min-width:0}
+.lb-name{
+  font-family:'Cinzel',serif;font-size:.88rem;color:var(--cream);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.lb-detail{font-size:.75rem;color:var(--text-dim);margin-top:.15rem}
+.lb-score-area{text-align:right;flex-shrink:0}
+.lb-score{
+  font-family:'Cinzel Decorative',serif;font-size:1.1rem;
+  color:var(--saffron);display:block;
+}
+.lb-cert-badge{
+  font-size:.55rem;font-family:'Cinzel',serif;letter-spacing:1px;
+  padding:2px 8px;border:1px solid var(--gold);
+  color:var(--gold);text-transform:uppercase;
+  display:inline-block;margin-top:.2rem;
+}
+
+/* ══════════════════════════════════════════
+   NEXT/PREV BUTTONS
+══════════════════════════════════════════ */
+.nav-btns{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-top:2.5rem;flex-wrap:wrap;gap:1rem;
+}
+.btn-prev,.btn-next{
+  padding:13px 28px;font-family:'Cinzel',serif;
+  font-size:.75rem;letter-spacing:2px;text-transform:uppercase;
+  border:none;cursor:pointer;transition:all .3s;
+  display:flex;align-items:center;gap:8px;
+}
+.btn-prev{
+  background:var(--dark-4);color:var(--text-dim);
+  border:1px solid var(--border-gold);
+}
+.btn-prev:hover{color:var(--cream);border-color:var(--cream-dim)}
+.btn-next{
+  background:linear-gradient(135deg,var(--saffron),var(--saffron-light));
+  color:#fff;
+  clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);
+  box-shadow:0 4px 20px rgba(255,107,0,.25);
+}
+.btn-next:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(255,107,0,.4)}
+.btn-next:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+
+/* ══════════════════════════════════════════
+   NOTIFICATION TOAST
+══════════════════════════════════════════ */
+.toast{
+  position:fixed;bottom:2rem;right:2rem;
+  background:var(--dark-3);border:1px solid var(--gold);
+  padding:.9rem 1.4rem;z-index:9999;
+  transform:translateX(130%);transition:transform .4s cubic-bezier(.34,1.56,.64,1);
+  max-width:320px;box-shadow:0 8px 30px rgba(0,0,0,.5);
+}
+.toast.show{transform:translateX(0)}
+.toast-title{
+  font-family:'Cinzel',serif;font-size:.8rem;
+  color:var(--gold);margin-bottom:.25rem;
+}
+.toast-text{font-size:.78rem;color:var(--text-dim);line-height:1.5}
+
+/* ══════════════════════════════════════════
+   MOBILE RESPONSIVE
+══════════════════════════════════════════ */
+@media(max-width:768px){
+  .page-header{padding:1rem}
+  .form-grid{grid-template-columns:1fr}
+  .form-group.full{grid-column:1}
+  .form-card{padding:1.5rem}
+  .steps-container{padding:2rem 1rem}
+  .step-label{display:none}
+  .cert-controls{gap:.6rem}
+  .cert-ctrl-btn{min-width:120px;font-size:.65rem;padding:11px 14px}
+  .theme-picker{flex-wrap:wrap}
+  .theme-opt{min-width:calc(50% - .5rem);flex:none}
+  .cert-hero{padding:2.5rem 1.2rem}
+  .achievements-grid{grid-template-columns:1fr 1fr}
+  .toast{right:1rem;bottom:1rem;max-width:calc(100vw - 2rem)}
+}
+@media(max-width:480px){
+  .step-btn{padding:.8rem .3rem}
+  .steps-nav{overflow-x:auto}
+  .badge-picker{gap:.4rem}
+  .badge-opt{font-size:.58rem;padding:5px 10px}
+  .theme-opt{min-width:100%;flex:none}
+  .achievements-grid{grid-template-columns:1fr}
+  .cert-ctrl-btn{flex:none;width:100%}
+  .lb-row{padding:.8rem 1rem;gap:.8rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ PAGE HEADER ══ -->
+<header class="page-header">
+  <div class="header-logo">
+    Shivnyanam
+    <span>शिवज्ञानम् · Certificate System</span>
+  </div>
+  <a class="header-back" href="shivnyanam.html">← Back to Main Site</a>
+</header>
+
+<!-- ══ HERO BANNER ══ -->
+<section class="cert-hero">
+  <div class="cert-hero-glow"></div>
+  <div class="cert-hero-pattern"></div>
+  <div class="cert-hero-content">
+    <span class="cert-hero-tag">🏆 Certificate of Achievement</span>
+    <h1 class="cert-hero-title">Earn Your<br>Swarajya Certificate</h1>
+    <p class="cert-hero-sub">शिवज्ञानम् · Certificate of Swarajya Knowledge</p>
+    <p class="cert-hero-desc">Complete quizzes, earn achievements, and receive an official Shivnyanam certificate to honor your dedication to the history of Chhatrapati Shivaji Maharaj and the Maratha Empire.</p>
+    <div class="divider"><span class="divider-sym">☸</span></div>
+  </div>
+</section>
+
+<!-- ══ MAIN STEPS ══ -->
+<main class="steps-container">
+
+  <!-- STEP NAV -->
+  <div class="steps-nav">
+    <button class="step-btn active" id="sBtn1" onclick="goStep(1)">
+      <span class="step-num">01</span>
+      <span class="step-label">Your Details</span>
+    </button>
+    <button class="step-btn" id="sBtn2" onclick="goStep(2)">
+      <span class="step-num">02</span>
+      <span class="step-label">Certificate</span>
+    </button>
+    <button class="step-btn" id="sBtn3" onclick="goStep(3)">
+      <span class="step-num">03</span>
+      <span class="step-label">Achievements</span>
+    </button>
+  </div>
+
+  <!-- ══ STEP 1: DETAILS ══ -->
+  <div class="step-panel active" id="step1">
+
+    <!-- Personal Info -->
+    <div class="form-card">
+      <div class="form-card-title">Personal Information</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label">Full Name *</label>
+          <input class="form-input" id="iName" type="text" placeholder="e.g. Arjun Bhosale" oninput="liveUpdate()">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Marathi Name (Optional)</label>
+          <input class="form-input" id="iNameM" type="text" placeholder="e.g. अर्जुन भोसले" oninput="liveUpdate()">
+        </div>
+        <div class="form-group full">
+          <label class="form-label">Title / Honorific</label>
+          <select class="form-select" id="iTitle" onchange="liveUpdate()">
+            <option value="">No Title</option>
+            <option value="Shri">Shri</option>
+            <option value="Smt.">Smt.</option>
+            <option value="Ku.">Ku.</option>
+            <option value="Dr.">Dr.</option>
+            <option value="Prof.">Prof.</option>
+            <option value="Adv.">Adv.</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quiz Score -->
+    <div class="form-card">
+      <div class="form-card-title">Quiz Score & Level</div>
+      <div class="score-picker">
+        <div class="score-display">
+          <div>
+            <div class="score-num" id="scoreNum">700</div>
+            <div class="score-label">out of 1000 points</div>
+          </div>
+          <div id="scoreGrade" class="score-grade">—</div>
+        </div>
+        <input class="score-slider" id="scoreSlider" type="range" min="0" max="1000" value="700" step="50" oninput="updateScore()">
+        <div style="display:flex;justify-content:space-between;font-family:'Cinzel',serif;font-size:.6rem;color:var(--text-dim);letter-spacing:1px;">
+          <span>0</span><span>Beginner</span><span>Scholar</span><span>Master</span><span>1000</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Achievement Badges -->
+    <div class="form-card">
+      <div class="form-card-title">Achievements Earned</div>
+      <div class="badge-picker" id="badgePicker">
+        <div class="badge-opt selected" data-badge="Fort Explorer" onclick="toggleBadge(this)">🏰 Fort Explorer</div>
+        <div class="badge-opt" data-badge="Battle Historian" onclick="toggleBadge(this)">⚔ Battle Historian</div>
+        <div class="badge-opt" data-badge="Warrior Scholar" onclick="toggleBadge(this)">🛡 Warrior Scholar</div>
+        <div class="badge-opt" data-badge="Swarajya Master" onclick="toggleBadge(this)">👑 Swarajya Master</div>
+        <div class="badge-opt" data-badge="Quiz Champion" onclick="toggleBadge(this)">🏆 Quiz Champion</div>
+        <div class="badge-opt selected" data-badge="History Keeper" onclick="toggleBadge(this)">📜 History Keeper</div>
+        <div class="badge-opt" data-badge="Naval Pioneer" onclick="toggleBadge(this)">⚓ Naval Pioneer</div>
+        <div class="badge-opt" data-badge="Maratha Spirit" onclick="toggleBadge(this)">🚩 Maratha Spirit</div>
+      </div>
+    </div>
+
+    <!-- Certificate Theme -->
+    <div class="form-card">
+      <div class="form-card-title">Certificate Theme</div>
+      <div class="theme-picker" id="themePicker">
+        <div class="theme-opt selected" data-theme="royal" onclick="selectTheme(this)">
+          <div class="theme-preview" style="background:linear-gradient(135deg,#1A0D00,#3A2010,#1A0D00);border:1px solid #D4AF37"></div>
+          <div class="theme-name">Royal Dark</div>
+        </div>
+        <div class="theme-opt" data-theme="saffron" onclick="selectTheme(this)">
+          <div class="theme-preview" style="background:linear-gradient(135deg,#FF6B00,#FF8C38,#D4AF37)"></div>
+          <div class="theme-name">Bhagwa Saffron</div>
+        </div>
+        <div class="theme-opt" data-theme="gold" onclick="selectTheme(this)">
+          <div class="theme-preview" style="background:linear-gradient(135deg,#2A1800,#4A3010);border:2px solid #D4AF37"></div>
+          <div class="theme-name">Pure Gold</div>
+        </div>
+        <div class="theme-opt" data-theme="maratha" onclick="selectTheme(this)">
+          <div class="theme-preview" style="background:linear-gradient(135deg,#8B1A1A,#3A1A00,#1A2A3A)"></div>
+          <div class="theme-name">Maratha Flag</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Certificate Type -->
+    <div class="form-card">
+      <div class="form-card-title">Certificate Type</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label">Certificate Category</label>
+          <select class="form-select" id="iCertType" onchange="liveUpdate()">
+            <option value="Knowledge">Certificate of Swarajya Knowledge</option>
+            <option value="Excellence">Certificate of Academic Excellence</option>
+            <option value="Completion">Certificate of Course Completion</option>
+            <option value="Mastery">Certificate of Historical Mastery</option>
+            <option value="Participation">Certificate of Participation</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Issuing Date</label>
+          <input class="form-input" id="iDate" type="date" onchange="liveUpdate()">
+        </div>
+        <div class="form-group full">
+          <label class="form-label">Special Note (Optional)</label>
+          <textarea class="form-textarea" id="iNote" placeholder="e.g. For outstanding dedication to the study of Maratha history..." oninput="liveUpdate()"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-btns">
+      <div></div>
+      <button class="btn-next" onclick="goStep(2)" id="btnNext1">
+        Preview Certificate <span>→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ══ STEP 2: PREVIEW ══ -->
+  <div class="step-panel" id="step2">
+    <div class="cert-preview-area">
+      <div class="cert-wrapper">
+        <div class="cert-canvas-container">
+          <canvas id="certCanvas" width="1000" height="707"></canvas>
+        </div>
+      </div>
+
+      <div class="cert-controls">
+        <button class="cert-ctrl-btn btn-regenerate" onclick="renderCert()">↻ Refresh</button>
+        <button class="cert-ctrl-btn btn-share" onclick="toggleShare()">⬆ Share Certificate</button>
+        <button class="cert-ctrl-btn btn-download" onclick="downloadCert()">⬇ Download PNG</button>
+      </div>
+
+      <div class="share-panel" id="sharePanel">
+        <div class="share-title">Share Your Certificate</div>
+        <div class="share-link-row">
+          <input class="share-link-input" id="shareLink" value="https://shivnyanam.in/cert/ABC123" readonly>
+          <button class="share-copy-btn" onclick="copyLink()">Copy</button>
+        </div>
+        <div class="share-icons">
+          <div class="share-icon" onclick="toast('Sharing to WhatsApp...')">📱 WhatsApp</div>
+          <div class="share-icon" onclick="toast('Sharing to Twitter...')">🐦 Twitter</div>
+          <div class="share-icon" onclick="toast('Sharing to Facebook...')">📘 Facebook</div>
+          <div class="share-icon" onclick="toast('Sharing to Instagram...')">📸 Instagram</div>
+          <div class="share-icon" onclick="toast('Sharing to LinkedIn...')">💼 LinkedIn</div>
+          <div class="share-icon" onclick="downloadCert()">💾 Save Image</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-btns">
+      <button class="btn-prev" onclick="goStep(1)">← Edit Details</button>
+      <button class="btn-next" onclick="goStep(3)">View Achievements →</button>
+    </div>
+  </div>
+
+  <!-- ══ STEP 3: ACHIEVEMENTS ══ -->
+  <div class="step-panel" id="step3">
+
+    <div class="achievements-grid" id="achievementsGrid"></div>
+
+    <!-- Leaderboard -->
+    <div class="lb-section">
+      <div class="lb-header-bar">
+        <div class="lb-title">🏆 Shivnyanam Leaderboard</div>
+        <div class="lb-tabs">
+          <button class="lb-tab active" onclick="switchLbTab(this,'all')">All Time</button>
+          <button class="lb-tab" onclick="switchLbTab(this,'month')">This Month</button>
+          <button class="lb-tab" onclick="switchLbTab(this,'week')">This Week</button>
+        </div>
+      </div>
+      <div id="lbRows"></div>
+    </div>
+
+    <div class="nav-btns">
+      <button class="btn-prev" onclick="goStep(2)">← Back to Certificate</button>
+      <button class="btn-next" onclick="downloadCert();toast('Certificate downloaded! Jay Shivaji! 🏆')">
+        🏆 Download Certificate
+      </button>
+    </div>
+  </div>
+
+</main>
+
+<!-- TOAST -->
+<div class="toast" id="toastEl">
+  <div class="toast-title" id="toastTitle">Jay Shivaji!</div>
+  <div class="toast-text" id="toastText"></div>
+</div>
+
+<script>
+/* ════════════════════════════════
+   STATE
+════════════════════════════════ */
+let currentStep = 1;
+let selectedTheme = 'royal';
+let certData = {
+  name: '', nameM: '', title: '',
+  score: 700, certType: 'Knowledge',
+  date: '', note: '', badges: ['Fort Explorer','History Keeper']
+};
+
+/* ════════════════════════════════
+   THEMES
+════════════════════════════════ */
+const THEMES = {
+  royal: {
+    bgGrad1:'#0E0A04', bgGrad2:'#1E1206', bgGrad3:'#0E0A04',
+    borderOuter:'#D4AF37', borderInner:'#8B6914',
+    titleColor:'#D4AF37', nameColor:'#FFFFFF', textColor:'#C8B98A',
+    accentColor:'#FF6B00', sealColor:'#D4AF37',
+    patternColor:'rgba(212,175,55,0.04)',
+  },
+  saffron: {
+    bgGrad1:'#1A0600', bgGrad2:'#2E1000', bgGrad3:'#1A0600',
+    borderOuter:'#FF8C38', borderInner:'#D4AF37',
+    titleColor:'#FF8C38', nameColor:'#FFFFFF', textColor:'#FFD4A0',
+    accentColor:'#D4AF37', sealColor:'#FF6B00',
+    patternColor:'rgba(255,107,0,0.04)',
+  },
+  gold: {
+    bgGrad1:'#100800', bgGrad2:'#2A1800', bgGrad3:'#100800',
+    borderOuter:'#F5D370', borderInner:'#D4AF37',
+    titleColor:'#F5D370', nameColor:'#F5EDD5', textColor:'#C8B98A',
+    accentColor:'#FF6B00', sealColor:'#F5D370',
+    patternColor:'rgba(245,211,112,0.03)',
+  },
+  maratha: {
+    bgGrad1:'#0A0500', bgGrad2:'#1A0800', bgGrad3:'#050508',
+    borderOuter:'#D4AF37', borderInner:'#8B6914',
+    titleColor:'#FF6B00', nameColor:'#FFFFFF', textColor:'#C8B98A',
+    accentColor:'#D4AF37', sealColor:'#FF6B00',
+    patternColor:'rgba(212,175,55,0.03)',
+  }
+};
+
+/* ════════════════════════════════
+   ACHIEVEMENTS DATA
+════════════════════════════════ */
+const ACHIEVEMENTS = [
+  { icon:'🏰', name:'Fort Explorer', desc:'Visited 10+ fort pages and learned their history', unlocked:true, score:200 },
+  { icon:'⚔', name:'Battle Historian', desc:'Read all major battle accounts in detail', unlocked:false, score:300 },
+  { icon:'🛡', name:'Warrior Scholar', desc:'Completed profiles of all 25 warriors', unlocked:false, score:400 },
+  { icon:'👑', name:'Swarajya Master', desc:'Scored 900+ in the Swarajya Master Quiz', unlocked:false, score:500 },
+  { icon:'🏆', name:'Quiz Champion', desc:'Ranked in the Top 10 leaderboard', unlocked:false, score:600 },
+  { icon:'📜', name:'History Keeper', desc:'Contributed to 5+ fort descriptions', unlocked:true, score:150 },
+  { icon:'⚓', name:'Naval Pioneer', desc:'Completed the Maratha Navy module', unlocked:false, score:250 },
+  { icon:'🚩', name:'Maratha Spirit', desc:'Shared 3 certificates on social media', unlocked:false, score:100 },
+  { icon:'📸', name:'Fort Photographer', desc:'Uploaded 5+ approved fort photos', unlocked:true, score:200 },
+  { icon:'🎯', name:'Perfect Score', desc:'Scored 1000/1000 in any quiz round', unlocked:false, score:750 },
+  { icon:'🌟', name:'Community Hero', desc:'Helped 10 users in the discussion forum', unlocked:false, score:350 },
+  { icon:'🗺', name:'Map Explorer', desc:'Located all forts on the Swarajya map', unlocked:true, score:180 },
+];
+
+const LEADERBOARD = [
+  { name:'Arjun Bhosale', detail:'Mumbai · 12 Certs', score:1850, certs:12, pos:'p1', trophy:'🥇' },
+  { name:'Priya Patil', detail:'Pune · 9 Certs', score:1720, certs:9, pos:'p2', trophy:'🥈' },
+  { name:'Saurabh Shinde', detail:'Nashik · 8 Certs', score:1650, certs:8, pos:'p3', trophy:'🥉' },
+  { name:'Meera Jadhav', detail:'Kolhapur · 6 Certs', score:1590, certs:6, pos:'px', trophy:'4' },
+  { name:'Rohit Gaikwad', detail:'Aurangabad · 5 Certs', score:1480, certs:5, pos:'px', trophy:'5' },
+  { name:'Sneha Deshmukh', detail:'Satara · 4 Certs', score:1350, certs:4, pos:'px', trophy:'6' },
+  { name:'Vishal More', detail:'Nagpur · 4 Certs', score:1200, certs:4, pos:'px', trophy:'7' },
+  { name:'Akshay Kulkarni', detail:'Thane · 3 Certs', score:980, certs:3, pos:'px', trophy:'8' },
+];
+
+/* ════════════════════════════════
+   INIT
+════════════════════════════════ */
+window.addEventListener('DOMContentLoaded', () => {
+  // Set today's date
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('iDate').value = today;
+  certData.date = today;
+  
+  updateScore();
+  renderAchievements();
+  renderLeaderboard();
+  
+  // Defer cert render
+  setTimeout(renderCert, 300);
+});
+
+/* ════════════════════════════════
+   STEP NAVIGATION
+════════════════════════════════ */
+function goStep(n) {
+  // Collect data before moving
+  collectData();
+  
+  // Hide all panels
+  document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.step-btn').forEach((b,i) => {
+    b.classList.remove('active');
+    if (i+1 < n) { b.classList.add('done'); b.querySelector('.step-num').textContent = '✓'; }
+    else { b.classList.remove('done'); b.querySelector('.step-num').textContent = String(i+1).padStart(2,'0'); }
+  });
+  
+  document.getElementById('step'+n).classList.add('active');
+  document.getElementById('sBtn'+n).classList.add('active');
+  currentStep = n;
+  
+  if (n === 2) { setTimeout(renderCert, 100); }
+  
+  window.scrollTo({top: document.querySelector('.steps-container').offsetTop - 80, behavior:'smooth'});
+}
+
+/* ════════════════════════════════
+   DATA COLLECTION
+════════════════════════════════ */
+function collectData() {
+  certData.name = document.getElementById('iName').value || 'Your Name';
+  certData.nameM = document.getElementById('iNameM').value;
+  certData.title = document.getElementById('iTitle').value;
+  certData.score = parseInt(document.getElementById('scoreSlider').value);
+  certData.certType = document.getElementById('iCertType').value;
+  certData.date = document.getElementById('iDate').value;
+  certData.note = document.getElementById('iNote').value;
+  certData.badges = Array.from(document.querySelectorAll('.badge-opt.selected')).map(b => b.dataset.badge);
+}
+
+function liveUpdate() { collectData(); }
+
+/* ════════════════════════════════
+   SCORE UPDATE
+════════════════════════════════ */
+function updateScore() {
+  const val = parseInt(document.getElementById('scoreSlider').value);
+  certData.score = val;
+  document.getElementById('scoreNum').textContent = val;
+  
+  const gradeEl = document.getElementById('scoreGrade');
+  let grade, color, bg;
+  if (val >= 900) { grade='Swarajya Master'; color='#F5D370'; bg='rgba(245,211,112,.15)'; }
+  else if (val >= 700) { grade='History Scholar'; color='#D4AF37'; bg='rgba(212,175,55,.12)'; }
+  else if (val >= 500) { grade='Maratha Learner'; color='#FF8C38'; bg='rgba(255,140,56,.12)'; }
+  else if (val >= 300) { grade='Apprentice'; color='#A0885A'; bg='rgba(160,136,90,.1)'; }
+  else { grade='Beginner'; color='#666'; bg='rgba(100,100,100,.1)'; }
+  
+  gradeEl.textContent = grade;
+  gradeEl.style.color = color;
+  gradeEl.style.background = bg;
+  gradeEl.style.border = `1px solid ${color}`;
+}
+
+/* ════════════════════════════════
+   BADGE & THEME TOGGLES
+════════════════════════════════ */
+function toggleBadge(el) {
+  el.classList.toggle('selected');
+  collectData();
+}
+
+function selectTheme(el) {
+  document.querySelectorAll('.theme-opt').forEach(t => t.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedTheme = el.dataset.theme;
+  renderCert();
+}
+
+/* ════════════════════════════════
+   CERTIFICATE RENDERER (Canvas)
+════════════════════════════════ */
+function renderCert() {
+  collectData();
+  const canvas = document.getElementById('certCanvas');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const T = THEMES[selectedTheme];
+  
+  ctx.clearRect(0,0,W,H);
+  
+  // ── Background gradient ──
+  const bg = ctx.createLinearGradient(0,0,W,H);
+  bg.addColorStop(0, T.bgGrad1);
+  bg.addColorStop(0.5, T.bgGrad2);
+  bg.addColorStop(1, T.bgGrad3);
+  ctx.fillStyle = bg;
+  ctx.fillRect(0,0,W,H);
+  
+  // ── Radial center glow ──
+  const glow = ctx.createRadialGradient(W/2,H/2,50,W/2,H/2,400);
+  glow.addColorStop(0, 'rgba(212,175,55,0.08)');
+  glow.addColorStop(1, 'transparent');
+  ctx.fillStyle = glow;
+  ctx.fillRect(0,0,W,H);
+  
+  // ── Diagonal pattern ──
+  ctx.save();
+  for(let i=-W;i<W*2;i+=40){
+    ctx.beginPath();
+    ctx.moveTo(i,0);ctx.lineTo(i+H,H);
+    ctx.strokeStyle = T.patternColor;
+    ctx.lineWidth=1;ctx.stroke();
+  }
+  ctx.restore();
+  
+  // ── Corner ornaments ──
+  drawCornerOrnament(ctx, 30, 30, T.borderOuter, false, false);
+  drawCornerOrnament(ctx, W-30, 30, T.borderOuter, true, false);
+  drawCornerOrnament(ctx, 30, H-30, T.borderOuter, false, true);
+  drawCornerOrnament(ctx, W-30, H-30, T.borderOuter, true, true);
+  
+  // ── Outer border ──
+  ctx.strokeStyle = T.borderOuter;
+  ctx.lineWidth = 2;
+  ctx.strokeRect(20, 20, W-40, H-40);
+  
+  // ── Inner border ──
+  ctx.strokeStyle = T.borderInner;
+  ctx.lineWidth = 1;
+  ctx.strokeRect(30, 30, W-60, H-60);
+  
+  // ── Top decorative band ──
+  const topBand = ctx.createLinearGradient(0,0,W,0);
+  topBand.addColorStop(0,'transparent');
+  topBand.addColorStop(0.3,T.borderOuter+'22');
+  topBand.addColorStop(0.7,T.borderOuter+'22');
+  topBand.addColorStop(1,'transparent');
+  ctx.fillStyle = topBand;
+  ctx.fillRect(0,0,W,60);
+  
+  // ── Bottom band ──
+  ctx.fillRect(0,H-60,W,60);
+  
+  // ── Site Name / Header ──
+  ctx.font = "bold 14px 'Cinzel', serif";
+  ctx.fillStyle = T.titleColor+'99';
+  ctx.textAlign = 'center';
+  ctx.letterSpacing = '6px';
+  ctx.fillText('SHIVNYANAM  ·  शिवज्ञानम्', W/2, 52);
+  
+  // ── Decorative divider lines ──
+  drawLineDivider(ctx, W/2, 68, 300, T.borderOuter);
+  
+  // ── Main Title ──
+  ctx.font = "900 42px 'Cinzel Decorative', serif";
+  ctx.fillStyle = T.titleColor;
+  ctx.textAlign = 'center';
+  ctx.shadowColor = T.titleColor;
+  ctx.shadowBlur = 20;
+  ctx.fillText('Certificate', W/2, 130);
+  ctx.shadowBlur = 0;
+  
+  // ── Subtitle ──
+  const certTypeMap = {
+    Knowledge:'of Swarajya Knowledge',
+    Excellence:'of Academic Excellence',
+    Completion:'of Course Completion',
+    Mastery:'of Historical Mastery',
+    Participation:'of Participation'
+  };
+  ctx.font = "600 22px 'Cinzel', serif";
+  ctx.fillStyle = T.textColor;
+  ctx.fillText(certTypeMap[certData.certType] || 'of Swarajya Knowledge', W/2, 165);
+  
+  drawLineDivider(ctx, W/2, 185, 200, T.accentColor);
+  
+  // ── Presented to ──
+  ctx.font = "italic 16px 'Philosopher', serif";
+  ctx.fillStyle = T.textColor+'AA';
+  ctx.fillText('This certificate is proudly presented to', W/2, 230);
+  
+  // ── Name ──
+  const fullName = [(certData.title||''), certData.name].filter(Boolean).join(' ') || 'Your Name Here';
+  ctx.font = "700 52px 'Cinzel', serif";
+  ctx.fillStyle = T.nameColor;
+  ctx.shadowColor = T.accentColor;
+  ctx.shadowBlur = 30;
+  // Scale down if name is long
+  const nameMetrics = ctx.measureText(fullName);
+  if (nameMetrics.width > W - 120) {
+    const scale = (W-120) / nameMetrics.width;
+    ctx.font = `700 ${Math.floor(52*scale)}px 'Cinzel', serif`;
+  }
+  ctx.fillText(fullName, W/2, 300);
+  ctx.shadowBlur = 0;
+  
+  // ── Marathi Name ──
+  if (certData.nameM) {
+    ctx.font = "600 22px 'Mukta', sans-serif";
+    ctx.fillStyle = T.titleColor+'BB';
+    ctx.fillText(certData.nameM, W/2, 330);
+  }
+  
+  drawLineDivider(ctx, W/2, 350, 350, T.borderOuter);
+  
+  // ── Body text ──
+  const note = certData.note || 
+    `For demonstrating exemplary knowledge of the history of Chhatrapati Shivaji Maharaj and the Maratha Empire, and for their outstanding dedication to preserving the legacy of Swarajya.`;
+  
+  ctx.font = "italic 15px 'Philosopher', serif";
+  ctx.fillStyle = T.textColor+'BB';
+  wrapText(ctx, note, W/2, 385, W-160, 26);
+  
+  // ── Score & Grade Section ──
+  const scoreY = 460;
+  
+  // Score box
+  roundedRect(ctx, W/2 - 180, scoreY - 25, 160, 65, 4, T.borderOuter+'33', T.borderInner);
+  ctx.font = "900 30px 'Cinzel Decorative', serif";
+  ctx.fillStyle = T.accentColor;
+  ctx.textAlign = 'center';
+  ctx.fillText(certData.score, W/2 - 100, scoreY+15);
+  ctx.font = "400 10px 'Cinzel', serif";
+  ctx.fillStyle = T.textColor+'77';
+  ctx.letterSpacing = '2px';
+  ctx.fillText('SCORE', W/2 - 100, scoreY+30);
+  
+  // Grade badge
+  const grade = getGrade(certData.score);
+  roundedRect(ctx, W/2 + 20, scoreY - 25, 160, 65, 4, T.accentColor+'22', T.accentColor+'55');
+  ctx.font = "700 14px 'Cinzel', serif";
+  ctx.fillStyle = T.accentColor;
+  ctx.textAlign = 'center';
+  ctx.fillText(grade.label, W/2 + 100, scoreY+8);
+  ctx.font = "400 10px 'Cinzel', serif";
+  ctx.fillStyle = T.textColor+'77';
+  ctx.fillText('GRADE', W/2 + 100, scoreY+28);
+  
+  // ── Badges Row ──
+  if (certData.badges.length > 0) {
+    const badgeY = 555;
+    ctx.font = "400 10px 'Cinzel', serif";
+    ctx.fillStyle = T.textColor+'66';
+    ctx.textAlign = 'center';
+    ctx.letterSpacing = '3px';
+    ctx.fillText('ACHIEVEMENTS', W/2, badgeY - 15);
+    
+    const totalBadgesW = certData.badges.reduce((a,b) => a + ctx.measureText(b).width + 30, 0);
+    let bx = W/2 - Math.min(totalBadgesW/2, 350);
+    certData.badges.slice(0,5).forEach((badge) => {
+      ctx.font = "400 10px 'Cinzel', serif";
+      const bw = ctx.measureText(badge).width + 20;
+      roundedRect(ctx, bx, badgeY, bw, 22, 2, T.titleColor+'15', T.titleColor+'40');
+      ctx.fillStyle = T.titleColor+'CC';
+      ctx.textAlign = 'left';
+      ctx.fillText(badge, bx + 10, badgeY + 15);
+      bx += bw + 8;
+    });
+  }
+  
+  // ── Bottom divider ──
+  drawLineDivider(ctx, W/2, 598, 400, T.borderOuter);
+  
+  // ── Signatures Row ──
+  const sigY = 635;
+  
+  // Left signature
+  drawSignatureLine(ctx, 170, sigY, 160, T.borderOuter, 'Issued by', 'Shivnyanam Platform', T.textColor);
+  
+  // Center seal
+  drawSeal(ctx, W/2, sigY - 18, 40, T.sealColor, T.accentColor);
+  
+  // Right - Date
+  const dateStr = certData.date ? new Date(certData.date).toLocaleDateString('en-IN',{day:'2-digit',month:'long',year:'numeric'}) : new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'long',year:'numeric'});
+  drawSignatureLine(ctx, W-170, sigY, 160, T.borderOuter, 'Date Issued', dateStr, T.textColor);
+  
+  // ── Footer ──
+  ctx.font = "400 10px 'Cinzel', serif";
+  ctx.fillStyle = T.textColor+'44';
+  ctx.textAlign = 'center';
+  ctx.letterSpacing = '3px';
+  ctx.fillText('जय भवानी · जय शिवाजी · जय महाराष्ट्र', W/2, H-15);
+  
+  ctx.letterSpacing = '0px';
+}
+
+/* ── Canvas Helpers ── */
+function drawCornerOrnament(ctx, x, y, color, flipX, flipY) {
+  ctx.save();
+  ctx.translate(x, y);
+  if(flipX) ctx.scale(-1,1);
+  if(flipY) ctx.scale(1,-1);
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(0,20);ctx.lineTo(0,0);ctx.lineTo(20,0);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(8,0);ctx.lineTo(8,8);ctx.lineTo(0,8);
+  ctx.stroke();
+  // Diamond
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.moveTo(0,0);ctx.lineTo(4,-4);ctx.lineTo(8,0);ctx.lineTo(4,4);
+  ctx.closePath();ctx.fill();
+  ctx.restore();
+}
+
+function drawLineDivider(ctx, x, y, halfW, color) {
+  const grad = ctx.createLinearGradient(x-halfW, y, x+halfW, y);
+  grad.addColorStop(0,'transparent');
+  grad.addColorStop(0.3,color+'88');
+  grad.addColorStop(0.5,color);
+  grad.addColorStop(0.7,color+'88');
+  grad.addColorStop(1,'transparent');
+  ctx.strokeStyle = grad;
+  ctx.lineWidth = 1;
+  ctx.beginPath();ctx.moveTo(x-halfW,y);ctx.lineTo(x+halfW,y);ctx.stroke();
+  // Center diamond
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.moveTo(x,y-5);ctx.lineTo(x+5,y);ctx.lineTo(x,y+5);ctx.lineTo(x-5,y);
+  ctx.closePath();ctx.fill();
+}
+
+function drawSeal(ctx, cx, cy, r, color, accentColor) {
+  // Outer ring
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, 0, Math.PI*2);
+  ctx.strokeStyle = color;ctx.lineWidth=2;ctx.stroke();
+  // Inner ring
+  ctx.beginPath();
+  ctx.arc(cx, cy, r-6, 0, Math.PI*2);
+  ctx.strokeStyle = color+'66';ctx.lineWidth=1;ctx.stroke();
+  // Star/emblem inside
+  ctx.font = `${r}px serif`;
+  ctx.fillStyle = color;
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText('☸', cx, cy+2);
+  ctx.textBaseline='alphabetic';
+  // Circle text
+  const sealText = '· SHIVNYANAM · CERTIFIED ·';
+  ctx.font = `bold 8px 'Cinzel', serif`;
+  ctx.fillStyle = color+'AA';
+  ctx.textAlign='center';
+  for(let i=0;i<sealText.length;i++){
+    const angle = (i/sealText.length)*Math.PI*2 - Math.PI/2;
+    const tx = cx + (r-3)*Math.cos(angle);
+    const ty = cy + (r-3)*Math.sin(angle);
+    ctx.save();
+    ctx.translate(tx,ty);
+    ctx.rotate(angle+Math.PI/2);
+    ctx.fillText(sealText[i],0,0);
+    ctx.restore();
+  }
+}
+
+function drawSignatureLine(ctx, cx, y, w, lineColor, label, value, textColor) {
+  // Line
+  ctx.strokeStyle = lineColor+'66';ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(cx-w/2,y);ctx.lineTo(cx+w/2,y);ctx.stroke();
+  // Label
+  ctx.font="400 9px 'Cinzel', serif";
+  ctx.fillStyle=textColor+'66';
+  ctx.textAlign='center';ctx.letterSpacing='2px';
+  ctx.fillText(label.toUpperCase(), cx, y+14);
+  // Value
+  ctx.font="600 12px 'Cinzel', serif";
+  ctx.fillStyle=textColor+'CC';ctx.letterSpacing='1px';
+  ctx.fillText(value, cx, y+28);
+  ctx.letterSpacing='0px';
+}
+
+function roundedRect(ctx, x, y, w, h, r, fill, stroke) {
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);
+  ctx.arcTo(x+w,y,x+w,y+r,r);ctx.lineTo(x+w,y+h-r);
+  ctx.arcTo(x+w,y+h,x+w-r,y+h,r);ctx.lineTo(x+r,y+h);
+  ctx.arcTo(x,y+h,x,y+h-r,r);ctx.lineTo(x,y+r);
+  ctx.arcTo(x,y,x+r,y,r);ctx.closePath();
+  if(fill){ctx.fillStyle=fill;ctx.fill();}
+  if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke();}
+}
+
+function wrapText(ctx, text, cx, y, maxWidth, lineH) {
+  const words = text.split(' ');
+  let line = '';
+  let currentY = y;
+  ctx.textAlign='center';
+  words.forEach(word => {
+    const test = line + word + ' ';
+    if(ctx.measureText(test).width > maxWidth && line) {
+      ctx.fillText(line.trim(), cx, currentY);
+      line = word + ' ';
+      currentY += lineH;
+    } else { line = test; }
+  });
+  ctx.fillText(line.trim(), cx, currentY);
+}
+
+function getGrade(score) {
+  if(score>=900) return {label:'SWARAJYA MASTER'};
+  if(score>=700) return {label:'HISTORY SCHOLAR'};
+  if(score>=500) return {label:'MARATHA LEARNER'};
+  if(score>=300) return {label:'APPRENTICE'};
+  return {label:'BEGINNER'};
+}
+
+/* ════════════════════════════════
+   DOWNLOAD
+════════════════════════════════ */
+function downloadCert() {
+  collectData();
+  renderCert();
+  setTimeout(() => {
+    const canvas = document.getElementById('certCanvas');
+    const link = document.createElement('a');
+    const name = (certData.name || 'Certificate').replace(/\s+/g,'_');
+    link.download = `Shivnyanam_Certificate_${name}.png`;
+    link.href = canvas.toDataURL('image/png', 1.0);
+    link.click();
+    toast('Certificate downloaded! Jay Shivaji! 🏹', 'Download Complete');
+  }, 100);
+}
+
+/* ════════════════════════════════
+   SHARE
+════════════════════════════════ */
+function toggleShare() {
+  const panel = document.getElementById('sharePanel');
+  panel.classList.toggle('open');
+}
+
+function copyLink() {
+  const input = document.getElementById('shareLink');
+  input.select();
+  navigator.clipboard.writeText(input.value).catch(()=>{});
+  toast('Share link copied to clipboard! 📋', 'Link Copied');
+}
+
+/* ════════════════════════════════
+   ACHIEVEMENTS
+════════════════════════════════ */
+function renderAchievements() {
+  const grid = document.getElementById('achievementsGrid');
+  grid.innerHTML = ACHIEVEMENTS.map(a => `
+    <div class="achievement-card ${a.unlocked?'unlocked':'locked'}" onclick="achievementClick('${a.name}',${a.unlocked})">
+      <span class="ach-badge ${a.unlocked?'gold':'locked-badge'}">${a.unlocked?'Unlocked':'Locked'}</span>
+      <span class="ach-icon">${a.icon}</span>
+      <div class="ach-name">${a.name}</div>
+      <div class="ach-desc">${a.desc}</div>
+      <div style="margin-top:.6rem;font-family:'Cinzel',serif;font-size:.65rem;color:${a.unlocked?'var(--saffron)':'var(--text-dim)'};">
+        +${a.score} pts
+      </div>
+    </div>
+  `).join('');
+}
+
+function achievementClick(name, unlocked) {
+  if(unlocked) toast(`Achievement: ${name} is already unlocked! 🏆`, 'Achievement');
+  else toast(`Complete more quizzes to unlock "${name}"!`, 'Locked');
+}
+
+/* ════════════════════════════════
+   LEADERBOARD
+════════════════════════════════ */
+function renderLeaderboard(filter='all') {
+  const rows = filter === 'week' ? LEADERBOARD.slice(0,5) :
+               filter === 'month' ? LEADERBOARD.slice(0,7) : LEADERBOARD;
+  document.getElementById('lbRows').innerHTML = rows.map((r,i) => `
+    <div class="lb-row" onclick="toast('${r.name} — ${r.score} pts · ${r.certs} certificates earned','Profile')">
+      <div class="lb-pos ${r.pos}">${typeof r.trophy==='string'&&r.trophy.length>1?r.trophy:i+1}</div>
+      <div style="font-size:1.2rem;flex-shrink:0">${i<3?r.trophy:''}</div>
+      <div class="lb-info">
+        <div class="lb-name">${r.name}</div>
+        <div class="lb-detail">${r.detail}</div>
+      </div>
+      <div class="lb-score-area">
+        <span class="lb-score">${r.score.toLocaleString()}</span>
+        <span class="lb-cert-badge">${r.certs} Certs</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function switchLbTab(el, filter) {
+  document.querySelectorAll('.lb-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  renderLeaderboard(filter);
+}
+
+/* ════════════════════════════════
+   TOAST
+════════════════════════════════ */
+let toastTimer;
+function toast(text, title='Jay Shivaji!') {
+  clearTimeout(toastTimer);
+  document.getElementById('toastTitle').textContent = title;
+  document.getElementById('toastText').textContent = text;
+  const el = document.getElementById('toastEl');
+  el.classList.add('show');
+  toastTimer = setTimeout(() => el.classList.remove('show'), 3500);
+}
+</script>
+</body>
+</html>

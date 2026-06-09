@@ -1,0 +1,2364 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Shivnyanam - Complete history of Chhatrapati Shivaji Maharaj and the Maratha Empire">
+<meta name="keywords" content="Shivaji Maharaj, Maratha Empire, Maratha History, Swarajya, Maharashtra">
+<title>Shivnyanam | शिवज्ञानम् - Chhatrapati Shivaji Maharaj History</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Philosopher:ital,wght@0,400;0,700;1,400&family=Mukta:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --saffron: #FF6B00;
+  --saffron-light: #FF8C38;
+  --saffron-glow: #FF6B0044;
+  --gold: #D4AF37;
+  --gold-light: #F5D370;
+  --gold-pale: #F5D37022;
+  --dark: #0A0704;
+  --dark-2: #120C04;
+  --dark-3: #1E1408;
+  --dark-4: #2A1C0C;
+  --dark-5: #3A2810;
+  --cream: #F5EDD5;
+  --cream-dim: #C8B98A;
+  --text: #E8D5B0;
+  --text-dim: #A0885A;
+  --border: #3A2810;
+  --border-gold: #D4AF3740;
+  --red: #CC2200;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Philosopher', serif;
+  background: var(--dark);
+  color: var(--text);
+  overflow-x: hidden;
+  cursor: default;
+}
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--dark-2); }
+::-webkit-scrollbar-thumb { background: var(--saffron); border-radius: 3px; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: linear-gradient(180deg, rgba(10,7,4,0.98) 0%, rgba(10,7,4,0.85) 100%);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-gold);
+  padding: 0 2rem;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 64px;
+}
+.nav-logo {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--saffron), var(--gold));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  letter-spacing: 2px;
+}
+.nav-logo span { font-size: 0.75rem; display: block; color: var(--cream-dim); -webkit-text-fill-color: var(--cream-dim); letter-spacing: 4px; font-family: 'Cinzel', serif; font-weight: 400; }
+.nav-links { display: flex; gap: 1.8rem; list-style: none; }
+.nav-links a {
+  font-family: 'Cinzel', serif;
+  font-size: 0.72rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--cream-dim);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-right { display: flex; align-items: center; gap: 1rem; }
+.lang-toggle {
+  display: flex;
+  background: var(--dark-3);
+  border: 1px solid var(--border-gold);
+  border-radius: 20px;
+  overflow: hidden;
+}
+.lang-btn {
+  padding: 5px 14px;
+  font-family: 'Cinzel', serif;
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+  border: none;
+  cursor: pointer;
+  background: transparent;
+  color: var(--text-dim);
+  transition: all 0.3s;
+}
+.lang-btn.active { background: var(--saffron); color: white; }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+.hamburger span { width: 24px; height: 2px; background: var(--gold); display: block; transition: 0.3s; }
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+  padding-top: 64px;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 0%, #4A2200 0%, transparent 60%),
+    radial-gradient(ellipse at 100% 100%, #2A1500 0%, transparent 50%),
+    radial-gradient(ellipse at 0% 100%, #1A0D00 0%, transparent 50%),
+    var(--dark);
+}
+.hero-pattern {
+  position: absolute; inset: 0;
+  background-image:
+    repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(212,175,55,0.03) 40px, rgba(212,175,55,0.03) 41px),
+    repeating-linear-gradient(-45deg, transparent, transparent 40px, rgba(255,107,0,0.02) 40px, rgba(255,107,0,0.02) 41px);
+}
+.hero-glow {
+  position: absolute;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, var(--saffron-glow) 0%, transparent 70%);
+  top: 50%; left: 50%; transform: translate(-50%, -50%);
+  animation: pulse 4s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{opacity:0.5;transform:translate(-50%,-50%) scale(1)} 50%{opacity:1;transform:translate(-50%,-50%) scale(1.1)} }
+.hero-emblem {
+  position: absolute;
+  width: 300px; height: 300px;
+  top: 50%; right: 8%;
+  transform: translateY(-50%);
+  opacity: 0.06;
+  font-size: 18rem;
+  display: flex; align-items: center; justify-content: center;
+  animation: rotate-slow 60s linear infinite;
+}
+@keyframes rotate-slow { from{transform:translateY(-50%) rotate(0deg)} to{transform:translateY(-50%) rotate(360deg)} }
+.hero-content {
+  position: relative; z-index: 2;
+  text-align: center;
+  max-width: 900px;
+  padding: 2rem;
+  animation: fadeUp 1.2s ease-out;
+}
+@keyframes fadeUp { from{opacity:0;transform:translateY(40px)} to{opacity:1;transform:translateY(0)} }
+.hero-subtitle {
+  font-family: 'Cinzel', serif;
+  font-size: 0.8rem;
+  letter-spacing: 8px;
+  color: var(--saffron);
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+.hero-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(2.5rem, 7vw, 5.5rem);
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 0.5rem;
+  background: linear-gradient(180deg, #fff 0%, var(--gold-light) 40%, var(--saffron) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  text-shadow: none;
+}
+.hero-title-marathi {
+  font-family: 'Mukta', sans-serif;
+  font-size: clamp(1.5rem, 4vw, 3rem);
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 1rem;
+  display: none;
+}
+.hero-divider {
+  display: flex; align-items: center; justify-content: center; gap: 1rem;
+  margin: 1.5rem auto;
+}
+.hero-divider::before, .hero-divider::after {
+  content: '';
+  height: 1px;
+  width: 100px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+.hero-divider::after { background: linear-gradient(90deg, var(--gold), transparent); }
+.hero-divider-icon { color: var(--gold); font-size: 1.2rem; }
+.hero-quote {
+  font-style: italic;
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  color: var(--cream-dim);
+  max-width: 700px;
+  margin: 0 auto 0.5rem;
+  line-height: 1.7;
+}
+.hero-quote-marathi { font-family: 'Mukta', sans-serif; font-style: normal; }
+.hero-quote-attribution {
+  font-family: 'Cinzel', serif;
+  font-size: 0.75rem;
+  letter-spacing: 3px;
+  color: var(--saffron);
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+}
+.hero-intro {
+  font-size: 1rem;
+  color: var(--text-dim);
+  max-width: 600px;
+  margin: 0 auto 2.5rem;
+  line-height: 1.8;
+}
+.hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.btn-primary {
+  padding: 14px 32px;
+  font-family: 'Cinzel', serif;
+  font-size: 0.8rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, var(--saffron), var(--saffron-light));
+  color: white;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex; align-items: center; gap: 8px;
+  clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  transition: all 0.3s;
+  box-shadow: 0 0 30px var(--saffron-glow);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 5px 40px var(--saffron-glow); }
+.btn-secondary {
+  padding: 13px 32px;
+  font-family: 'Cinzel', serif;
+  font-size: 0.8rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex; align-items: center; gap: 8px;
+  clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  transition: all 0.3s;
+}
+.btn-secondary:hover { background: var(--gold-pale); transform: translateY(-2px); }
+.hero-scroll {
+  position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  color: var(--text-dim); font-size: 0.7rem; letter-spacing: 3px;
+  animation: bounce 2s ease-in-out infinite;
+}
+@keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
+.hero-scroll::after { content: '↓'; font-size: 1.2rem; color: var(--saffron); }
+
+/* ── STATS BAR ── */
+.stats-bar {
+  background: linear-gradient(90deg, var(--dark-2), var(--dark-3), var(--dark-2));
+  border-top: 1px solid var(--border-gold);
+  border-bottom: 1px solid var(--border-gold);
+  padding: 1.5rem 4rem;
+  display: flex; justify-content: space-around; flex-wrap: wrap; gap: 1rem;
+}
+.stat-item { text-align: center; }
+.stat-num {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--saffron);
+}
+.stat-label {
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 3px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+
+/* ── SECTION STYLES ── */
+section { padding: 6rem 2rem; }
+.section-header { text-align: center; margin-bottom: 4rem; }
+.section-tag {
+  font-family: 'Cinzel', serif;
+  font-size: 0.7rem;
+  letter-spacing: 5px;
+  color: var(--saffron);
+  text-transform: uppercase;
+  display: block; margin-bottom: 0.8rem;
+}
+.section-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--cream) 0%, var(--gold) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  margin-bottom: 0.5rem;
+}
+.section-marathi {
+  font-family: 'Mukta', sans-serif;
+  font-size: 1.3rem;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+}
+.section-line {
+  display: flex; align-items: center; justify-content: center; gap: 1rem;
+  margin: 1rem auto;
+}
+.section-line::before,.section-line::after {
+  content: ''; flex: 1; max-width: 80px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+.section-line::after { background: linear-gradient(90deg, var(--gold), transparent); }
+.section-line-icon { color: var(--gold); }
+.section-desc { color: var(--text-dim); max-width: 600px; margin: 0 auto; font-size: 1.05rem; line-height: 1.8; }
+
+/* ── FEATURED WARRIORS ── */
+#warriors { background: linear-gradient(180deg, var(--dark) 0%, var(--dark-2) 100%); }
+.warriors-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+  max-width: 1200px; margin: 0 auto;
+}
+.warrior-card {
+  background: linear-gradient(135deg, var(--dark-3), var(--dark-4));
+  border: 1px solid var(--border-gold);
+  padding: 2rem 1.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s;
+  cursor: pointer;
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+}
+.warrior-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--saffron), var(--gold));
+  opacity: 0; transition: opacity 0.3s;
+}
+.warrior-card:hover { transform: translateY(-6px); border-color: var(--gold); box-shadow: 0 20px 60px rgba(212,175,55,0.15); }
+.warrior-card:hover::before { opacity: 1; }
+.warrior-avatar {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  margin: 0 auto 1rem;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2.5rem;
+  background: radial-gradient(circle at 30% 30%, var(--dark-5), var(--dark-3));
+  box-shadow: 0 0 20px var(--saffron-glow);
+}
+.warrior-name {
+  font-family: 'Cinzel', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--cream);
+  text-align: center;
+  margin-bottom: 0.3rem;
+}
+.warrior-name-marathi {
+  font-family: 'Mukta', sans-serif;
+  font-size: 0.9rem;
+  color: var(--gold);
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+.warrior-role {
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 2px;
+  color: var(--saffron);
+  text-transform: uppercase;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+.warrior-desc { font-size: 0.85rem; color: var(--text-dim); text-align: center; line-height: 1.7; }
+.warrior-badge {
+  position: absolute; top: 12px; right: 12px;
+  font-size: 0.6rem;
+  letter-spacing: 1px;
+  padding: 3px 8px;
+  border: 1px solid;
+  border-radius: 2px;
+  text-transform: uppercase;
+}
+.badge-royal { color: var(--gold); border-color: var(--gold); }
+.badge-warrior { color: var(--saffron); border-color: var(--saffron); }
+.badge-admin { color: #68C7E0; border-color: #68C7E0; }
+
+/* ── CHARACTERS SECTION ── */
+#characters { background: var(--dark-2); }
+.filter-bar {
+  display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;
+  margin-bottom: 3rem;
+}
+.filter-btn {
+  padding: 8px 20px;
+  font-family: 'Cinzel', serif;
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  background: var(--dark-3);
+  color: var(--text-dim);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.filter-btn.active, .filter-btn:hover { background: var(--saffron); color: white; border-color: var(--saffron); }
+.search-bar {
+  display: flex; justify-content: center; margin-bottom: 2rem;
+}
+.search-input {
+  width: 100%; max-width: 400px;
+  padding: 12px 20px;
+  background: var(--dark-3);
+  border: 1px solid var(--border-gold);
+  color: var(--text);
+  font-family: 'Philosopher', serif;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.3s;
+}
+.search-input:focus { border-color: var(--saffron); }
+.search-input::placeholder { color: var(--text-dim); }
+.chars-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  max-width: 1200px; margin: 0 auto;
+}
+.char-card {
+  background: linear-gradient(135deg, var(--dark-3), var(--dark-4));
+  border: 1px solid var(--border-gold);
+  overflow: hidden;
+  transition: all 0.4s;
+  cursor: pointer;
+  position: relative;
+}
+.char-card:hover { transform: translateY(-4px); box-shadow: 0 16px 50px rgba(212,175,55,0.12); }
+.char-card-header {
+  padding: 2rem;
+  text-align: center;
+  background: linear-gradient(135deg, var(--dark-4), var(--dark-5));
+  border-bottom: 1px solid var(--border-gold);
+  position: relative;
+}
+.char-icon {
+  width: 90px; height: 90px;
+  border-radius: 50%;
+  border: 3px solid var(--gold);
+  margin: 0 auto 1rem;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3rem;
+  background: radial-gradient(circle, var(--dark-5), var(--dark-3));
+  box-shadow: 0 0 30px var(--gold-pale);
+}
+.char-name {
+  font-family: 'Cinzel', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--cream);
+  margin-bottom: 0.2rem;
+}
+.char-name-m { font-family: 'Mukta', sans-serif; font-size: 0.9rem; color: var(--gold); margin-bottom: 0.4rem; }
+.char-category {
+  font-family: 'Cinzel', serif;
+  font-size: 0.6rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 2px;
+  display: inline-block;
+}
+.cat-royal { background: rgba(212,175,55,0.15); color: var(--gold); border: 1px solid var(--gold); }
+.cat-warrior { background: rgba(255,107,0,0.15); color: var(--saffron); border: 1px solid var(--saffron); }
+.cat-admin { background: rgba(104,199,224,0.1); color: #68C7E0; border: 1px solid #68C7E0; }
+.char-card-body { padding: 1.5rem; }
+.char-desc { font-size: 0.85rem; color: var(--text-dim); line-height: 1.7; margin-bottom: 1rem; }
+.char-quote {
+  font-style: italic;
+  font-size: 0.8rem;
+  color: var(--gold);
+  border-left: 2px solid var(--saffron);
+  padding-left: 0.8rem;
+  line-height: 1.6;
+}
+.char-btn {
+  width: 100%;
+  margin-top: 1rem;
+  padding: 10px;
+  background: transparent;
+  border: 1px solid var(--border-gold);
+  color: var(--text-dim);
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.char-btn:hover { background: var(--saffron); color: white; border-color: var(--saffron); }
+
+/* ── FORTS SECTION ── */
+#forts { background: linear-gradient(180deg, var(--dark) 0%, var(--dark-2) 100%); }
+.forts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+  max-width: 1200px; margin: 0 auto;
+}
+.fort-card {
+  background: var(--dark-3);
+  border: 1px solid var(--border-gold);
+  overflow: hidden;
+  transition: all 0.4s;
+  cursor: pointer;
+  position: relative;
+}
+.fort-card:hover { transform: translateY(-4px); box-shadow: 0 16px 50px rgba(255,107,0,0.12); }
+.fort-img {
+  height: 200px;
+  background: linear-gradient(135deg, var(--dark-4), var(--dark-5));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 5rem;
+  position: relative;
+  overflow: hidden;
+}
+.fort-img-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(0deg, var(--dark-3) 0%, transparent 60%);
+}
+.fort-difficulty {
+  position: absolute; top: 12px; right: 12px;
+  padding: 4px 10px;
+  font-family: 'Cinzel', serif;
+  font-size: 0.6rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border-radius: 2px;
+}
+.diff-easy { background: rgba(50,200,80,0.2); color: #50C850; border: 1px solid #50C850; }
+.diff-moderate { background: rgba(255,180,0,0.2); color: #FFB400; border: 1px solid #FFB400; }
+.diff-hard { background: rgba(255,50,0,0.2); color: #FF5050; border: 1px solid #FF5050; }
+.fort-body { padding: 1.5rem; }
+.fort-name {
+  font-family: 'Cinzel', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--cream);
+  margin-bottom: 0.2rem;
+}
+.fort-name-m { font-family: 'Mukta', sans-serif; color: var(--gold); font-size: 0.95rem; margin-bottom: 0.5rem; }
+.fort-meta {
+  display: flex; gap: 1rem; flex-wrap: wrap;
+  margin-bottom: 0.8rem;
+}
+.fort-meta-item {
+  font-family: 'Cinzel', serif;
+  font-size: 0.6rem;
+  letter-spacing: 1px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+.fort-meta-item span { color: var(--saffron); }
+.fort-desc { font-size: 0.85rem; color: var(--text-dim); line-height: 1.7; margin-bottom: 1rem; }
+.fort-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.fort-tag {
+  padding: 3px 8px;
+  background: var(--gold-pale);
+  color: var(--gold);
+  font-size: 0.65rem;
+  border-radius: 2px;
+  font-family: 'Cinzel', serif;
+  letter-spacing: 1px;
+}
+
+/* ── BATTLES SECTION ── */
+#battles { background: var(--dark-2); }
+.battles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 2rem;
+  max-width: 1200px; margin: 0 auto;
+}
+.battle-card {
+  background: var(--dark-3);
+  border: 1px solid var(--border-gold);
+  overflow: hidden;
+  transition: all 0.4s;
+  position: relative;
+}
+.battle-card::before {
+  content: '';
+  position: absolute; left: 0; top: 0; bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, var(--saffron), var(--gold));
+}
+.battle-card:hover { box-shadow: 0 16px 50px rgba(255,107,0,0.1); }
+.battle-header {
+  padding: 1.5rem 1.5rem 1rem 2rem;
+  border-bottom: 1px solid var(--border);
+}
+.battle-year {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--saffron);
+  opacity: 0.3;
+  line-height: 1;
+  position: absolute; right: 1rem; top: 1rem;
+}
+.battle-name {
+  font-family: 'Cinzel', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--cream);
+  margin-bottom: 0.2rem;
+}
+.battle-name-m { font-family: 'Mukta', sans-serif; color: var(--gold); font-size: 0.9rem; }
+.battle-body { padding: 1.5rem 1.5rem 1.5rem 2rem; }
+.battle-section-title {
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 3px;
+  color: var(--saffron);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+  margin-top: 1rem;
+}
+.battle-text { font-size: 0.85rem; color: var(--text-dim); line-height: 1.7; }
+.battle-outcome {
+  margin-top: 1rem;
+  padding: 0.8rem;
+  background: rgba(255,107,0,0.08);
+  border: 1px solid rgba(255,107,0,0.2);
+  border-radius: 4px;
+}
+.battle-outcome-label {
+  font-family: 'Cinzel', serif;
+  font-size: 0.6rem;
+  letter-spacing: 2px;
+  color: var(--saffron);
+  text-transform: uppercase;
+  margin-bottom: 0.3rem;
+}
+.battle-outcome-text { font-size: 0.85rem; color: var(--cream); font-weight: 600; }
+
+/* ── TIMELINE ── */
+#timeline { background: var(--dark); overflow: hidden; }
+.timeline-container { max-width: 900px; margin: 0 auto; position: relative; }
+.timeline-line {
+  position: absolute; left: 50%; top: 0; bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, transparent, var(--saffron) 10%, var(--gold) 90%, transparent);
+  transform: translateX(-50%);
+}
+.timeline-item {
+  display: flex; align-items: flex-start;
+  margin-bottom: 3rem;
+  position: relative;
+  opacity: 0;
+  transition: all 0.7s;
+}
+.timeline-item.visible { opacity: 1; }
+.timeline-item:nth-child(odd) { flex-direction: row; }
+.timeline-item:nth-child(even) { flex-direction: row-reverse; }
+.timeline-content {
+  width: calc(50% - 40px);
+  background: var(--dark-3);
+  border: 1px solid var(--border-gold);
+  padding: 1.5rem;
+  position: relative;
+  transition: box-shadow 0.3s;
+}
+.timeline-content:hover { box-shadow: 0 8px 30px rgba(212,175,55,0.12); }
+.timeline-item:nth-child(odd) .timeline-content { margin-right: 40px; transform: translateX(-30px); }
+.timeline-item:nth-child(even) .timeline-content { margin-left: 40px; transform: translateX(30px); }
+.timeline-item.visible .timeline-content { transform: translateX(0); }
+.timeline-year {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--saffron);
+  margin-bottom: 0.3rem;
+}
+.timeline-event {
+  font-family: 'Cinzel', serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--cream);
+  margin-bottom: 0.5rem;
+}
+.timeline-desc { font-size: 0.82rem; color: var(--text-dim); line-height: 1.7; }
+.timeline-dot {
+  position: absolute; left: 50%;
+  width: 16px; height: 16px;
+  background: var(--saffron);
+  border: 3px solid var(--dark);
+  border-radius: 50%;
+  transform: translateX(-50%);
+  margin-top: 1.5rem;
+  box-shadow: 0 0 15px var(--saffron-glow);
+  z-index: 1;
+}
+
+/* ── QUIZ ── */
+#quiz { background: var(--dark-2); }
+.quiz-container {
+  max-width: 700px; margin: 0 auto;
+  background: var(--dark-3);
+  border: 1px solid var(--border-gold);
+  padding: 3rem;
+}
+.quiz-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 2rem;
+}
+.quiz-progress-bar {
+  height: 4px;
+  background: var(--dark-4);
+  border-radius: 2px;
+  margin-bottom: 2rem;
+  overflow: hidden;
+}
+.quiz-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--saffron), var(--gold));
+  width: 20%;
+  transition: width 0.5s;
+}
+.quiz-question {
+  font-family: 'Philosopher', serif;
+  font-size: 1.15rem;
+  color: var(--cream);
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+}
+.quiz-options { display: flex; flex-direction: column; gap: 0.8rem; margin-bottom: 1.5rem; }
+.quiz-option {
+  padding: 12px 16px;
+  background: var(--dark-4);
+  border: 1px solid var(--border);
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.3s;
+  font-family: 'Philosopher', serif;
+  font-size: 0.95rem;
+  text-align: left;
+  display: flex; align-items: center; gap: 12px;
+}
+.quiz-option:hover { border-color: var(--saffron); background: rgba(255,107,0,0.08); }
+.quiz-option.correct { border-color: #50C850; background: rgba(50,200,80,0.1); color: #50C850; }
+.quiz-option.wrong { border-color: var(--red); background: rgba(200,30,0,0.1); color: #FF6060; }
+.quiz-option-letter {
+  width: 28px; height: 28px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cinzel', serif;
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+.quiz-score {
+  display: flex; gap: 1.5rem; align-items: center;
+}
+.quiz-score-item {
+  text-align: center;
+}
+.quiz-score-num {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 1.8rem;
+  color: var(--saffron);
+}
+.quiz-score-label {
+  font-family: 'Cinzel', serif;
+  font-size: 0.6rem;
+  letter-spacing: 2px;
+  color: var(--text-dim);
+}
+.leaderboard {
+  max-width: 700px; margin: 3rem auto 0;
+  background: var(--dark-3);
+  border: 1px solid var(--border-gold);
+}
+.lb-header {
+  padding: 1rem 1.5rem;
+  background: linear-gradient(90deg, var(--dark-4), var(--dark-5));
+  border-bottom: 1px solid var(--border-gold);
+  font-family: 'Cinzel', serif;
+  font-size: 0.8rem;
+  letter-spacing: 3px;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+.lb-item {
+  padding: 1rem 1.5rem;
+  display: flex; align-items: center; gap: 1rem;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.3s;
+}
+.lb-item:hover { background: var(--dark-4); }
+.lb-rank {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  width: 36px;
+}
+.lb-rank.first { color: var(--gold); }
+.lb-rank.second { color: var(--cream-dim); }
+.lb-rank.third { color: #CD7F32; }
+.lb-name { font-family: 'Cinzel', serif; font-size: 0.9rem; color: var(--cream); flex: 1; }
+.lb-score { font-family: 'Cinzel Decorative', serif; font-size: 1rem; color: var(--saffron); }
+
+/* ── COMMUNITY ── */
+#community { background: var(--dark); }
+.community-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+  max-width: 1000px; margin: 0 auto;
+}
+.community-card {
+  background: var(--dark-3);
+  border: 1px solid var(--border-gold);
+  padding: 2rem;
+  text-align: center;
+  transition: all 0.3s;
+}
+.community-card:hover { border-color: var(--saffron); transform: translateY(-4px); }
+.community-icon { font-size: 3rem; margin-bottom: 1rem; }
+.community-title {
+  font-family: 'Cinzel', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--cream);
+  margin-bottom: 0.5rem;
+}
+.community-desc { font-size: 0.85rem; color: var(--text-dim); line-height: 1.7; }
+
+/* ── AUTH MODAL ── */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.8);
+  backdrop-filter: blur(8px);
+  z-index: 2000;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity 0.3s;
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+.modal {
+  background: var(--dark-2);
+  border: 1px solid var(--border-gold);
+  padding: 2.5rem;
+  width: 90%; max-width: 440px;
+  position: relative;
+  transform: translateY(20px); transition: transform 0.3s;
+}
+.modal-overlay.open .modal { transform: translateY(0); }
+.modal-close {
+  position: absolute; top: 1rem; right: 1rem;
+  background: none; border: none; color: var(--text-dim);
+  font-size: 1.2rem; cursor: pointer;
+}
+.modal-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 1.5rem;
+  color: var(--gold);
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+.form-group { margin-bottom: 1rem; }
+.form-label {
+  display: block;
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 2px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+.form-input {
+  width: 100%;
+  padding: 12px 16px;
+  background: var(--dark-3);
+  border: 1px solid var(--border-gold);
+  color: var(--text);
+  font-family: 'Philosopher', serif;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.3s;
+}
+.form-input:focus { border-color: var(--saffron); }
+.modal-tabs { display: flex; margin-bottom: 1.5rem; }
+.modal-tab {
+  flex: 1; padding: 10px;
+  font-family: 'Cinzel', serif;
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  background: var(--dark-3);
+  border: 1px solid var(--border);
+  cursor: pointer; color: var(--text-dim);
+  transition: all 0.3s;
+}
+.modal-tab.active { background: var(--saffron); color: white; border-color: var(--saffron); }
+
+/* ── CHAR MODAL ── */
+.char-modal {
+  max-width: 800px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.char-modal-header {
+  display: flex; gap: 2rem; align-items: flex-start;
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border-gold);
+}
+.char-modal-icon {
+  width: 100px; height: 100px;
+  border-radius: 50%;
+  border: 3px solid var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3.5rem;
+  background: radial-gradient(circle, var(--dark-5), var(--dark-3));
+  flex-shrink: 0;
+  box-shadow: 0 0 30px var(--saffron-glow);
+}
+.char-modal-name {
+  font-family: 'Cinzel', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--cream);
+  margin-bottom: 0.3rem;
+}
+.char-modal-name-m { font-family: 'Mukta', sans-serif; font-size: 1.2rem; color: var(--gold); margin-bottom: 0.5rem; }
+.char-modal-role { font-family: 'Cinzel', serif; font-size: 0.7rem; letter-spacing: 2px; color: var(--saffron); text-transform: uppercase; }
+.char-modal-section {
+  margin-bottom: 1.5rem;
+}
+.char-modal-section-title {
+  font-family: 'Cinzel', serif;
+  font-size: 0.7rem;
+  letter-spacing: 3px;
+  color: var(--saffron);
+  text-transform: uppercase;
+  margin-bottom: 0.7rem;
+  display: flex; align-items: center; gap: 1rem;
+}
+.char-modal-section-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--saffron), transparent);
+}
+.char-modal-text { font-size: 0.9rem; color: var(--text-dim); line-height: 1.8; }
+.char-modal-quote {
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--gold);
+  border-left: 3px solid var(--saffron);
+  padding: 0.8rem 1rem;
+  background: var(--gold-pale);
+  margin: 1rem 0;
+}
+.char-modal-qualities { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.5rem; }
+.char-quality {
+  padding: 4px 12px;
+  background: rgba(255,107,0,0.1);
+  border: 1px solid rgba(255,107,0,0.3);
+  color: var(--saffron);
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ── AI CHATBOT ── */
+.chatbot-toggle {
+  position: fixed; bottom: 2rem; right: 2rem;
+  width: 60px; height: 60px;
+  background: linear-gradient(135deg, var(--saffron), var(--gold));
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  font-size: 1.5rem;
+  z-index: 999;
+  box-shadow: 0 4px 20px var(--saffron-glow);
+  transition: all 0.3s;
+  display: flex; align-items: center; justify-content: center;
+}
+.chatbot-toggle:hover { transform: scale(1.1); }
+.chatbot-window {
+  position: fixed; bottom: 6rem; right: 2rem;
+  width: 340px;
+  background: var(--dark-2);
+  border: 1px solid var(--border-gold);
+  z-index: 999;
+  display: none;
+  flex-direction: column;
+  max-height: 500px;
+}
+.chatbot-window.open { display: flex; }
+.chatbot-header {
+  padding: 1rem;
+  background: linear-gradient(90deg, var(--dark-4), var(--dark-5));
+  border-bottom: 1px solid var(--border-gold);
+  display: flex; align-items: center; gap: 1rem;
+}
+.chatbot-avatar { font-size: 1.5rem; }
+.chatbot-header-text { flex: 1; }
+.chatbot-header-name {
+  font-family: 'Cinzel', serif;
+  font-size: 0.85rem;
+  color: var(--gold);
+}
+.chatbot-header-status { font-size: 0.7rem; color: var(--saffron); }
+.chatbot-messages {
+  flex: 1; overflow-y: auto;
+  padding: 1rem;
+  display: flex; flex-direction: column; gap: 0.8rem;
+}
+.chat-msg {
+  max-width: 80%;
+  padding: 0.6rem 0.9rem;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+.chat-msg-bot {
+  background: var(--dark-4);
+  border: 1px solid var(--border-gold);
+  color: var(--text);
+  align-self: flex-start;
+  border-radius: 0 8px 8px 8px;
+}
+.chat-msg-user {
+  background: linear-gradient(135deg, var(--saffron), var(--saffron-light));
+  color: white;
+  align-self: flex-end;
+  border-radius: 8px 0 8px 8px;
+}
+.chatbot-input-area {
+  padding: 0.8rem;
+  border-top: 1px solid var(--border-gold);
+  display: flex; gap: 0.5rem;
+}
+.chatbot-input {
+  flex: 1;
+  padding: 8px 12px;
+  background: var(--dark-3);
+  border: 1px solid var(--border-gold);
+  color: var(--text);
+  font-size: 0.85rem;
+  outline: none;
+}
+.chatbot-send {
+  padding: 8px 14px;
+  background: var(--saffron);
+  border: none; cursor: pointer;
+  color: white; font-size: 1rem;
+}
+
+/* ── ADMIN PANEL ── */
+
+
+
+
+
+.admin-nav-item:hover, .admin-nav-item.active { background: rgba(255,107,0,0.1); color: var(--saffron); }
+
+
+
+
+
+
+.admin-table th {
+  padding: 0.8rem 1rem;
+  background: var(--dark-4);
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 2px;
+  color: var(--gold);
+  text-transform: uppercase;
+  text-align: left;
+  border-bottom: 1px solid var(--border-gold);
+}
+.admin-table td {
+  padding: 0.8rem 1rem;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  border-bottom: 1px solid var(--border);
+}
+
+.action-approve { color: #50C850; border-color: #50C850; }
+.action-approve:hover { background: rgba(50,200,80,0.1); }
+.action-delete { color: #FF5050; border-color: #FF5050; }
+.action-delete:hover { background: rgba(255,50,50,0.1); }
+.action-edit { color: var(--gold); border-color: var(--gold); }
+.action-edit:hover { background: var(--gold-pale); }
+
+/* ── MAP ── */
+#swarajya-map { background: var(--dark); }
+.map-container {
+  max-width: 900px; margin: 0 auto;
+  background: var(--dark-3);
+  border: 1px solid var(--border-gold);
+  padding: 2rem;
+  text-align: center;
+}
+.map-svg-wrapper {
+  position: relative;
+  display: inline-block;
+}
+.map-placeholder {
+  width: 100%; max-width: 700px;
+  height: 400px;
+  background: linear-gradient(135deg, var(--dark-4), var(--dark-5));
+  border: 1px solid var(--border-gold);
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 1rem;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+}
+.map-dots {
+  position: absolute; inset: 0;
+}
+.map-dot {
+  position: absolute;
+  width: 12px; height: 12px;
+  background: var(--saffron);
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 0 15px var(--saffron-glow);
+}
+.map-dot:hover { transform: scale(1.8); box-shadow: 0 0 25px var(--saffron); }
+.map-dot-label {
+  position: absolute;
+  bottom: 14px; left: 50%;
+  transform: translateX(-50%);
+  background: var(--dark-2);
+  color: var(--gold);
+  font-family: 'Cinzel', serif;
+  font-size: 0.6rem;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  padding: 2px 6px;
+  border: 1px solid var(--border-gold);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.map-dot:hover .map-dot-label { opacity: 1; }
+.map-title-overlay {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 1.5rem;
+  color: var(--gold);
+  opacity: 0.3;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--dark-2);
+  border-top: 1px solid var(--border-gold);
+  padding: 4rem 2rem 2rem;
+}
+.footer-grid {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 3rem; max-width: 1200px; margin: 0 auto 3rem;
+}
+.footer-brand { }
+.footer-logo {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 1.5rem;
+  background: linear-gradient(135deg, var(--saffron), var(--gold));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  margin-bottom: 1rem;
+}
+.footer-tagline { font-size: 0.85rem; color: var(--text-dim); line-height: 1.8; }
+.footer-heading {
+  font-family: 'Cinzel', serif;
+  font-size: 0.7rem;
+  letter-spacing: 3px;
+  color: var(--saffron);
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+.footer-links { list-style: none; }
+.footer-links li { margin-bottom: 0.5rem; }
+.footer-links a {
+  color: var(--text-dim);
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: color 0.3s;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.footer-links a:hover { color: var(--gold); }
+.footer-links a::before { content: '›'; color: var(--saffron); }
+.footer-bottom {
+  max-width: 1200px; margin: 0 auto;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 1rem;
+}
+.footer-copy {
+  font-family: 'Cinzel', serif;
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+  color: var(--text-dim);
+}
+.footer-jai {
+  font-family: 'Mukta', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, var(--saffron), var(--gold));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+
+/* ── NOTIFICATION ── */
+.notification {
+  position: fixed; top: 80px; right: 2rem;
+  background: var(--dark-3);
+  border: 1px solid var(--gold);
+  padding: 1rem 1.5rem;
+  z-index: 2000;
+  transform: translateX(120%);
+  transition: transform 0.4s;
+  max-width: 320px;
+}
+.notification.show { transform: translateX(0); }
+.notification-title { font-family: 'Cinzel', serif; color: var(--gold); font-size: 0.85rem; margin-bottom: 0.3rem; }
+.notification-text { font-size: 0.8rem; color: var(--text-dim); }
+
+/* ── MOBILE NAV ── */
+.mobile-nav {
+  position: fixed; inset: 0;
+  background: rgba(10,7,4,0.97);
+  z-index: 1500;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 2rem;
+  transform: translateX(100%);
+  transition: transform 0.4s;
+}
+.mobile-nav.open { transform: translateX(0); }
+.mobile-nav a {
+  font-family: 'Cinzel', serif;
+  font-size: 1.2rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--cream);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.mobile-nav a:hover { color: var(--gold); }
+.mobile-nav-close {
+  position: absolute; top: 1rem; right: 1.5rem;
+  font-size: 1.5rem; cursor: pointer; color: var(--text-dim);
+  background: none; border: none;
+}
+
+/* ── AUDIO ── */
+.audio-bar {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: var(--dark-2);
+  border-top: 1px solid var(--border-gold);
+  padding: 0.8rem 2rem;
+  display: flex; align-items: center; gap: 1.5rem;
+  z-index: 900;
+  transform: translateY(100%);
+  transition: transform 0.4s;
+}
+.audio-bar.show { transform: translateY(0); }
+.audio-track {
+  font-family: 'Cinzel', serif;
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  color: var(--gold);
+  flex: 1;
+}
+.audio-controls { display: flex; gap: 0.8rem; align-items: center; }
+.audio-btn {
+  background: none; border: none;
+  color: var(--text-dim); cursor: pointer; font-size: 1.1rem;
+  transition: color 0.3s;
+}
+.audio-btn:hover { color: var(--saffron); }
+.audio-progress {
+  flex: 1; height: 3px;
+  background: var(--dark-4);
+  border-radius: 2px; cursor: pointer;
+}
+.audio-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--saffron), var(--gold));
+  width: 30%;
+  border-radius: 2px;
+  transition: width 0.3s;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .community-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .timeline-line { left: 20px; }
+  .timeline-item, .timeline-item:nth-child(even) { flex-direction: column; padding-left: 50px; }
+  .timeline-content, .timeline-item:nth-child(odd) .timeline-content,
+  .timeline-item:nth-child(even) .timeline-content { width: 100%; margin: 0; transform: none; }
+  .timeline-dot { left: 20px; }
+  
+  
+  
+  .char-modal-header { flex-direction: column; }
+  .chatbot-window { width: calc(100vw - 2rem); right: 1rem; }
+}
+@media (max-width: 480px) {
+  .warriors-grid { grid-template-columns: 1fr; }
+  .chars-grid { grid-template-columns: 1fr; }
+  .forts-grid { grid-template-columns: 1fr; }
+  .battles-grid { grid-template-columns: 1fr; }
+  .stats-bar { padding: 1.5rem 1rem; }
+  .quiz-container { padding: 1.5rem; }
+}
+
+/* ── DARK/LIGHT TOGGLE ── */
+[data-theme="light"] {
+  --dark: #F5EDD5;
+  --dark-2: #EDE0C4;
+  --dark-3: #E5D4B0;
+  --dark-4: #D8C49A;
+  --dark-5: #CCBA8C;
+  --text: #2A1C0C;
+  --text-dim: #6B4C2A;
+  --border: #C8B98A;
+  --border-gold: rgba(212,175,55,0.4);
+  --cream: #0A0704;
+  --cream-dim: #4A3020;
+}
+
+/* ── SCROLL ANIMATIONS ── */
+.reveal { opacity: 0; transform: translateY(30px); transition: all 0.7s; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ── SPECIAL DECORATIONS ── */
+.ornament {
+  text-align: center;
+  color: var(--gold);
+  font-size: 1.5rem;
+  opacity: 0.4;
+  margin: 1rem 0;
+}
+.saffron-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--saffron), transparent);
+  margin: 2rem 0;
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    Shivnyanam
+    <span>शिवज्ञानम्</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#warriors" onclick="scrollTo('#warriors')">Warriors</a></li>
+    <li><a href="#characters">Characters</a></li>
+    <li><a href="#forts">Forts</a></li>
+    <li><a href="#battles">Battles</a></li>
+    <li><a href="#timeline">Timeline</a></li>
+    <li><a href="#quiz">Quiz</a></li>
+    <li><a href="#community">Community</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="lang-toggle">
+      <button class="lang-btn active" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('mr')">मर</button>
+    </div>
+    <button class="btn-secondary" onclick="openModal('auth')" style="padding:6px 16px;font-size:0.65rem;">⚔ Login</button>
+    <div class="hamburger" onclick="toggleMobileNav()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-nav-close" onclick="toggleMobileNav()">✕</button>
+  <a href="#warriors" onclick="toggleMobileNav()">Warriors</a>
+  <a href="#characters" onclick="toggleMobileNav()">Characters</a>
+  <a href="#forts" onclick="toggleMobileNav()">Forts</a>
+  <a href="#battles" onclick="toggleMobileNav()">Battles</a>
+  <a href="#timeline" onclick="toggleMobileNav()">Timeline</a>
+  <a href="#quiz" onclick="toggleMobileNav()">Quiz</a>
+  <a href="#community" onclick="toggleMobileNav()">Community</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-emblem">☸</div>
+  <div class="hero-content">
+    <span class="hero-subtitle">जय भवानी • जय शिवाजी</span>
+    <h1 class="hero-title" id="heroTitle">Chhatrapati<br>Shivaji Maharaj</h1>
+    <div class="hero-title-marathi" id="heroTitleM">छत्रपती शिवाजी महाराज</div>
+    <div class="hero-divider"><div class="hero-divider-icon">☸</div></div>
+    <p class="hero-quote" id="heroQuote">"The mountains, the forests, the valleys — they all belong to us. We shall carve our kingdom from this sacred soil and call it <em>Swarajya</em>."</p>
+    <p class="hero-quote hero-quote-marathi" id="heroQuoteM" style="display:none;">"डोंगर, जंगले, दऱ्या — हे सारे आपले आहे. या पवित्र भूमीतून आपण आपले राज्य निर्माण करू आणि त्यास <em>स्वराज्य</em> म्हणू."</p>
+    <p class="hero-quote-attribution">— Chhatrapati Shivaji Maharaj</p>
+    <p class="hero-intro" id="heroIntro">From the Deccan highlands rose an empire forged in courage, guided by Dharma, and built on the dreams of a free people. Discover the complete history of Swarajya.</p>
+    <p class="hero-intro" id="heroIntroM" style="display:none;">दख्खनच्या पठारावरून एक साम्राज्य उदयास आले — शौर्याने बनवलेले, धर्माने मार्गदर्शित आणि स्वतंत्र लोकांच्या स्वप्नांवर उभारलेले. स्वराज्याचा संपूर्ण इतिहास जाणून घ्या.</p>
+    <div class="hero-btns">
+      <a href="#characters" class="btn-primary">⚔ Explore History</a>
+      <a href="#timeline" class="btn-secondary">↓ View Timeline</a>
+      <button class="btn-secondary" onclick="showAudio()">♪ Audio History</button>
+    </div>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-num">350+</div>
+    <div class="stat-label">Years of Legacy</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">25+</div>
+    <div class="stat-label">Characters</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">20+</div>
+    <div class="stat-label">Forts</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">300+</div>
+    <div class="stat-label">Battles Fought</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">1674</div>
+    <div class="stat-label">Coronation Year</div>
+  </div>
+</div>
+
+<!-- FEATURED WARRIORS -->
+<section id="warriors">
+  <div class="section-header reveal">
+    <span class="section-tag">Hall of Valor</span>
+    <h2 class="section-title">Legendary Warriors</h2>
+    <div class="section-marathi">महान योद्धे</div>
+    <div class="section-line"><div class="section-line-icon">⚔</div></div>
+    <p class="section-desc">The brave souls who gave their lives to build and protect Swarajya</p>
+  </div>
+  <div class="warriors-grid" id="warriorsGrid">
+    <!-- JS renders -->
+  </div>
+</section>
+
+<!-- CHARACTERS SECTION -->
+<section id="characters">
+  <div class="section-header reveal">
+    <span class="section-tag">Historical Figures</span>
+    <h2 class="section-title">Characters of Swarajya</h2>
+    <div class="section-marathi">स्वराज्याचे शिल्पकार</div>
+    <div class="section-line"><div class="section-line-icon">☸</div></div>
+    <p class="section-desc">25+ historical figures who shaped the destiny of the Maratha Empire</p>
+  </div>
+  <div class="search-bar">
+    <input class="search-input" type="text" placeholder="Search characters... / पात्र शोधा..." id="charSearch" oninput="filterChars()">
+  </div>
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterByCategory(this, 'all')">All / सर्व</button>
+    <button class="filter-btn" onclick="filterByCategory(this, 'royal')">Royal Family</button>
+    <button class="filter-btn" onclick="filterByCategory(this, 'warrior')">Warriors</button>
+    <button class="filter-btn" onclick="filterByCategory(this, 'admin')">Administrators</button>
+  </div>
+  <div class="chars-grid" id="charsGrid">
+    <!-- JS renders -->
+  </div>
+</section>
+
+<!-- FORTS SECTION -->
+<section id="forts">
+  <div class="section-header reveal">
+    <span class="section-tag">Fortresses of Swarajya</span>
+    <h2 class="section-title">Historic Forts</h2>
+    <div class="section-marathi">ऐतिहासिक किल्ले</div>
+    <div class="section-line"><div class="section-line-icon">🏰</div></div>
+    <p class="section-desc">The stone guardians of Swarajya — 20+ forts with complete history and travel info</p>
+  </div>
+  <div class="forts-grid" id="fortsGrid">
+    <!-- JS renders -->
+  </div>
+</section>
+
+<!-- BATTLES SECTION -->
+<section id="battles">
+  <div class="section-header reveal">
+    <span class="section-tag">Military Campaigns</span>
+    <h2 class="section-title">Famous Battles</h2>
+    <div class="section-marathi">ऐतिहासिक युद्धे</div>
+    <div class="section-line"><div class="section-line-icon">⚔</div></div>
+    <p class="section-desc">Strategic brilliance and unmatched courage that defined the Maratha Empire</p>
+  </div>
+  <div class="battles-grid" id="battlesGrid">
+    <!-- JS renders -->
+  </div>
+</section>
+
+<!-- SWARAJYA MAP -->
+<section id="swarajya-map">
+  <div class="section-header reveal">
+    <span class="section-tag">Interactive Map</span>
+    <h2 class="section-title">Swarajya Territory</h2>
+    <div class="section-marathi">स्वराज्याचा नकाशा</div>
+    <div class="section-line"><div class="section-line-icon">🗺</div></div>
+  </div>
+  <div class="map-container reveal">
+    <div class="map-placeholder">
+      <div class="map-title-overlay">Maharashtra · Deccan · Konkan</div>
+      <div style="font-family:'Cinzel',serif;color:var(--text-dim);font-size:0.8rem;letter-spacing:2px;">SWARAJYA INTERACTIVE MAP</div>
+      <div class="map-dots" id="mapDots"></div>
+    </div>
+    <div style="margin-top:1.5rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;" id="mapLegend"></div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline">
+  <div class="section-header reveal">
+    <span class="section-tag">Chronicles of History</span>
+    <h2 class="section-title">Timeline of Swarajya</h2>
+    <div class="section-marathi">स्वराज्याचा कालक्रम</div>
+    <div class="section-line"><div class="section-line-icon">📜</div></div>
+  </div>
+  <div class="timeline-container" id="timelineContainer">
+    <div class="timeline-line"></div>
+    <!-- JS renders -->
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+  <div class="section-header reveal">
+    <span class="section-tag">Test Your Knowledge</span>
+    <h2 class="section-title">Swarajya Quiz</h2>
+    <div class="section-marathi">स्वराज्य प्रश्नमंजुषा</div>
+    <div class="section-line"><div class="section-line-icon">🏆</div></div>
+  </div>
+  <div class="quiz-container reveal">
+    <div class="quiz-header">
+      <div class="quiz-score">
+        <div class="quiz-score-item">
+          <div class="quiz-score-num" id="qScore">0</div>
+          <div class="quiz-score-label">Score</div>
+        </div>
+        <div class="quiz-score-item">
+          <div class="quiz-score-num" id="qNum">1</div>
+          <div class="quiz-score-label">Question</div>
+        </div>
+        <div class="quiz-score-item">
+          <div class="quiz-score-num" id="qTotal">10</div>
+          <div class="quiz-score-label">Total</div>
+        </div>
+      </div>
+      <div>
+        <span style="font-family:'Cinzel',serif;font-size:0.65rem;letter-spacing:2px;color:var(--saffron);text-transform:uppercase;" id="qLevel">Beginner</span>
+      </div>
+    </div>
+    <div class="quiz-progress-bar">
+      <div class="quiz-progress-fill" id="qProgress"></div>
+    </div>
+    <p class="quiz-question" id="qQuestion"></p>
+    <div class="quiz-options" id="qOptions"></div>
+    <button class="btn-primary" onclick="nextQuestion()" id="qNext" style="display:none;">Next Question →</button>
+    <div id="qResult" style="display:none;text-align:center;padding:1rem;">
+      <div style="font-family:'Cinzel Decorative',serif;font-size:2rem;color:var(--gold);margin-bottom:1rem;" id="qFinalScore"></div>
+      <div style="font-family:'Cinzel',serif;font-size:0.8rem;letter-spacing:2px;color:var(--text-dim);" id="qMessage"></div>
+      <button class="btn-primary" onclick="restartQuiz()" style="margin-top:1rem;">Play Again</button>
+    </div>
+  </div>
+  <div class="leaderboard reveal" style="margin-top:3rem;">
+    <div class="lb-header">🏆 Leaderboard — Top Swarajya Scholars</div>
+    <div id="leaderboard"></div>
+  </div>
+</section>
+
+<!-- COMMUNITY -->
+<section id="community">
+  <div class="section-header reveal">
+    <span class="section-tag">Join the Movement</span>
+    <h2 class="section-title">Community</h2>
+    <div class="section-marathi">समुदाय</div>
+    <div class="section-line"><div class="section-line-icon">🤝</div></div>
+  </div>
+  <div class="community-grid reveal">
+    <div class="community-card">
+      <div class="community-icon">📸</div>
+      <div class="community-title">Upload Fort Photos</div>
+      <div class="community-desc">Share your fort trek photos. Submit for admin review and get featured on the forts section. Keep the legacy alive.</div>
+      <button class="btn-primary" style="margin-top:1.5rem;" onclick="openModal('upload')">Upload Photo</button>
+    </div>
+    <div class="community-card">
+      <div class="community-icon">💬</div>
+      <div class="community-title">Discussion Forum</div>
+      <div class="community-desc">Discuss history, share insights, and connect with fellow history enthusiasts. Share the spirit of Swarajya.</div>
+      <button class="btn-secondary" style="margin-top:1.5rem;">Join Forum</button>
+    </div>
+    <div class="community-card">
+      <div class="community-icon">📜</div>
+      <div class="community-title">Earn Certificates</div>
+      <div class="community-desc">Complete quizzes and earn official Shivnyanam certificates. Share your achievement and inspire others.</div>
+      <button class="btn-secondary" style="margin-top:1.5rem;" onclick="generateCert()">Get Certificate</button>
+    </div>
+    <div class="community-card">
+      <div class="community-icon">🗣️</div>
+      <div class="community-title">Share Your Story</div>
+      <div class="community-desc">Write about your visit to forts, your connection to Maratha history, or your research on the empire.</div>
+      <button class="btn-secondary" style="margin-top:1.5rem;">Write Post</button>
+    </div>
+  </div>
+</section>
+
+<!-- ADMIN PANEL -->
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">Shivnyanam</div>
+      <p class="footer-tagline">A tribute to the greatest warrior-king of India — Chhatrapati Shivaji Maharaj. Preserving history, inspiring generations.</p>
+      <div style="margin-top:1.5rem;font-family:'Mukta',sans-serif;font-size:0.9rem;color:var(--saffron);">जय भवानी • जय शिवाजी • जय महाराष्ट्र</div>
+    </div>
+    <div>
+      <div class="footer-heading">Explore</div>
+      <ul class="footer-links">
+        <li><a href="#warriors">Warriors</a></li>
+        <li><a href="#characters">Characters</a></li>
+        <li><a href="#forts">Forts</a></li>
+        <li><a href="#battles">Battles</a></li>
+        <li><a href="#timeline">Timeline</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Learn</div>
+      <ul class="footer-links">
+        <li><a href="#quiz">Take Quiz</a></li>
+        <li><a href="#community">Community</a></li>
+        <li><a href="#swarajya-map">Swarajya Map</a></li>
+        <li><a href="#">Audio Narrations</a></li>
+        <li><a href="#">Blogs</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">About</div>
+      <ul class="footer-links">
+        <li><a href="#">About Shivnyanam</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Contribute</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2024 Shivnyanam. All rights reserved. Built with 🧡 for Swarajya.</div>
+    <div class="footer-jai">जय शिवाजी महाराज!</div>
+  </div>
+</footer>
+
+<!-- AUTH MODAL -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('auth')">✕</button>
+    <div class="modal-title">Enter Swarajya</div>
+    <div class="modal-tabs">
+      <button class="modal-tab active" onclick="switchTab(this,'login')">Login</button>
+      <button class="modal-tab" onclick="switchTab(this,'register')">Register</button>
+    </div>
+    <div id="loginForm">
+      <div class="form-group"><label class="form-label">Email</label><input class="form-input" type="email" placeholder="your@email.com"></div>
+      <div class="form-group"><label class="form-label">Password</label><input class="form-input" type="password" placeholder="••••••••"></div>
+      <button class="btn-primary" style="width:100%;justify-content:center;margin-top:1rem;" onclick="handleLogin()">⚔ Enter Swarajya</button>
+    </div>
+    <div id="registerForm" style="display:none;">
+      <div class="form-group"><label class="form-label">Name</label><input class="form-input" type="text" placeholder="Your name"></div>
+      <div class="form-group"><label class="form-label">Email</label><input class="form-input" type="email" placeholder="your@email.com"></div>
+      <div class="form-group"><label class="form-label">Password</label><input class="form-input" type="password" placeholder="••••••••"></div>
+      <button class="btn-primary" style="width:100%;justify-content:center;margin-top:1rem;" onclick="handleRegister()">Join Swarajya</button>
+    </div>
+  </div>
+</div>
+
+<!-- UPLOAD MODAL -->
+<div class="modal-overlay" id="uploadModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('upload')">✕</button>
+    <div class="modal-title">Upload Fort Photo</div>
+    <div class="form-group"><label class="form-label">Select Fort</label><select class="form-input" style="cursor:pointer;"><option>Raigad Fort</option><option>Sinhagad Fort</option><option>Rajgad Fort</option><option>Torna Fort</option></select></div>
+    <div class="form-group"><label class="form-label">Photo</label><input class="form-input" type="file" accept="image/*"></div>
+    <div class="form-group"><label class="form-label">Description</label><textarea class="form-input" rows="3" placeholder="Describe your photo..."></textarea></div>
+    <button class="btn-primary" style="width:100%;justify-content:center;margin-top:1rem;" onclick="handleUpload()">📸 Submit for Review</button>
+  </div>
+</div>
+
+<!-- CHARACTER MODAL -->
+<div class="modal-overlay" id="charModal">
+  <div class="modal char-modal">
+    <button class="modal-close" onclick="closeModal('char')">✕</button>
+    <div id="charModalContent"></div>
+  </div>
+</div>
+
+<!-- CHATBOT -->
+<button class="chatbot-toggle" onclick="toggleChat()" title="Ask Maharaj AI">🏹</button>
+<div class="chatbot-window" id="chatbot">
+  <div class="chatbot-header">
+    <div class="chatbot-avatar">🦁</div>
+    <div class="chatbot-header-text">
+      <div class="chatbot-header-name">Ask Maharaj</div>
+      <div class="chatbot-header-status">● AI History Guide</div>
+    </div>
+    <button style="background:none;border:none;color:var(--text-dim);cursor:pointer;" onclick="toggleChat()">✕</button>
+  </div>
+  <div class="chatbot-messages" id="chatMessages">
+    <div class="chat-msg chat-msg-bot">🙏 Jay Shivaji! I am your guide to the history of Swarajya. Ask me about Chhatrapati Shivaji Maharaj, the Maratha Empire, forts, battles, or warriors!</div>
+  </div>
+  <div class="chatbot-input-area">
+    <input class="chatbot-input" id="chatInput" placeholder="Ask about history..." onkeypress="if(event.key==='Enter')sendChat()">
+    <button class="chatbot-send" onclick="sendChat()">➤</button>
+  </div>
+</div>
+
+<!-- AUDIO BAR -->
+<div class="audio-bar" id="audioBar">
+  <div>🎵</div>
+  <div class="audio-track" id="audioTrack">Raigad Fort — Historical Narration</div>
+  <div class="audio-controls">
+    <button class="audio-btn">⏮</button>
+    <button class="audio-btn" id="audioPlayBtn" onclick="toggleAudio()">▶</button>
+    <button class="audio-btn">⏭</button>
+  </div>
+  <div class="audio-progress" onclick="seekAudio(event)"><div class="audio-fill" id="audioFill"></div></div>
+  <button class="audio-btn" onclick="hideAudio()">✕</button>
+</div>
+
+<!-- NOTIFICATION -->
+<div class="notification" id="notification">
+  <div class="notification-title" id="notifTitle">Success!</div>
+  <div class="notification-text" id="notifText">Action completed.</div>
+</div>
+
+<script>
+// ══════════════════════════════════════
+// DATA — localStorage मधून load होतं (CMS शी connected)
+// ══════════════════════════════════════
+const STORE_KEY = 'shivnyanam_data_v1';
+
+// Default fallback data (CMS नसेल तर हे वापरतो)
+const DEFAULT_DATA = {
+  chars: [
+    {id:1,icon:'👑',name:'Chhatrapati Shivaji Maharaj',nameM:'छत्रपती शिवाजी महाराज',role:'Founder of Swarajya',cat:'royal',born:'Feb 19, 1630',died:'Apr 3, 1680',desc:'Born at Shivneri Fort, Shivaji Maharaj founded the Maratha Empire through courage, strategy, and Dharma. He captured his first fort (Torna) at age 16 and was crowned Chhatrapati in 1674 at Raigad.',quote:'My sword is for justice and protection of the weak.',legacy:'Founded the Maratha Empire, challenged Mughal supremacy, established a just and secular administration.'},
+    {id:2,icon:'🌹',name:'Rajmata Jijabai',nameM:'राजमाता जिजाऊ',role:'Mother of Swarajya',cat:'royal',born:'1598',died:'1674',desc:'The visionary mother who instilled the dream of Swarajya in young Shivaji through her wisdom and stories of Ramayana and Mahabharata.',quote:'A child raised in righteousness will build a righteous kingdom.',legacy:'Without Jijabai, there would be no Swarajya.'},
+    {id:3,icon:'⚔',name:'Tanaji Malusare',nameM:'तानाजी मालुसरे',role:'General',cat:'warrior',born:'~1600',died:'Feb 4, 1670',desc:'The Lion of Swarajya. Abandoned his son\'s wedding to capture Sinhagad Fort. Led 500 warriors in a daring night assault. Mortally wounded but victorious.',quote:'Either I capture this fort or die trying.',legacy:'Fort renamed Sinhagad in his honor. Shivaji wept: "Gad ala pan sinha gela."'},
+    {id:4,icon:'🛡',name:'Baji Prabhu Deshpande',nameM:'बाजी प्रभू देशपांडे',role:'Subhedar',cat:'warrior',born:'~1615',died:'Jul 13, 1660',desc:'Held Ghod Khind (Pavan Khind) with just 300 warriors against thousands of Bijapur soldiers for 6+ hours until he heard the cannon from Vishalgad.',quote:'I will not let even one soldier pass while I breathe.',legacy:'Pass renamed "Pavan Khind" (Holy Pass). Immortal symbol of loyalty and sacrifice.'},
+    {id:5,icon:'📜',name:'Ramchandra Pant Amatya',nameM:'रामचंद्र पंत अमात्य',role:'Prime Minister',cat:'admin',born:'~1650',died:'~1716',desc:'Author of Adnyapatra — the administrative manual of Swarajya. Held the empire together with brilliant administration.',quote:'Administration is Dharma.',legacy:'His Adnyapatra remains one of the greatest administrative texts of medieval India.'},
+  ],
+  forts: [
+    {id:1,icon:'🏯',name:'Raigad Fort',nameM:'रायगड किल्ला',year:1656,district:'Raigad',difficulty:'moderate',desc:'Capital of Swarajya. Chhatrapati Shivaji Maharaj was crowned here on June 6, 1674.',battles:'Coronation 1674 · Mughal Siege 1689',trek:'3–4 hrs or ropeway',importance:'Capital of the Maratha Empire · Site of Coronation'},
+    {id:2,icon:'🏰',name:'Rajgad Fort',nameM:'राजगड किल्ला',year:1648,district:'Pune',difficulty:'hard',desc:'Capital of Swarajya for 26 years before Raigad. Called the "King of Forts."',battles:'26 years as Swarajya capital',trek:'4–5 hrs · Challenging',importance:'26-year capital · Strategic position'},
+    {id:3,icon:'🏔',name:'Torna Fort',nameM:'तोरणा किल्ला',year:1646,district:'Pune',difficulty:'hard',desc:'First fort captured by 16-year-old Shivaji in 1646. The birth of Swarajya.',battles:'First fort capture 1646',trek:'4–5 hrs · Very challenging',importance:'First fort captured · Birth of Swarajya'},
+    {id:4,icon:'⛰',name:'Sinhagad Fort',nameM:'सिंहगड किल्ला',year:1670,district:'Pune',difficulty:'easy',desc:'Renamed from Kondhana after Tanaji Malusare\'s legendary night assault.',battles:'Battle of Sinhagad 1670',trek:'1–2 hrs · Easy',importance:'Tanaji\'s sacrifice · Most beloved fort'},
+    {id:5,icon:'⛰',name:'Pratapgad Fort',nameM:'प्रतापगड किल्ला',year:1656,district:'Satara',difficulty:'moderate',desc:'Site of the famous Afzal Khan encounter in 1659.',battles:'Afzal Khan Encounter 1659',trek:'2–3 hrs',importance:'Afzal Khan battle · Sacred Bhavani temple'},
+  ],
+  battles: [
+    {id:1,icon:'⚔',year:'1659',name:'Afzal Khan Encounter',nameM:'अफझलखान वध',location:'Pratapgad Fort',outcome:'victory',strategy:'Shivaji anticipated treachery. He wore chain mail and concealed wagh nakh. When Afzal Khan attacked, Shivaji struck first.',result:'Complete Maratha Victory.',importance:'Established Shivaji as an unstoppable force. Transformed the balance of power in the Deccan.'},
+    {id:2,icon:'🌙',year:'1663',name:'Shaista Khan Raid',nameM:'शाईस्तेखानावरील छापा',location:'Lal Mahal, Pune',outcome:'victory',strategy:'400-man night commando raid disguised as a wedding procession at 1 AM.',result:'Shaista Khan fled losing three fingers.',importance:'Mughals realized no place was safe from Shivaji.'},
+    {id:3,icon:'🔥',year:'1664',name:'Sack of Surat',nameM:'सुरतेची लूट',location:'Surat (Gujarat)',outcome:'victory',strategy:'4,000 cavalry attacked the wealthiest Mughal port. City looted for six days.',result:'Massive treasury acquired.',importance:'Funded the Maratha navy. Proved Shivaji could strike anywhere.'},
+    {id:4,icon:'🦁',year:'1670',name:'Battle of Sinhagad',nameM:'सिंहगडाची लढाई',location:'Sinhagad Fort',outcome:'victory',strategy:'Tanaji Malusare led 500 warriors in a daring night assault using a trained monitor lizard.',result:'Victory. Tanaji martyred.',importance:'"Gad ala pan sinha gela." Fort renamed Sinhagad.'},
+    {id:5,icon:'🛡',year:'1660',name:'Battle of Pavan Khind',nameM:'पावनखिंडीची लढाई',location:'Ghod Khind',outcome:'victory',strategy:'Baji Prabhu with 300 soldiers held the pass for 6+ hours against 10,000+.',result:'Shivaji escaped. Baji Prabhu martyred.',importance:'Pass renamed Pavan Khind (Holy Pass).'},
+    {id:6,icon:'📜',year:'1665',name:'Siege of Purandar',nameM:'पुरंदरचा वेढा',location:'Purandar Fort',outcome:'treaty',strategy:'Mirza Raja Jai Singh brought 100,000 Mughal soldiers. Murarbaji died defending heroically.',result:'Treaty of Purandar signed.',importance:'Tactical retreat to survive and fight on.'},
+  ],
+  timeline: [
+    {id:1,year:'1630',event:'Birth at Shivneri Fort',desc:'Chhatrapati Shivaji Maharaj is born on February 19, 1630, at Shivneri Fort to Shahaji Bhosale and Rajmata Jijabai.'},
+    {id:2,year:'1646',event:'Capture of Torna — Swarajya Begins',desc:'At just 16 years of age, Shivaji captures Torna Fort. This is the first act of Swarajya.'},
+    {id:3,year:'1659',event:'Afzal Khan Encounter at Pratapgad',desc:'Bijapur General Afzal Khan is defeated. Shivaji\'s reputation spreads across the Deccan.'},
+    {id:4,year:'1674',event:'Coronation — Chhatrapati!',desc:'On June 6, 1674, Shivaji is crowned Chhatrapati at Raigad Fort. The first Hindu king crowned in the Deccan in centuries.'},
+    {id:5,year:'1680',event:'Maharaj Attains Heaven',desc:'On April 3, 1680, Chhatrapati Shivaji Maharaj departs at Raigad Fort. His legacy — Swarajya — continues.'},
+  ],
+  quiz: [
+    {id:1,q:'Where was Chhatrapati Shivaji Maharaj born?',opts:['Raigad Fort','Shivneri Fort','Torna Fort','Rajgad Fort'],ans:1,topic:'general',difficulty:'easy'},
+    {id:2,q:'Which was the FIRST fort captured by Shivaji Maharaj?',opts:['Sinhagad','Pratapgad','Torna Fort','Purandar'],ans:2,topic:'fort',difficulty:'easy'},
+    {id:3,q:'Who held Pavan Khind with 300 warriors to save Shivaji?',opts:['Tanaji Malusare','Murarbaji Deshpande','Baji Prabhu Deshpande','Netaji Palkar'],ans:2,topic:'warrior',difficulty:'medium'},
+    {id:4,q:'In which year was Shivaji Maharaj crowned Chhatrapati?',opts:['1664','1670','1674','1680'],ans:2,topic:'general',difficulty:'easy'},
+    {id:5,q:'What weapon did Shivaji use in the Afzal Khan encounter?',opts:['Sword','Spear','Wagh Nakh (Tiger Claws)','Axe'],ans:2,topic:'battle',difficulty:'medium'},
+    {id:6,q:'Who was the mother of Chhatrapati Shivaji Maharaj?',opts:['Tarabai','Soyrabai','Jijabai','Putalabai'],ans:2,topic:'warrior',difficulty:'easy'},
+    {id:7,q:'Which fort was renamed Sinhagad after Tanaji\'s sacrifice?',opts:['Torna','Kondhana','Raigad','Lohagad'],ans:1,topic:'fort',difficulty:'medium'},
+    {id:8,q:'What was the capital of Swarajya for the last years of Shivaji\'s reign?',opts:['Rajgad','Torna','Raigad','Purandar'],ans:2,topic:'fort',difficulty:'medium'},
+    {id:9,q:'At which battle did Baji Prabhu Deshpande sacrifice his life?',opts:['Sinhagad','Pratapgad','Pavan Khind','Purandar'],ans:2,topic:'battle',difficulty:'hard'},
+    {id:10,q:'Who was Shivaji\'s father?',opts:['Shahaji Bhosale','Maloji Bhosale','Sambhaji Bhosale','Jijoji Bhosale'],ans:0,topic:'general',difficulty:'medium'},
+  ]
+};
+
+// ★ DATA LOAD — CMS localStorage मधून, नाहीतर default
+function loadSiteData() {
+  try {
+    const saved = localStorage.getItem(STORE_KEY);
+    return saved ? JSON.parse(saved) : DEFAULT_DATA;
+  } catch(e) { return DEFAULT_DATA; }
+}
+
+let SITE_DB = loadSiteData();
+
+// Alias arrays (website च्या functions साठी)
+let WARRIORS   = SITE_DB.chars.slice(0, 6); // Featured 6
+let CHARACTERS = SITE_DB.chars;
+let FORTS      = SITE_DB.forts.map(f => ({...f, tags:[f.difficulty, f.district||'Maharashtra'].filter(Boolean)}));
+let BATTLES    = SITE_DB.battles;
+let TIMELINE_DATA = [...SITE_DB.timeline].sort((a,b)=>parseInt(a.year)-parseInt(b.year));
+let QUIZ_DATA  = SITE_DB.quiz;
+
+const LEADERBOARD = [
+  { rank: '1', class: 'first', name: 'Arjun Bhosale', score: '1850' },
+  { rank: '2', class: 'second', name: 'Priya Patil', score: '1720' },
+  { rank: '3', class: 'third', name: 'Saurabh Shinde', score: '1650' },
+  { rank: '4', class: '', name: 'Meera Jadhav', score: '1590' },
+  { rank: '5', class: '', name: 'Rohit Gaikwad', score: '1480' },
+];
+
+const MAP_FORTS = [
+  { name: 'Raigad', top: '62%', left: '32%' },
+  { name: 'Sinhagad', top: '45%', left: '38%' },
+  { name: 'Rajgad', top: '47%', left: '35%' },
+  { name: 'Torna', top: '50%', left: '33%' },
+  { name: 'Shivneri', top: '35%', left: '40%' },
+  { name: 'Pratapgad', top: '58%', left: '30%' },
+  { name: 'Panhala', top: '70%', left: '28%' },
+  { name: 'Vijaydurg', top: '68%', left: '20%' },
+  { name: 'Sindhudurg', top: '75%', left: '18%' },
+  { name: 'Purandar', top: '48%', left: '43%' },
+];
+
+const CHATBOT_RESPONSES = {
+  keywords: {
+    shivaji: 'Chhatrapati Shivaji Maharaj (1630–1680) was born at Shivneri Fort. He founded the Maratha Empire — a kingdom built on justice, Dharma, and the dreams of his people. His mother Jijabai shaped his character. He fought and defeated the Mughals, Bijapuris, and even challenged European powers! 🙏',
+    tanaji: 'Tanaji Malusare is the Lion of Swarajya! 🦁 He captured Sinhagad Fort (then Kondhana) in 1670 by climbing the cliff with a monitor lizard\'s rope at night. He defeated the Mughal commander but was mortally wounded. Shivaji Maharaj wept: "Gad ala pan sinha gela" — the fort came, but the lion left. 😢',
+    raigad: 'Raigad Fort is the capital of Swarajya and the most sacred Maratha fort! 🏯 Shivaji Maharaj was crowned Chhatrapati here in 1674. It is also his final resting place. The fort has 1737 steps or a ropeway. Visit early morning for the best experience!',
+    battle: 'The Maratha Empire fought hundreds of battles! Key ones include: ⚔️ Afzal Khan Encounter (1659), Shaista Khan Raid (1663), Sack of Surat (1664), Battle of Sinhagad (1670), and the epic 27-year resistance against Aurangzeb. Which battle would you like to know more about?',
+    jijabai: 'Rajmata Jijabai — the Mother of Swarajya! 🌹 She was a woman of extraordinary vision and strength. She told young Shivaji stories of Lord Ram and Mahabharata heroes to instill courage. She dreamed of a kingdom free from foreign rule and raised Shivaji to fulfill that dream.',
+    coronation: 'The coronation of Shivaji Maharaj on June 6, 1674, at Raigad Fort was a historic moment! 👑 He became the first Hindu king to be crowned in the Deccan in centuries. Vedic rituals were performed by Gaga Bhatt. The entire Deccan celebrated. Swarajya became an officially recognized empire!',
+    default: 'Jay Shivaji! 🙏 I can tell you about: Shivaji Maharaj\'s life, Maratha warriors, historic forts, famous battles, the coronation, Rajmata Jijabai, and more! What would you like to know?'
+  }
+};
+
+// ══════════════════════════════════════
+// STATE
+// ══════════════════════════════════════
+let currentLang = 'en';
+let currentQuizQ = 0;
+let quizScore = 0;
+let quizAnswered = false;
+let currentCategory = 'all';
+let isLoggedIn = false;
+let isAdminVisible = false;
+let audioPlaying = false;
+let audioProgress = 30;
+
+// ══════════════════════════════════════
+// RENDER FUNCTIONS
+// ══════════════════════════════════════
+
+function renderWarriors() {
+  const grid = document.getElementById('warriorsGrid');
+  const featured = SITE_DB.chars.slice(0, 6);
+  grid.innerHTML = featured.map(w => `
+    <div class="warrior-card reveal" onclick="openCharModal('${w.name.replace(/'/g,"\\'")}')">
+      <div class="warrior-badge badge-${w.cat||'warrior'}">${w.cat||'warrior'}</div>
+      <div class="warrior-avatar">${w.icon||'⚔'}</div>
+      <div class="warrior-name">${w.name}</div>
+      <div class="warrior-name-marathi">${w.nameM||''}</div>
+      <div class="warrior-role">${w.role||''}</div>
+      <div class="warrior-desc">${(w.desc||'').substring(0,120)}...</div>
+    </div>
+  `).join('');
+}
+
+function renderChars() {
+  const grid = document.getElementById('charsGrid');
+  const search = document.getElementById('charSearch').value.toLowerCase();
+  const filtered = SITE_DB.chars.filter(c =>
+    (currentCategory === 'all' || (c.cat||c.category) === currentCategory) &&
+    (c.name.toLowerCase().includes(search) || (c.nameM||'').includes(search) || (c.role||'').toLowerCase().includes(search))
+  );
+  grid.innerHTML = filtered.map(c => `
+    <div class="char-card reveal">
+      <div class="char-card-header">
+        <div class="char-icon">${c.icon||'⚔'}</div>
+        <div class="char-name">${c.name}</div>
+        <div class="char-name-m">${c.nameM||''}</div>
+        <span class="char-category cat-${c.cat||c.category||'warrior'}">${c.cat||c.category||'warrior'}</span>
+      </div>
+      <div class="char-card-body">
+        <p class="char-desc">${(c.desc||'').substring(0,120)}...</p>
+        <div class="char-quote">"${(c.quote||'').replace(/"/g,'').substring(0,80)}${(c.quote||'').length>80?'...':''}"</div>
+        <button class="char-btn" onclick="openCharModal('${c.name.replace(/'/g,"\\'")}')">View Full Profile →</button>
+      </div>
+    </div>
+  `).join('');
+  revealOnScroll();
+}
+
+function renderForts() {
+  const grid = document.getElementById('fortsGrid');
+  grid.innerHTML = SITE_DB.forts.map(f => `
+    <div class="fort-card reveal">
+      <div class="fort-img">
+        ${f.icon||'🏰'}
+        <div class="fort-img-overlay"></div>
+        <div class="fort-difficulty diff-${f.difficulty||'moderate'}">${f.difficulty||'moderate'}</div>
+      </div>
+      <div class="fort-body">
+        <div class="fort-name">${f.name}</div>
+        <div class="fort-name-m">${f.nameM||''}</div>
+        <div class="fort-meta">
+          <div class="fort-meta-item">Year: <span>${f.year||'—'}</span></div>
+          <div class="fort-meta-item">District: <span>${f.district||'Maharashtra'}</span></div>
+        </div>
+        <div class="fort-desc">${f.desc||''}</div>
+        ${f.battles?`<div class="fort-meta-item" style="margin-bottom:0.5rem;">⚔ <span>${f.battles}</span></div>`:''}
+        ${f.trek?`<div class="fort-meta-item" style="margin-bottom:0.8rem;">🥾 <span>${f.trek}</span></div>`:''}
+        <div class="fort-tags">
+          <span class="fort-tag">${f.difficulty||'moderate'}</span>
+          ${f.district?`<span class="fort-tag">${f.district}</span>`:''}
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderBattles() {
+  const grid = document.getElementById('battlesGrid');
+  grid.innerHTML = SITE_DB.battles.map(b => `
+    <div class="battle-card reveal">
+      <div class="battle-header">
+        <div class="battle-year">${b.year||'—'}</div>
+        <div class="battle-name">${b.name}</div>
+        <div class="battle-name-m">${b.nameM||''}</div>
+      </div>
+      <div class="battle-body">
+        <div class="battle-section-title">Strategy</div>
+        <p class="battle-text">${b.strategy||''}</p>
+        <div class="battle-section-title">Significance</div>
+        <p class="battle-text">${b.importance||''}</p>
+        <div class="battle-outcome">
+          <div class="battle-outcome-label">Outcome</div>
+          <div class="battle-outcome-text">${b.result||b.outcome||'—'}</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderTimeline() {
+  const container = document.getElementById('timelineContainer');
+  const line = container.querySelector('.timeline-line');
+  const sorted = [...SITE_DB.timeline].sort((a,b)=>parseInt(a.year)-parseInt(b.year));
+  sorted.forEach((t, i) => {
+    const item = document.createElement('div');
+    item.className = 'timeline-item';
+    item.innerHTML = `
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-year">${t.year}</div>
+        <div class="timeline-event">${t.event}</div>
+        <p class="timeline-desc">${t.desc}</p>
+      </div>
+    `;
+    container.appendChild(item);
+  });
+}
+
+function renderMap() {
+  const dots = document.getElementById('mapDots');
+  dots.innerHTML = MAP_FORTS.map(f => `
+    <div class="map-dot" style="top:${f.top};left:${f.left};" title="${f.name}">
+      <div class="map-dot-label">${f.name}</div>
+    </div>
+  `).join('');
+  const legend = document.getElementById('mapLegend');
+  legend.innerHTML = MAP_FORTS.slice(0,5).map(f =>
+    `<span style="font-family:'Cinzel',serif;font-size:0.65rem;color:var(--saffron);letter-spacing:1px;">● ${f.name}</span>`
+  ).join('');
+}
+
+function renderQuiz() {
+  if (currentQuizQ >= SITE_DB.quiz.length) {
+    showResult();
+    return;
+  }
+  const q = SITE_DB.quiz[currentQuizQ];
+  document.getElementById('qNum').textContent = currentQuizQ + 1;
+  document.getElementById('qQuestion').textContent = q.q;
+  document.getElementById('qProgress').style.width = ((currentQuizQ / SITE_DB.quiz.length) * 100) + '%';
+  document.getElementById('qNext').style.display = 'none';
+  quizAnswered = false;
+  const opts = document.getElementById('qOptions');
+  const letters = ['A','B','C','D'];
+  opts.innerHTML = q.opts.map((o, i) => `
+    <button class="quiz-option" onclick="answerQuiz(${i})">
+      <span class="quiz-option-letter">${letters[i]}</span>
+      ${o}
+    </button>
+  `).join('');
+}
+
+function renderLeaderboard() {
+  document.getElementById('leaderboard').innerHTML = LEADERBOARD.map(l => `
+    <div class="lb-item">
+      <div class="lb-rank ${l.class}">${l.rank}</div>
+      <div class="lb-name">${l.name}</div>
+      <div class="lb-score">${l.score} pts</div>
+    </div>
+  `).join('');
+}
+
+
+
+// ══════════════════════════════════════
+// QUIZ LOGIC
+// ══════════════════════════════════════
+
+function answerQuiz(idx) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+  const q = SITE_DB.quiz[currentQuizQ];
+  const opts = document.querySelectorAll('.quiz-option');
+  opts.forEach((o, i) => {
+    if (i === q.ans) o.classList.add('correct');
+    else if (i === idx && i !== q.ans) o.classList.add('wrong');
+    o.style.pointerEvents = 'none';
+  });
+  if (idx === q.ans) {
+    quizScore += 100;
+    document.getElementById('qScore').textContent = quizScore;
+  }
+  document.getElementById('qNext').style.display = 'inline-flex';
+}
+
+function nextQuestion() {
+  currentQuizQ++;
+  renderQuiz();
+}
+
+function showResult() {
+  document.getElementById('qOptions').style.display = 'none';
+  document.getElementById('qNext').style.display = 'none';
+  document.getElementById('qResult').style.display = 'block';
+  const pct = (quizScore / (SITE_DB.quiz.length * 100)) * 100;
+  document.getElementById('qFinalScore').textContent = quizScore + ' / ' + (SITE_DB.quiz.length * 100);
+  const msg = pct >= 80 ? '🏆 Excellent! You are a true scholar of Swarajya!' : pct >= 60 ? '⚔ Good effort! Keep studying the history of Swarajya.' : '📜 Keep learning! Every warrior starts as a student.';
+  document.getElementById('qMessage').textContent = msg;
+}
+
+function restartQuiz() {
+  currentQuizQ = 0;
+  quizScore = 0;
+  document.getElementById('qScore').textContent = '0';
+  document.getElementById('qOptions').style.display = 'flex';
+  document.getElementById('qResult').style.display = 'none';
+  renderQuiz();
+}
+
+// ══════════════════════════════════════
+// MODALS
+// ══════════════════════════════════════
+
+function openModal(type) {
+  document.getElementById(type + 'Modal').classList.add('open');
+}
+
+function closeModal(type) {
+  document.getElementById(type + 'Modal').classList.remove('open');
+}
+
+function openCharModal(name) {
+  const c = SITE_DB.chars.find(x => x.name === name);
+  if (!c) return;
+  const cat = (c.cat || c.category || 'warrior').toUpperCase();
+  const quote = c.quote || '';
+  const legacy = c.legacy || `The legacy of ${c.name} lives on in every Maratha heart.`;
+  const born = c.born ? `<div class="char-modal-role" style="margin-top:.3rem;font-size:.75rem">Born: ${c.born}${c.died ? ' · Died: '+c.died : ''}</div>` : '';
+  document.getElementById('charModalContent').innerHTML = `
+    <div class="char-modal-header">
+      <div class="char-modal-icon">${c.icon || '⚔'}</div>
+      <div>
+        <div class="char-modal-name">${c.name}</div>
+        <div class="char-modal-name-m">${c.nameM || ''}</div>
+        <div class="char-modal-role">${c.role || ''} · ${cat}</div>
+        ${born}
+      </div>
+    </div>
+    <div class="char-modal-section">
+      <div class="char-modal-section-title">History / इतिहास</div>
+      <p class="char-modal-text">${c.desc || ''}</p>
+    </div>
+    ${quote ? `<div class="char-modal-section">
+      <div class="char-modal-section-title">Memorable Quote</div>
+      <div class="char-modal-quote">"${quote}"</div>
+    </div>` : ''}
+    <div class="char-modal-section">
+      <div class="char-modal-section-title">Legacy</div>
+      <p class="char-modal-text">${legacy}</p>
+    </div>
+  `;
+  openModal('char');
+}
+
+function switchTab(btn, tab) {
+  document.querySelectorAll('.modal-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('loginForm').style.display = tab === 'login' ? 'block' : 'none';
+  document.getElementById('registerForm').style.display = tab === 'register' ? 'block' : 'none';
+}
+
+// ══════════════════════════════════════
+// FILTERS
+// ══════════════════════════════════════
+
+function filterByCategory(btn, cat) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentCategory = cat;
+  renderChars();
+}
+
+function filterChars() { renderChars(); }
+
+// ══════════════════════════════════════
+// LANGUAGE
+// ══════════════════════════════════════
+
+function setLang(lang) {
+  currentLang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector(`.lang-btn[onclick="setLang('${lang}')"]`).classList.add('active');
+  
+  const marathiEls = document.querySelectorAll('[id$="M"]');
+  const englishEls = document.querySelectorAll('[id^="heroTitle"]:not([id$="M"]), [id^="heroIntro"]:not([id$="M"]), [id^="heroQuote"]:not([id$="M"])');
+  
+  if (lang === 'mr') {
+    document.getElementById('heroTitle').style.display = 'none';
+    document.getElementById('heroTitleM').style.display = 'block';
+    document.getElementById('heroQuote').style.display = 'none';
+    document.getElementById('heroQuoteM').style.display = 'block';
+    document.getElementById('heroIntro').style.display = 'none';
+    document.getElementById('heroIntroM').style.display = 'block';
+  } else {
+    document.getElementById('heroTitle').style.display = 'block';
+    document.getElementById('heroTitleM').style.display = 'none';
+    document.getElementById('heroQuote').style.display = 'block';
+    document.getElementById('heroQuoteM').style.display = 'none';
+    document.getElementById('heroIntro').style.display = 'block';
+    document.getElementById('heroIntroM').style.display = 'none';
+  }
+}
+
+// ══════════════════════════════════════
+// ADMIN
+// ══════════════════════════════════════
+
+
+
+
+
+// ══════════════════════════════════════
+// AUTH HANDLERS
+// ══════════════════════════════════════
+
+function handleLogin() {
+  isLoggedIn = true;
+  closeModal('auth');
+  notify('Welcome to Swarajya! Jay Shivaji! 🙏');
+}
+
+function handleRegister() {
+  closeModal('auth');
+  notify('Account created! Welcome to Shivnyanam! 🏹');
+}
+
+function handleUpload() {
+  closeModal('upload');
+  notify('Photo submitted for admin review! Thank you! 📸');
+}
+
+// ══════════════════════════════════════
+// CHATBOT
+// ══════════════════════════════════════
+
+function toggleChat() {
+  document.getElementById('chatbot').classList.toggle('open');
+}
+
+function sendChat() {
+  const input = document.getElementById('chatInput');
+  const msg = input.value.trim();
+  if (!msg) return;
+  
+  const msgs = document.getElementById('chatMessages');
+  msgs.innerHTML += `<div class="chat-msg chat-msg-user">${msg}</div>`;
+  input.value = '';
+  
+  setTimeout(() => {
+    const lower = msg.toLowerCase();
+    let response = CHATBOT_RESPONSES.keywords.default;
+    for (const [key, val] of Object.entries(CHATBOT_RESPONSES.keywords)) {
+      if (key !== 'default' && lower.includes(key)) { response = val; break; }
+    }
+    msgs.innerHTML += `<div class="chat-msg chat-msg-bot">${response}</div>`;
+    msgs.scrollTop = msgs.scrollHeight;
+  }, 600);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+// ══════════════════════════════════════
+// AUDIO
+// ══════════════════════════════════════
+
+function showAudio() {
+  document.getElementById('audioBar').classList.add('show');
+  document.body.style.paddingBottom = '60px';
+}
+
+function hideAudio() {
+  document.getElementById('audioBar').classList.remove('show');
+  document.body.style.paddingBottom = '0';
+  audioPlaying = false;
+  document.getElementById('audioPlayBtn').textContent = '▶';
+}
+
+function toggleAudio() {
+  audioPlaying = !audioPlaying;
+  document.getElementById('audioPlayBtn').textContent = audioPlaying ? '⏸' : '▶';
+  if (audioPlaying) {
+    const interval = setInterval(() => {
+      if (!audioPlaying) { clearInterval(interval); return; }
+      audioProgress = Math.min(100, audioProgress + 0.5);
+      document.getElementById('audioFill').style.width = audioProgress + '%';
+      if (audioProgress >= 100) { clearInterval(interval); audioPlaying = false; document.getElementById('audioPlayBtn').textContent = '▶'; }
+    }, 200);
+  }
+}
+
+function seekAudio(e) {
+  const bar = e.currentTarget;
+  const pct = (e.offsetX / bar.offsetWidth) * 100;
+  audioProgress = pct;
+  document.getElementById('audioFill').style.width = pct + '%';
+}
+
+// ══════════════════════════════════════
+// NOTIFICATIONS
+// ══════════════════════════════════════
+
+function notify(text, title='Jay Shivaji!') {
+  document.getElementById('notifTitle').textContent = title;
+  document.getElementById('notifText').textContent = text;
+  const n = document.getElementById('notification');
+  n.classList.add('show');
+  setTimeout(() => n.classList.remove('show'), 3000);
+}
+
+// ══════════════════════════════════════
+// CERTIFICATE
+// ══════════════════════════════════════
+
+function generateCert() {
+  if (!isLoggedIn) { openModal('auth'); return; }
+  notify('Certificate generated! Download link sent to your email. 🏆');
+}
+
+// ══════════════════════════════════════
+// MOBILE NAV
+// ══════════════════════════════════════
+
+function toggleMobileNav() {
+  document.getElementById('mobileNav').classList.toggle('open');
+}
+
+// ══════════════════════════════════════
+// SCROLL ANIMATIONS
+// ══════════════════════════════════════
+
+function revealOnScroll() {
+  const reveals = document.querySelectorAll('.reveal');
+  const tl = document.querySelectorAll('.timeline-item');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => io.observe(r));
+  tl.forEach(t => io.observe(t));
+}
+
+// Close modals on overlay click
+document.querySelectorAll('.modal-overlay').forEach(o => {
+  o.addEventListener('click', e => {
+    if (e.target === o) o.classList.remove('open');
+  });
+});
+
+// ══════════════════════════════════════
+// INIT
+// ══════════════════════════════════════
+
+document.addEventListener('DOMContentLoaded', () => {
+  // ★ CMS मधून fresh data load करा
+  SITE_DB = loadSiteData();
+
+  renderWarriors();
+  renderChars();
+  renderForts();
+  renderBattles();
+  renderTimeline();
+  renderMap();
+  renderQuiz();
+  renderLeaderboard();
+  revealOnScroll();
+
+  // CMS data असेल तर notify करा
+  const hasCMSData = !!localStorage.getItem(STORE_KEY);
+  if(hasCMSData) {
+    const banner = document.createElement('div');
+    banner.style.cssText = 'position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);background:rgba(212,175,55,.15);border:1px solid rgba(212,175,55,.4);color:#D4AF37;font-family:Cinzel,serif;font-size:.62rem;letter-spacing:2px;padding:6px 16px;z-index:500;border-radius:2px;pointer-events:none;';
+    banner.textContent = '✓ CMS Data Loaded';
+    document.body.appendChild(banner);
+    setTimeout(()=>banner.remove(), 3000);
+  }
+
+  // Nav active state on scroll
+  window.addEventListener('scroll', () => {
+    revealOnScroll();
+  });
+  
+  // Keyboard close for modals
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-overlay').forEach(o => o.classList.remove('open'));
+      document.getElementById('mobileNav').classList.remove('open');
+    }
+  });
+  
+  // Chat enter key
+  document.getElementById('chatInput').addEventListener('keypress', e => {
+    if (e.key === 'Enter') sendChat();
+  });
+});
+</script>
+</body>
+</html>

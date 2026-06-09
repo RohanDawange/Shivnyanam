@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shivnyanam — Admin & Exam System</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Philosopher:ital,wght@0,400;0,700;1,400&family=Mukta:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --saffron: #FF6B00; --saffron-l: #FF8C38; --saffron-g: rgba(255,107,0,.12);
+  --gold: #D4AF37; --gold-l: #F5D370; --gold-g: rgba(212,175,55,.1);
+  --dark: #08060200; --d1: #0E0904; --d2: #160D05; --d3: #1E1208;
+  --d4: #28180A; --d5: #34200E; --d6: #42280E;
+  --text: #E8D5B0; --tdim: #9A8050; --tcream: #F5EDD5;
+  --border: rgba(212,175,55,.18); --border2: rgba(212,175,55,.35);
+  --red: #CC2200; --green: #1A8A1A; --blue: #1A5A8A;
+  --tap: 44px;
+}
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+html { scroll-behavior:smooth; }
+body { font-family:'Philosopher',serif; background:#0E0904; color:var(--text); min-height:100vh; overflow-x:hidden; }
+::-webkit-scrollbar { width:5px; } ::-webkit-scrollbar-track { background:#0E0904; }
+::-webkit-scrollbar-thumb { background:var(--saffron); border-radius:3px; }
+button,input,select,textarea { font-family:inherit; -webkit-appearance:none; outline:none; }
+:focus-visible { outline:2px solid var(--saffron); outline-offset:2px; }
+
+/* ══ LAYOUT ══ */
+.app { display:flex; flex-direction:column; min-height:100vh; }
+
+/* ══ TOP BAR ══ */
+.topbar {
+  position:fixed; top:0; left:0; right:0; z-index:900;
+  background:rgba(14,9,4,.97); backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  display:flex; align-items:center; gap:1rem; padding:.7rem 1.2rem;
+  height:60px;
+}
+.logo { font-family:'Cinzel Decorative',serif; font-size:1.1rem; font-weight:900;
+  background:linear-gradient(135deg,var(--saffron),var(--gold)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; flex:1; }
+.logo sub { display:block; font-family:'Cinzel',serif; font-size:.5rem; letter-spacing:4px; color:var(--tdim); -webkit-text-fill-color:var(--tdim); }
+.topbar-btns { display:flex; gap:.5rem; }
+.tbtn { padding:6px 14px; font-family:'Cinzel',serif; font-size:.62rem; letter-spacing:1.5px; text-transform:uppercase;
+  border:1px solid var(--border2); background:transparent; color:var(--tdim); cursor:pointer; transition:all .25s; border-radius:2px; }
+.tbtn:hover,.tbtn.active { background:var(--saffron); color:#fff; border-color:var(--saffron); }
+.tbtn.gold { border-color:var(--gold); color:var(--gold); }
+.tbtn.gold:hover { background:var(--gold); color:#000; }
+
+/* ══ MAIN AREA ══ */
+.content { padding-top:60px; flex:1; }
+
+/* ══ PAGE / VIEW SYSTEM ══ */
+.view { display:none; }
+.view.active { display:block; animation:fadeIn .35s ease; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+
+/* ══ HOME DASHBOARD ══ */
+.hero-dash {
+  background:radial-gradient(ellipse at 50% 0%,#3A1A00 0%,transparent 60%),#0E0904;
+  padding:3rem 1.5rem; text-align:center; border-bottom:1px solid var(--border);
+  position:relative; overflow:hidden;
+}
+.hero-dash::before { content:'☸'; position:absolute; font-size:20rem; opacity:.03;
+  top:50%; left:50%; transform:translate(-50%,-50%); animation:rotateSlow 60s linear infinite; }
+@keyframes rotateSlow { to{transform:translate(-50%,-50%) rotate(360deg)} }
+.dash-tag { font-family:'Cinzel',serif; font-size:.65rem; letter-spacing:5px; color:var(--saffron); text-transform:uppercase; display:block; margin-bottom:.6rem; }
+.dash-title { font-family:'Cinzel Decorative',serif; font-size:clamp(1.6rem,5vw,3rem); font-weight:900;
+  background:linear-gradient(180deg,#fff 0%,var(--gold-l) 50%,var(--saffron) 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.dash-sub { font-family:'Cinzel',serif; font-size:.75rem; letter-spacing:3px; color:var(--tdim); margin:.4rem 0 1.5rem; }
+
+/* Stat cards */
+.dash-stats { display:grid; grid-template-columns:repeat(2,1fr); gap:1rem; padding:1.5rem; max-width:900px; margin:0 auto; }
+@media(min-width:600px){.dash-stats{grid-template-columns:repeat(5,1fr)}}
+.stat-card { background:var(--d3); border:1px solid var(--border); padding:1.2rem; text-align:center; cursor:pointer; transition:all .3s; position:relative; overflow:hidden; }
+.stat-card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,var(--saffron),var(--gold)); transform:scaleX(0); transition:transform .3s; }
+.stat-card:hover::before { transform:scaleX(1); }
+.stat-card:hover { transform:translateY(-3px); box-shadow:0 12px 30px rgba(0,0,0,.4); }
+.stat-num { font-family:'Cinzel Decorative',serif; font-size:2rem; color:var(--saffron); display:block; line-height:1; }
+.stat-lab { font-family:'Cinzel',serif; font-size:.62rem; letter-spacing:2px; color:var(--tdim); text-transform:uppercase; display:block; margin-top:.3rem; }
+.stat-icon { font-size:1.5rem; margin-bottom:.4rem; display:block; }
+
+/* Quick nav grid */
+.dash-nav { display:grid; grid-template-columns:repeat(2,1fr); gap:1rem; padding:0 1.5rem 2rem; max-width:900px; margin:0 auto; }
+@media(min-width:600px){.dash-nav{grid-template-columns:repeat(4,1fr)}}
+.dash-nav-card { background:var(--d3); border:1px solid var(--border); padding:1.5rem 1rem; text-align:center;
+  cursor:pointer; transition:all .3s; border-radius:2px; }
+.dash-nav-card:hover { border-color:var(--saffron); background:var(--d4); transform:translateY(-2px); }
+.dash-nav-card:active { transform:scale(.97); }
+.dnc-icon { font-size:2rem; display:block; margin-bottom:.5rem; }
+.dnc-title { font-family:'Cinzel',serif; font-size:.8rem; font-weight:700; color:#fff; margin-bottom:.2rem; }
+.dnc-desc { font-size:.72rem; color:var(--tdim); }
+
+/* ══ SECTION HEADER ══ */
+.sec-head { padding:1.5rem 1.5rem 1rem; display:flex; align-items:center; gap:1rem; flex-wrap:wrap; border-bottom:1px solid var(--border); }
+.sec-head-title { font-family:'Cinzel Decorative',serif; font-size:1.2rem; background:linear-gradient(135deg,var(--gold-l),var(--saffron)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; flex:1; }
+.sec-head-sub { font-family:'Cinzel',serif; font-size:.6rem; letter-spacing:3px; color:var(--tdim); text-transform:uppercase; display:block; }
+.add-btn { padding:9px 18px; font-family:'Cinzel',serif; font-size:.68rem; letter-spacing:2px; text-transform:uppercase;
+  background:linear-gradient(135deg,var(--saffron),var(--saffron-l)); color:#fff; border:none; cursor:pointer;
+  clip-path:polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%); transition:all .3s; white-space:nowrap; }
+.add-btn:hover { transform:translateY(-2px); box-shadow:0 6px 20px rgba(255,107,0,.3); }
+
+/* ══ DATA TABLE ══ */
+.table-wrap { overflow-x:auto; padding:1rem 1.5rem; }
+.data-table { width:100%; border-collapse:collapse; min-width:500px; }
+.data-table th { font-family:'Cinzel',serif; font-size:.62rem; letter-spacing:2px; text-transform:uppercase;
+  color:var(--tdim); padding:.6rem .8rem; text-align:left; border-bottom:1px solid var(--border); white-space:nowrap; }
+.data-table td { padding:.7rem .8rem; border-bottom:1px solid rgba(212,175,55,.08); font-size:.88rem; vertical-align:middle; }
+.data-table tr:hover td { background:var(--d3); }
+.data-table tr:last-child td { border-bottom:none; }
+.td-name { font-family:'Cinzel',serif; font-size:.85rem; color:#fff; }
+.td-name-m { font-family:'Mukta',sans-serif; font-size:.78rem; color:var(--gold); }
+.td-badge { padding:3px 9px; font-family:'Cinzel',serif; font-size:.55rem; letter-spacing:1px; text-transform:uppercase; border-radius:2px; white-space:nowrap; }
+.badge-royal { background:rgba(212,175,55,.15); color:var(--gold); border:1px solid rgba(212,175,55,.4); }
+.badge-warrior { background:rgba(255,107,0,.15); color:var(--saffron); border:1px solid rgba(255,107,0,.4); }
+.badge-admin { background:rgba(100,180,220,.12); color:#68C7E0; border:1px solid rgba(100,180,220,.3); }
+.badge-easy { background:rgba(50,200,80,.12); color:#50C850; border:1px solid rgba(50,200,80,.3); }
+.badge-moderate { background:rgba(255,180,0,.12); color:#FFB400; border:1px solid rgba(255,180,0,.3); }
+.badge-hard { background:rgba(255,60,60,.12); color:#FF6060; border:1px solid rgba(255,60,60,.3); }
+.action-btns { display:flex; gap:.4rem; }
+.act-btn { padding:5px 10px; font-family:'Cinzel',serif; font-size:.58rem; letter-spacing:1px; text-transform:uppercase;
+  border:1px solid; cursor:pointer; background:transparent; transition:all .2s; border-radius:2px; white-space:nowrap; }
+.edit-btn { color:var(--gold); border-color:rgba(212,175,55,.4); }
+.edit-btn:hover { background:var(--gold-g); }
+.del-btn { color:#FF6060; border-color:rgba(255,60,60,.3); }
+.del-btn:hover { background:rgba(255,60,60,.1); }
+
+/* Empty state */
+.empty-state { text-align:center; padding:3rem 1rem; color:var(--tdim); }
+.empty-icon { font-size:3rem; display:block; margin-bottom:.8rem; opacity:.5; }
+.empty-msg { font-family:'Cinzel',serif; font-size:.78rem; letter-spacing:2px; }
+
+/* ══ MODAL (Add/Edit form) ══ */
+.modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,.8); z-index:1000;
+  display:none; align-items:flex-end; justify-content:center; padding:0; }
+@media(min-width:600px){.modal-overlay{align-items:center;padding:1rem}}
+.modal-overlay.open { display:flex; }
+.modal { background:var(--d2); border:1px solid var(--border2); width:100%; max-width:600px;
+  max-height:90vh; overflow-y:auto; position:relative; border-radius:4px 4px 0 0; }
+@media(min-width:600px){.modal{border-radius:4px}}
+.modal-head { padding:1.2rem 1.5rem; background:linear-gradient(90deg,var(--d4),var(--d3)); border-bottom:1px solid var(--border);
+  display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:10; }
+.modal-title { font-family:'Cinzel',serif; font-size:.9rem; letter-spacing:2px; color:var(--gold); text-transform:uppercase; }
+.modal-close { width:var(--tap); height:var(--tap); background:none; border:none; color:var(--tdim); font-size:1.2rem; cursor:pointer; display:flex; align-items:center; justify-content:center; border-radius:50%; transition:all .2s; }
+.modal-close:hover { color:var(--saffron); background:var(--saffron-g); }
+.modal-body { padding:1.5rem; }
+.modal-footer { padding:1rem 1.5rem; border-top:1px solid var(--border); display:flex; gap:.8rem; justify-content:flex-end; flex-wrap:wrap; }
+
+/* Form elements */
+.form-row { margin-bottom:1.1rem; }
+.form-label { font-family:'Cinzel',serif; font-size:.62rem; letter-spacing:2px; text-transform:uppercase; color:var(--tdim); display:block; margin-bottom:.4rem; }
+.form-label span { color:var(--saffron); }
+.form-input,.form-select,.form-textarea {
+  width:100%; padding:11px 14px;
+  background:var(--d4); border:1px solid var(--border); color:var(--text);
+  font-size:.92rem; transition:border-color .25s; border-radius:2px;
+}
+.form-input:focus,.form-select:focus,.form-textarea:focus { border-color:var(--saffron); }
+.form-input::placeholder,.form-textarea::placeholder { color:var(--tdim); font-size:.85rem; }
+.form-select { cursor:pointer; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23D4AF37' stroke-width='1.5' fill='none'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 12px center; padding-right:32px; }
+.form-select option { background:var(--d4); }
+.form-textarea { resize:vertical; min-height:90px; line-height:1.6; }
+.form-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+@media(max-width:480px){.form-grid{grid-template-columns:1fr}}
+.btn-save { padding:11px 24px; font-family:'Cinzel',serif; font-size:.72rem; letter-spacing:2px; text-transform:uppercase;
+  background:linear-gradient(135deg,var(--saffron),var(--saffron-l)); color:#fff; border:none; cursor:pointer;
+  clip-path:polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%); transition:all .3s; }
+.btn-save:hover { transform:translateY(-2px); box-shadow:0 6px 20px rgba(255,107,0,.3); }
+.btn-cancel { padding:10px 20px; font-family:'Cinzel',serif; font-size:.72rem; letter-spacing:2px; text-transform:uppercase;
+  background:transparent; color:var(--tdim); border:1px solid var(--border); cursor:pointer; border-radius:2px; transition:all .2s; }
+.btn-cancel:hover { color:var(--text); border-color:var(--tdim); }
+
+/* ══ QUIZ QUESTION BUILDER ══ */
+.opts-builder { display:flex; flex-direction:column; gap:.5rem; }
+.opt-row { display:flex; align-items:center; gap:.5rem; }
+.opt-letter { width:28px; height:28px; border:1px solid var(--border2); border-radius:50%; font-family:'Cinzel',serif; font-size:.7rem;
+  display:flex; align-items:center; justify-content:center; color:var(--gold); flex-shrink:0; }
+.opt-input { flex:1; padding:8px 12px; background:var(--d4); border:1px solid var(--border); color:var(--text); font-size:.88rem; border-radius:2px; }
+.opt-input:focus { border-color:var(--saffron); outline:none; }
+.correct-radio { width:20px; height:20px; accent-color:var(--saffron); cursor:pointer; flex-shrink:0; }
+.correct-hint { font-family:'Cinzel',serif; font-size:.58rem; letter-spacing:1px; color:var(--tdim); white-space:nowrap; }
+
+/* ══ EXAM / QUIZ INTERFACE ══ */
+.exam-wrap { max-width:700px; margin:0 auto; padding:1.5rem; }
+.exam-header { text-align:center; padding:2rem 1rem 1.5rem; }
+.exam-title { font-family:'Cinzel Decorative',serif; font-size:clamp(1.3rem,4vw,2rem); font-weight:700;
+  background:linear-gradient(135deg,#fff,var(--gold-l)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.exam-meta { display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; flex-wrap:wrap; gap:.5rem; }
+.exam-meta-item { text-align:center; }
+.exam-meta-num { font-family:'Cinzel Decorative',serif; font-size:1.4rem; color:var(--saffron); display:block; line-height:1; }
+.exam-meta-lab { font-family:'Cinzel',serif; font-size:.55rem; letter-spacing:2px; color:var(--tdim); text-transform:uppercase; }
+.exam-prog { height:4px; background:var(--d4); border-radius:2px; margin-bottom:1.5rem; overflow:hidden; }
+.exam-prog-fill { height:100%; background:linear-gradient(90deg,var(--saffron),var(--gold)); transition:width .4s ease; }
+.exam-timer { font-family:'Cinzel Decorative',serif; font-size:1.6rem; color:var(--saffron); text-align:center;
+  margin-bottom:.8rem; }
+.exam-timer.warn { color:#FF4444; animation:pulse .6s ease infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.5} }
+.exam-q-card { background:var(--d3); border:1px solid var(--border); padding:1.5rem 1.5rem 1rem; margin-bottom:1rem; }
+.exam-q-num { font-family:'Cinzel',serif; font-size:.62rem; letter-spacing:3px; color:var(--saffron); text-transform:uppercase; margin-bottom:.6rem; display:block; }
+.exam-q-text { font-size:1rem; color:#fff; line-height:1.65; }
+.exam-opts { display:flex; flex-direction:column; gap:.7rem; }
+.exam-opt { padding:13px 16px; background:var(--d4); border:1px solid var(--border); color:var(--text);
+  font-size:.9rem; cursor:pointer; display:flex; align-items:center; gap:12px; min-height:var(--tap);
+  transition:all .2s; border-radius:2px; text-align:left; }
+.exam-opt:hover:not(:disabled) { border-color:var(--saffron); background:var(--saffron-g); }
+.exam-opt:active { transform:scale(.98); }
+.exam-opt.correct { border-color:#50C850; background:rgba(50,200,80,.12); color:#50C850; }
+.exam-opt.wrong { border-color:#FF5050; background:rgba(255,50,50,.1); color:#FF5050; }
+.exam-opt:disabled { cursor:not-allowed; }
+.opt-circle { width:30px; height:30px; border:1px solid currentColor; border-radius:50%;
+  display:flex; align-items:center; justify-content:center; font-family:'Cinzel',serif; font-size:.72rem; flex-shrink:0; }
+.exam-next-btn { width:100%; margin-top:1rem; padding:13px; font-family:'Cinzel',serif; font-size:.75rem;
+  letter-spacing:2px; text-transform:uppercase; background:linear-gradient(135deg,var(--saffron),var(--saffron-l));
+  color:#fff; border:none; cursor:pointer; clip-path:polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%); display:none; }
+
+/* Exam type selection */
+.exam-type-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin:1.5rem 0; }
+@media(min-width:600px){.exam-type-grid{grid-template-columns:repeat(3,1fr)}}
+.exam-type-card { background:var(--d3); border:2px solid var(--border); padding:1.3rem 1rem; text-align:center;
+  cursor:pointer; transition:all .3s; border-radius:4px; }
+.exam-type-card:hover,.exam-type-card.sel { border-color:var(--saffron); background:var(--d4); }
+.etc-icon { font-size:2rem; display:block; margin-bottom:.5rem; }
+.etc-name { font-family:'Cinzel',serif; font-size:.78rem; color:#fff; margin-bottom:.2rem; }
+.etc-desc { font-size:.72rem; color:var(--tdim); }
+.start-exam-btn { width:100%; padding:14px; font-family:'Cinzel',serif; font-size:.8rem; letter-spacing:3px; text-transform:uppercase;
+  background:linear-gradient(135deg,var(--saffron),var(--saffron-l)); color:#fff; border:none; cursor:pointer;
+  clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%); box-shadow:0 4px 20px rgba(255,107,0,.25); }
+.start-exam-btn:hover { transform:translateY(-2px); box-shadow:0 8px 30px rgba(255,107,0,.4); }
+
+/* Result screen */
+.result-card { background:var(--d3); border:1px solid var(--border2); padding:2rem; text-align:center; margin:1rem 0; position:relative; overflow:hidden; }
+.result-card::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 50% 0%,rgba(212,175,55,.06),transparent 60%); }
+.result-score { font-family:'Cinzel Decorative',serif; font-size:clamp(2rem,8vw,4rem); font-weight:900;
+  background:linear-gradient(180deg,#fff,var(--gold-l),var(--saffron)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; line-height:1; margin-bottom:.3rem; }
+.result-grade { font-family:'Cinzel',serif; font-size:1rem; color:var(--gold); letter-spacing:3px; text-transform:uppercase; margin-bottom:1rem; }
+.result-msg { font-size:.9rem; color:var(--tdim); line-height:1.7; margin-bottom:1.5rem; }
+.result-breakdown { display:grid; grid-template-columns:repeat(3,1fr); gap:.8rem; margin:1.2rem 0; }
+.rb-item { background:var(--d4); border:1px solid var(--border); padding:.8rem .5rem; text-align:center; }
+.rb-num { font-family:'Cinzel Decorative',serif; font-size:1.4rem; display:block; line-height:1; }
+.rb-lab { font-family:'Cinzel',serif; font-size:.58rem; letter-spacing:1px; color:var(--tdim); text-transform:uppercase; }
+.result-btns { display:flex; gap:.8rem; justify-content:center; flex-wrap:wrap; margin-top:1.2rem; }
+.r-btn { padding:11px 22px; font-family:'Cinzel',serif; font-size:.7rem; letter-spacing:2px; text-transform:uppercase;
+  cursor:pointer; transition:all .3s; border-radius:2px; }
+.r-btn-prim { background:linear-gradient(135deg,var(--saffron),var(--saffron-l)); color:#fff; border:none;
+  clip-path:polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%); }
+.r-btn-sec { background:transparent; color:var(--gold); border:1px solid var(--gold); }
+.r-btn-sec:hover { background:var(--gold-g); }
+
+/* ══ TOAST ══ */
+.toast { position:fixed; bottom:1.5rem; right:1.5rem; background:var(--d3); border:1px solid var(--gold);
+  padding:.8rem 1.2rem; z-index:9999; transform:translateX(130%); transition:transform .4s cubic-bezier(.34,1.56,.64,1);
+  max-width:300px; box-shadow:0 8px 30px rgba(0,0,0,.5); border-radius:2px; }
+.toast.show { transform:translateX(0); }
+.toast-title { font-family:'Cinzel',serif; font-size:.75rem; color:var(--gold); margin-bottom:.2rem; }
+.toast-text { font-size:.78rem; color:var(--tdim); line-height:1.5; }
+
+/* ══ CONFIRM DIALOG ══ */
+.confirm-overlay { position:fixed; inset:0; background:rgba(0,0,0,.85); z-index:1100; display:none; align-items:center; justify-content:center; padding:1.5rem; }
+.confirm-overlay.open { display:flex; }
+.confirm-box { background:var(--d2); border:1px solid rgba(204,34,0,.5); padding:1.8rem; max-width:380px; width:100%; text-align:center; border-radius:4px; }
+.confirm-icon { font-size:2.5rem; display:block; margin-bottom:.8rem; }
+.confirm-title { font-family:'Cinzel',serif; font-size:.9rem; color:#fff; margin-bottom:.4rem; }
+.confirm-msg { font-size:.85rem; color:var(--tdim); line-height:1.6; margin-bottom:1.2rem; }
+.confirm-btns { display:flex; gap:.8rem; justify-content:center; }
+.conf-yes { padding:10px 22px; background:var(--red); color:#fff; border:none; cursor:pointer; font-family:'Cinzel',serif; font-size:.68rem; letter-spacing:2px; text-transform:uppercase; border-radius:2px; transition:all .2s; }
+.conf-yes:hover { background:#FF3300; transform:translateY(-1px); }
+.conf-no { padding:9px 20px; background:transparent; color:var(--tdim); border:1px solid var(--border); cursor:pointer; font-family:'Cinzel',serif; font-size:.68rem; letter-spacing:2px; text-transform:uppercase; border-radius:2px; transition:all .2s; }
+.conf-no:hover { color:var(--text); }
+
+/* ══ SEARCH BAR ══ */
+.search-bar { padding:.8rem 1.5rem; border-bottom:1px solid var(--border); display:flex; gap:.8rem; align-items:center; flex-wrap:wrap; }
+.search-input-wrap { position:relative; flex:1; min-width:200px; }
+.search-icon { position:absolute; left:11px; top:50%; transform:translateY(-50%); color:var(--tdim); font-size:.9rem; pointer-events:none; }
+.search-inp { width:100%; padding:9px 12px 9px 34px; background:var(--d3); border:1px solid var(--border); color:var(--text); font-size:.88rem; border-radius:4px; transition:border-color .2s; }
+.search-inp:focus { border-color:var(--saffron); }
+.search-inp::placeholder { color:var(--tdim); }
+.filter-sel { padding:9px 30px 9px 12px; background:var(--d3); border:1px solid var(--border); color:var(--tdim); font-family:'Cinzel',serif; font-size:.62rem; letter-spacing:1px; border-radius:4px; cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23D4AF37' stroke-width='1.5' fill='none'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 8px center; }
+
+/* ══ TIMELINE VIEW ══ */
+.tl-wrap { padding:1.5rem; max-width:700px; margin:0 auto; }
+.tl-item { display:flex; gap:1rem; margin-bottom:1.5rem; }
+.tl-dot-col { display:flex; flex-direction:column; align-items:center; }
+.tl-dot { width:14px; height:14px; background:var(--saffron); border-radius:50%; border:3px solid #0E0904; box-shadow:0 0 10px rgba(255,107,0,.5); flex-shrink:0; }
+.tl-line { flex:1; width:2px; background:linear-gradient(180deg,var(--saffron),rgba(212,175,55,.2)); margin-top:4px; }
+.tl-card { flex:1; background:var(--d3); border:1px solid var(--border); padding:1rem 1.2rem; margin-bottom:.5rem; }
+.tl-year-badge { font-family:'Cinzel Decorative',serif; font-size:1.2rem; color:var(--saffron); line-height:1; }
+.tl-event-name { font-family:'Cinzel',serif; font-size:.9rem; color:#fff; margin:.2rem 0 .4rem; }
+.tl-desc { font-size:.82rem; color:var(--tdim); line-height:1.65; }
+.tl-actions { display:flex; gap:.4rem; margin-top:.6rem; }
+
+/* ══ BATTLES ══ */
+.battle-card-admin { background:var(--d3); border:1px solid var(--border); padding:1rem 1.2rem 1rem 1.5rem; border-left:3px solid var(--saffron); margin-bottom:.8rem; }
+.battle-year-badge { font-family:'Cinzel Decorative',serif; font-size:1.1rem; color:var(--saffron); opacity:.6; }
+.battle-name-en { font-family:'Cinzel',serif; font-size:.9rem; color:#fff; }
+.battle-name-mr { font-family:'Mukta',sans-serif; font-size:.78rem; color:var(--gold); }
+.badge-victory { background:rgba(50,200,80,.12); color:#50C850; border:1px solid rgba(50,200,80,.3); }
+.badge-defeat  { background:rgba(255,60,60,.12); color:#FF6060; border:1px solid rgba(255,60,60,.3); }
+.badge-treaty  { background:rgba(100,150,255,.12); color:#99AAFF; border:1px solid rgba(100,150,255,.3); }
+
+/* ══ MOBILE RESPONSIVE ══ */
+@media(max-width:600px){
+  .topbar { padding:.6rem .8rem; }
+  .logo { font-size:.9rem; }
+  .tbtn { padding:5px 10px; font-size:.55rem; }
+  .sec-head { padding:1rem; gap:.6rem; }
+  .sec-head-title { font-size:1rem; }
+  .table-wrap { padding:.8rem; }
+  .exam-wrap { padding:1rem; }
+  .exam-type-grid { grid-template-columns:1fr 1fr; }
+  .modal-body { padding:1rem; }
+}
+/* ══ LOGIN SCREEN ══ */
+.login-overlay {
+  position:fixed; inset:0; z-index:9999;
+  background:radial-gradient(ellipse at 50% 30%, #3A1A00 0%, #0E0904 60%);
+  display:flex; align-items:center; justify-content:center;
+  padding:1.5rem;
+}
+.login-overlay.hidden { display:none; }
+.login-box {
+  background:var(--d2); border:1px solid var(--border2);
+  padding:2.5rem 2rem; width:100%; max-width:380px;
+  text-align:center; position:relative; overflow:hidden;
+}
+.login-box::before {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(ellipse at 50% 0%, rgba(212,175,55,.06), transparent 60%);
+  pointer-events:none;
+}
+.login-emblem {
+  font-size:3.5rem; display:block; margin-bottom:.8rem;
+  animation:rotateSlow 30s linear infinite;
+}
+.login-title {
+  font-family:'Cinzel Decorative',serif; font-size:1.4rem; font-weight:900;
+  background:linear-gradient(135deg,var(--saffron),var(--gold));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  margin-bottom:.2rem;
+}
+.login-sub {
+  font-family:'Cinzel',serif; font-size:.6rem; letter-spacing:4px;
+  color:var(--tdim); text-transform:uppercase; margin-bottom:2rem;
+}
+.login-label {
+  font-family:'Cinzel',serif; font-size:.62rem; letter-spacing:2px;
+  text-transform:uppercase; color:var(--tdim); display:block;
+  text-align:left; margin-bottom:.4rem;
+}
+.login-input {
+  width:100%; padding:13px 16px;
+  background:var(--d4); border:1px solid var(--border);
+  color:var(--text); font-size:1rem; letter-spacing:3px;
+  text-align:center; border-radius:2px;
+  transition:border-color .25s, box-shadow .25s;
+  margin-bottom:1rem;
+}
+.login-input:focus {
+  border-color:var(--saffron);
+  box-shadow:0 0 0 3px rgba(255,107,0,.1);
+  outline:none;
+}
+.login-input.shake {
+  animation:shake .4s ease;
+  border-color:var(--red) !important;
+}
+@keyframes shake {
+  0%,100%{transform:translateX(0)}
+  20%{transform:translateX(-8px)}
+  40%{transform:translateX(8px)}
+  60%{transform:translateX(-5px)}
+  80%{transform:translateX(5px)}
+}
+.login-btn {
+  width:100%; padding:13px;
+  font-family:'Cinzel',serif; font-size:.78rem; letter-spacing:3px;
+  text-transform:uppercase;
+  background:linear-gradient(135deg,var(--saffron),var(--saffron-l));
+  color:#fff; border:none; cursor:pointer;
+  clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);
+  box-shadow:0 4px 20px rgba(255,107,0,.25);
+  transition:all .3s;
+}
+.login-btn:hover { transform:translateY(-2px); box-shadow:0 8px 30px rgba(255,107,0,.4); }
+.login-btn:active { transform:scale(.97); }
+.login-error {
+  font-family:'Cinzel',serif; font-size:.68rem; letter-spacing:1px;
+  color:var(--red); margin-top:.8rem; min-height:1.2em;
+}
+.login-attempts {
+  font-family:'Cinzel',serif; font-size:.58rem; letter-spacing:1px;
+  color:var(--tdim); margin-top:.5rem;
+}
+.login-divider {
+  display:flex; align-items:center; gap:.8rem; margin:1.5rem 0 1rem;
+}
+.login-divider::before,.login-divider::after {
+  content:''; flex:1; height:1px;
+  background:linear-gradient(90deg,transparent,var(--border2));
+}
+.login-divider::after { background:linear-gradient(90deg,var(--border2),transparent); }
+.login-divider span { font-size:.8rem; color:var(--tdim); }
+.logout-btn {
+  position:fixed; bottom:1.5rem; left:1.5rem; z-index:800;
+  padding:7px 14px; font-family:'Cinzel',serif; font-size:.6rem;
+  letter-spacing:1.5px; text-transform:uppercase;
+  background:var(--d3); border:1px solid var(--border);
+  color:var(--tdim); cursor:pointer; transition:all .25s; border-radius:2px;
+}
+.logout-btn:hover { border-color:var(--red); color:var(--red); }
+</style>
+</head>
+<body>
+<!-- ══ LOGIN SCREEN ══ -->
+<div class="login-overlay" id="loginOverlay">
+  <div class="login-box">
+    <span class="login-emblem">☸</span>
+    <div class="login-title">Shivnyanam</div>
+    <div class="login-sub">Admin Panel · Protected Access</div>
+
+    <label class="login-label">Admin Password</label>
+    <input class="login-input" id="loginInput" type="password"
+      placeholder="••••••••"
+      onkeypress="if(event.key==='Enter')doLogin()"
+      autocomplete="current-password">
+
+    <button class="login-btn" onclick="doLogin()">🔐 Enter Admin Panel</button>
+
+    <div class="login-error" id="loginError"></div>
+    <div class="login-attempts" id="loginAttempts"></div>
+
+    <div class="login-divider"><span>🏹</span></div>
+    <div style="font-family:'Philosopher',serif;font-size:.78rem;color:var(--tdim);line-height:1.7">
+      हे Admin Panel फक्त authorized users साठी आहे.<br>
+      <span style="color:var(--saffron)">जय भवानी · जय शिवाजी</span>
+    </div>
+  </div>
+</div>
+
+<!-- Logout button (visible after login) -->
+<button class="logout-btn hidden" id="logoutBtn" onclick="doLogout()">🔓 Logout</button>
+
+<div class="app">
+
+<!-- ══ TOP BAR ══ -->
+<header class="topbar">
+  <div class="logo">Shivnyanam <sub>Admin & Exam Panel</sub></div>
+  <div class="topbar-btns">
+    <button class="tbtn active" onclick="showView('home')">🏠</button>
+    <button class="tbtn" onclick="showView('chars')">⚔ Warriors</button>
+    <button class="tbtn" onclick="showView('forts')">🏰 Forts</button>
+    <button class="tbtn" onclick="showView('battles')">🗡 Battles</button>
+    <button class="tbtn" onclick="showView('timeline')">📜 Timeline</button>
+    <button class="tbtn" onclick="showView('quiz')">❓ Quiz</button>
+    <button class="tbtn gold" onclick="showView('exam')">🏆 Exam</button>
+  </div>
+</header>
+
+<main class="content">
+
+  <!-- ══ HOME VIEW ══ -->
+  <div class="view active" id="view-home">
+    <div class="hero-dash">
+      <span class="dash-tag">Admin Management System</span>
+      <h1 class="dash-title">Shivnyanam CMS</h1>
+      <div class="dash-sub">शिवज्ञानम् · Content & Exam Panel</div>
+    </div>
+
+    <div class="dash-stats" id="dashStats"></div>
+
+    <div style="padding:1rem 1.5rem .5rem;text-align:center">
+      <span style="font-family:'Cinzel',serif;font-size:.65rem;letter-spacing:3px;color:var(--tdim);text-transform:uppercase">Quick Navigation</span>
+    </div>
+    <div class="dash-nav">
+      <div class="dash-nav-card" onclick="showView('chars')">
+        <span class="dnc-icon">⚔</span>
+        <div class="dnc-title">Warriors</div>
+        <div class="dnc-desc">Add/Edit characters</div>
+      </div>
+      <div class="dash-nav-card" onclick="showView('forts')">
+        <span class="dnc-icon">🏰</span>
+        <div class="dnc-title">Forts</div>
+        <div class="dnc-desc">Manage fort data</div>
+      </div>
+      <div class="dash-nav-card" onclick="showView('battles')">
+        <span class="dnc-icon">🗡</span>
+        <div class="dnc-title">Battles</div>
+        <div class="dnc-desc">Famous battles & wars</div>
+      </div>
+      <div class="dash-nav-card" onclick="showView('timeline')">
+        <span class="dnc-icon">📜</span>
+        <div class="dnc-title">Timeline</div>
+        <div class="dnc-desc">Historical events</div>
+      </div>
+      <div class="dash-nav-card" onclick="showView('quiz')">
+        <span class="dnc-icon">❓</span>
+        <div class="dnc-title">Quiz Questions</div>
+        <div class="dnc-desc">Add MCQ questions</div>
+      </div>
+      <div class="dash-nav-card" onclick="showView('exam')" style="border-color:rgba(255,107,0,.3)">
+        <span class="dnc-icon">🏆</span>
+        <div class="dnc-title">Start Exam</div>
+        <div class="dnc-desc">Timed exam system</div>
+      </div>
+      <div class="dash-nav-card" onclick="exportData()">
+        <span class="dnc-icon">💾</span>
+        <div class="dnc-title">Export Data</div>
+        <div class="dnc-desc">Download JSON backup</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ CHARACTERS VIEW ══ -->
+  <div class="view" id="view-chars">
+    <div class="sec-head">
+      <div><div class="sec-head-sub">Content Manager</div><div class="sec-head-title">⚔ Warriors & Characters</div></div>
+      <button class="add-btn" onclick="openModal('char')">+ Add Warrior</button>
+    </div>
+    <div class="search-bar">
+      <div class="search-input-wrap"><span class="search-icon">🔍</span><input class="search-inp" id="charSearch" placeholder="Search by name, role..." oninput="renderCharsTable()"></div>
+      <select class="filter-sel" id="charFilter" onchange="renderCharsTable()">
+        <option value="all">All Categories</option>
+        <option value="royal">👑 Royal</option>
+        <option value="warrior">⚔ Warrior</option>
+        <option value="admin">📜 Admin</option>
+      </select>
+    </div>
+    <div class="table-wrap"><table class="data-table" id="charsTable"></table></div>
+  </div>
+
+  <!-- ══ FORTS VIEW ══ -->
+  <div class="view" id="view-forts">
+    <div class="sec-head">
+      <div><div class="sec-head-sub">Content Manager</div><div class="sec-head-title">🏰 Forts</div></div>
+      <button class="add-btn" onclick="openModal('fort')">+ Add Fort</button>
+    </div>
+    <div class="search-bar">
+      <div class="search-input-wrap"><span class="search-icon">🔍</span><input class="search-inp" id="fortSearch" placeholder="Search forts..." oninput="renderFortsTable()"></div>
+      <select class="filter-sel" id="fortFilter" onchange="renderFortsTable()">
+        <option value="all">All Difficulty</option>
+        <option value="easy">🟢 Easy</option>
+        <option value="moderate">🟡 Moderate</option>
+        <option value="hard">🔴 Hard</option>
+      </select>
+    </div>
+    <div class="table-wrap"><table class="data-table" id="fortsTable"></table></div>
+  </div>
+
+  <!-- ══ BATTLES VIEW ══ -->
+  <div class="view" id="view-battles">
+    <div class="sec-head">
+      <div><div class="sec-head-sub">Content Manager</div><div class="sec-head-title">🗡 Famous Battles</div></div>
+      <button class="add-btn" onclick="openModal('battle')">+ Add Battle</button>
+    </div>
+    <div class="search-bar">
+      <div class="search-input-wrap"><span class="search-icon">🔍</span><input class="search-inp" id="battleSearch" placeholder="Search battles..." oninput="renderBattlesTable()"></div>
+      <select class="filter-sel" id="battleFilter" onchange="renderBattlesTable()">
+        <option value="all">All Outcomes</option>
+        <option value="victory">⚔ Victory</option>
+        <option value="defeat">🛡 Defeat</option>
+        <option value="treaty">📜 Treaty</option>
+      </select>
+    </div>
+    <div class="table-wrap"><table class="data-table" id="battlesTable"></table></div>
+  </div>
+
+  <!-- ══ TIMELINE VIEW ══ -->
+  <div class="view" id="view-timeline">
+    <div class="sec-head">
+      <div><div class="sec-head-sub">Content Manager</div><div class="sec-head-title">📜 Historical Timeline</div></div>
+      <button class="add-btn" onclick="openModal('tl')">+ Add Event</button>
+    </div>
+    <div class="tl-wrap" id="tlView"></div>
+  </div>
+
+  <!-- ══ QUIZ BUILDER VIEW ══ -->
+  <div class="view" id="view-quiz">
+    <div class="sec-head">
+      <div><div class="sec-head-sub">Exam Builder</div><div class="sec-head-title">❓ Quiz Questions</div></div>
+      <button class="add-btn" onclick="openModal('quiz')">+ Add Question</button>
+    </div>
+    <div class="search-bar">
+      <div class="search-input-wrap"><span class="search-icon">🔍</span><input class="search-inp" id="quizSearch" placeholder="Search questions..." oninput="renderQuizTable()"></div>
+      <select class="filter-sel" id="quizFilter" onchange="renderQuizTable()">
+        <option value="all">All Topics</option>
+        <option value="warrior">Warriors</option>
+        <option value="fort">Forts</option>
+        <option value="battle">Battles</option>
+        <option value="general">General</option>
+      </select>
+    </div>
+    <div class="table-wrap"><table class="data-table" id="quizTable"></table></div>
+  </div>
+
+  <!-- ══ EXAM VIEW ══ -->
+  <div class="view" id="view-exam">
+    <div class="exam-wrap">
+      <!-- Setup screen -->
+      <div id="examSetup">
+        <div class="exam-header">
+          <div class="exam-title">🏆 Swarajya Exam</div>
+          <p style="color:var(--tdim);font-size:.88rem;margin-top:.5rem">Select your exam type and begin the challenge</p>
+        </div>
+        <div class="exam-type-grid" id="examTypeGrid">
+          <div class="exam-type-card sel" data-type="quick" onclick="selExamType(this)">
+            <span class="etc-icon">⚡</span>
+            <div class="etc-name">Quick Quiz</div>
+            <div class="etc-desc">5 questions · No timer</div>
+          </div>
+          <div class="exam-type-card" data-type="standard" onclick="selExamType(this)">
+            <span class="etc-icon">📋</span>
+            <div class="etc-name">Standard</div>
+            <div class="etc-desc">10 questions · 15 min</div>
+          </div>
+          <div class="exam-type-card" data-type="hard" onclick="selExamType(this)">
+            <span class="etc-icon">🔥</span>
+            <div class="etc-name">Hard Mode</div>
+            <div class="etc-desc">All questions · 20 min</div>
+          </div>
+          <div class="exam-type-card" data-type="warrior" onclick="selExamType(this)">
+            <span class="etc-icon">⚔</span>
+            <div class="etc-name">Warriors Only</div>
+            <div class="etc-desc">Warrior topic questions</div>
+          </div>
+          <div class="exam-type-card" data-type="fort" onclick="selExamType(this)">
+            <span class="etc-icon">🏰</span>
+            <div class="etc-name">Forts Only</div>
+            <div class="etc-desc">Fort topic questions</div>
+          </div>
+          <div class="exam-type-card" data-type="battle" onclick="selExamType(this)">
+            <span class="etc-icon">🛡</span>
+            <div class="etc-name">Battles Only</div>
+            <div class="etc-desc">Battle topic questions</div>
+          </div>
+        </div>
+        <div style="background:var(--d3);border:1px solid var(--border);padding:1rem 1.2rem;margin:1rem 0;border-radius:2px">
+          <div id="examTypeDesc" style="font-size:.88rem;color:var(--tdim);line-height:1.7"></div>
+        </div>
+        <button class="start-exam-btn" onclick="startExam()">Start Exam →</button>
+      </div>
+
+      <!-- Exam screen -->
+      <div id="examScreen" style="display:none">
+        <div class="exam-meta">
+          <div class="exam-meta-item"><span class="exam-meta-num" id="eQNum">1/10</span><span class="exam-meta-lab">Question</span></div>
+          <div class="exam-meta-item"><span class="exam-meta-num" id="eScore">0</span><span class="exam-meta-lab">Score</span></div>
+          <div class="exam-meta-item"><span class="exam-meta-num" id="eCorrect">0</span><span class="exam-meta-lab">Correct</span></div>
+        </div>
+        <div class="exam-prog"><div class="exam-prog-fill" id="eProgFill" style="width:0%"></div></div>
+        <div class="exam-timer hidden" id="eTimer">⏱ 15:00</div>
+        <div class="exam-q-card">
+          <span class="exam-q-num" id="eQTopic"></span>
+          <div class="exam-q-text" id="eQText"></div>
+        </div>
+        <div class="exam-opts" id="eOpts"></div>
+        <button class="exam-next-btn" id="eNextBtn" onclick="nextExamQ()">Next Question →</button>
+      </div>
+
+      <!-- Result screen -->
+      <div id="examResult" style="display:none">
+        <div class="result-card">
+          <div class="result-score" id="rScore"></div>
+          <div class="result-grade" id="rGrade"></div>
+          <div class="result-msg" id="rMsg"></div>
+          <div class="result-breakdown">
+            <div class="rb-item"><span class="rb-num" id="rCorrect" style="color:#50C850"></span><span class="rb-lab">Correct</span></div>
+            <div class="rb-item"><span class="rb-num" id="rWrong" style="color:#FF6060"></span><span class="rb-lab">Wrong</span></div>
+            <div class="rb-item"><span class="rb-num" id="rTime" style="color:var(--gold)"></span><span class="rb-lab">Time</span></div>
+          </div>
+          <div class="result-btns">
+            <button class="r-btn r-btn-prim" onclick="showView('exam')">↺ Try Again</button>
+            <button class="r-btn r-btn-sec" onclick="showView('home')">🏠 Home</button>
+            <button class="r-btn r-btn-sec" onclick="downloadResult()">⬇ Save Result</button>
+          </div>
+        </div>
+        <!-- Review section -->
+        <div id="reviewSection" style="margin-top:1.5rem"></div>
+      </div>
+    </div>
+  </div>
+
+</main>
+</div>
+
+<!-- ══ MODALS ══ -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal" id="modalBox">
+    <div class="modal-head">
+      <div class="modal-title" id="modalTitle">Add Entry</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-footer" id="modalFooter">
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <button class="btn-save" onclick="saveEntry()">Save Entry</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm dialog -->
+<div class="confirm-overlay" id="confirmOverlay">
+  <div class="confirm-box">
+    <span class="confirm-icon">⚠️</span>
+    <div class="confirm-title" id="confirmTitle">Delete Entry?</div>
+    <div class="confirm-msg" id="confirmMsg">This action cannot be undone.</div>
+    <div class="confirm-btns">
+      <button class="conf-no" onclick="closeConfirm()">Cancel</button>
+      <button class="conf-yes" id="confirmYes">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"><div class="toast-title" id="toastTitle"></div><div class="toast-text" id="toastText"></div></div>
+
+<script>
+/* ═══════════════════════════════════
+   DATA — localStorage backed
+═══════════════════════════════════ */
+const STORE_KEY = 'shivnyanam_data_v1';
+
+const DEFAULT_DATA = {
+  chars: [
+    {id:1,icon:'👑',name:'Chhatrapati Shivaji Maharaj',nameM:'छत्रपती शिवाजी महाराज',role:'Founder of Swarajya',cat:'royal',born:'Feb 19, 1630',died:'Apr 3, 1680',desc:'Born at Shivneri Fort, Shivaji Maharaj founded the Maratha Empire through courage, strategy, and Dharma. He captured his first fort (Torna) at age 16 and was crowned Chhatrapati in 1674 at Raigad.',quote:'My sword is for justice and protection of the weak.',legacy:'Founded the Maratha Empire, challenged Mughal supremacy, established a just and secular administration.'},
+    {id:2,icon:'🌹',name:'Rajmata Jijabai',nameM:'राजमाता जिजाऊ',role:'Mother of Swarajya',cat:'royal',born:'1598',died:'1674',desc:'The visionary mother who instilled the dream of Swarajya in young Shivaji through her wisdom and stories of Ramayana and Mahabharata. She was a warrior in spirit.',quote:'A child raised in righteousness will build a righteous kingdom.',legacy:'Without Jijabai, there would be no Swarajya. She shaped the soul of Shivaji Maharaj.'},
+    {id:3,icon:'⚔',name:'Tanaji Malusare',nameM:'तानाजी मालुसरे',role:'General',cat:'warrior',born:'~1600',died:'Feb 4, 1670',desc:'The Lion of Swarajya. Abandoned his son\'s wedding to capture Sinhagad Fort. Led 500 warriors in a daring night assault. Mortally wounded but victorious.',quote:'Either I capture this fort or die trying.',legacy:'Shivaji wept upon hearing of his death: "Gad ala pan sinha gela." Fort renamed Sinhagad in his honor.'},
+    {id:4,icon:'🛡',name:'Baji Prabhu Deshpande',nameM:'बाजी प्रभू देशपांडे',role:'Subhedar',cat:'warrior',born:'~1615',died:'Jul 13, 1660',desc:'Held Ghod Khind (Pavan Khind) with just 300 warriors against thousands of Bijapur soldiers. Fought for 6+ hours until he heard the cannon from Vishalgad confirming Shivaji\'s escape.',quote:'I will not let even one soldier pass while I breathe.',legacy:'Pass renamed "Pavan Khind" (Holy Pass). Immortal symbol of loyalty and sacrifice.'},
+    {id:5,icon:'📜',name:'Ramchandra Pant Amatya',nameM:'रामचंद्र पंत अमात्य',role:'Prime Minister',cat:'admin',born:'~1650',died:'~1716',desc:'Author of Adnyapatra — the administrative manual of Swarajya. Held the empire together with brilliant administration during its darkest hours after Sambhaji\'s martyrdom.',quote:'Administration is Dharma. A well-run kingdom protects its people.',legacy:'His Adnyapatra remains one of the greatest administrative texts of medieval India.'},
+  ],
+  forts: [
+    {id:1,icon:'🏯',name:'Raigad Fort',nameM:'रायगड किल्ला',year:1656,district:'Raigad',difficulty:'moderate',desc:'Capital of Swarajya. Chhatrapati Shivaji Maharaj was crowned here on June 6, 1674. His samadhi (final resting place) is within the fort. The most sacred Maratha fort.',battles:'Shivaji\'s Coronation 1674 · Mughal Siege 1689',trek:'3–4 hrs on foot or ropeway available',importance:'Capital of the Maratha Empire · Site of Coronation · Shivaji\'s Samadhi'},
+    {id:2,icon:'🏰',name:'Rajgad Fort',nameM:'राजगड किल्ला',year:1648,district:'Pune',difficulty:'hard',desc:'Capital of Swarajya for 26 years before Raigad. Called the "King of Forts" — three citadels (Balekilla, Padmavati Machi, Sanjivani Machi), massive walls, and breathtaking Sahyadri views.',battles:'26 years as Swarajya capital',trek:'4–5 hrs · Challenging climb',importance:'26-year capital · Strategic position · One of the largest forts'},
+    {id:3,icon:'🏔',name:'Torna Fort',nameM:'तोरणा किल्ला',year:1646,district:'Pune',difficulty:'hard',desc:'First fort captured by 16-year-old Shivaji in 1646. This act marked the beginning of Swarajya. Found a hidden treasure inside that funded further campaigns.',battles:'First fort capture — Birth of Swarajya 1646',trek:'4–5 hrs · Very challenging',importance:'First fort captured · Birth of Swarajya · Symbolically the most important'},
+    {id:4,icon:'⛰',name:'Sinhagad Fort',nameM:'सिंहगड किल्ला',year:1670,district:'Pune',difficulty:'easy',desc:'Renamed from Kondhana after Tanaji Malusare\'s legendary night assault in 1670. "Gad ala pan sinha gela" — the fort came but the lion left. Most visited fort near Pune.',battles:'Battle of Sinhagad 1670 — Tanaji\'s martyrdom',trek:'1–2 hrs · Fairly easy',importance:'Tanaji\'s sacrifice · Renamed Sinhagad · Most beloved fort'},
+    {id:5,icon:'⛰',name:'Pratapgad Fort',nameM:'प्रतापगड किल्ला',year:1656,district:'Satara',difficulty:'moderate',desc:'Site of the famous Afzal Khan encounter in 1659. Houses the sacred Bhavani temple. Built by Shivaji specifically to control the Konkan-Deccan routes.',battles:'Afzal Khan Encounter 1659',trek:'2–3 hrs or road + steps',importance:'Afzal Khan battle · Strategic Konkan-Deccan control · Sacred Bhavani temple'},
+  ],
+  timeline: [
+    {id:1,year:'1630',event:'Birth at Shivneri Fort',desc:'Chhatrapati Shivaji Maharaj is born on February 19, 1630, at Shivneri Fort to Shahaji Bhosale and Rajmata Jijabai. His birth is celebrated as Shiv Jayanti across Maharashtra.'},
+    {id:2,year:'1646',event:'Capture of Torna — Swarajya Begins',desc:'At just 16 years of age, Shivaji captures Torna Fort from the Bijapur Sultanate. This is the first act of Swarajya. He found a hidden treasure inside and used it to fund further conquests.'},
+    {id:3,year:'1659',event:'Afzal Khan Encounter at Pratapgad',desc:'Bijapur General Afzal Khan sends a massive army against Shivaji. At a meeting near Pratapgad, Khan attempts treachery but Shivaji, wearing chain mail and concealed wagh nakh, strikes first and defeats him.'},
+    {id:4,year:'1674',event:'Coronation — Chhatrapati!',desc:'On June 6, 1674, Shivaji is crowned Chhatrapati at Raigad Fort with Vedic rituals performed by Gaga Bhatt of Kashi. This is the first Hindu king crowned in the Deccan in centuries.'},
+    {id:5,year:'1680',event:'Maharaj Attains Heaven',desc:'On April 3, 1680, Chhatrapati Shivaji Maharaj departs from this world at Raigad Fort at the age of 50. His legacy — Swarajya — continues through the Maratha Empire for over a century.'},
+  ],
+  quiz: [
+    {id:1,q:'Where was Chhatrapati Shivaji Maharaj born?',opts:['Raigad Fort','Shivneri Fort','Torna Fort','Rajgad Fort'],ans:1,topic:'general',difficulty:'easy'},
+    {id:2,q:'Which was the FIRST fort captured by Shivaji Maharaj?',opts:['Sinhagad','Pratapgad','Torna Fort','Purandar'],ans:2,topic:'fort',difficulty:'easy'},
+    {id:3,q:'Who held Pavan Khind with 300 warriors to save Shivaji?',opts:['Tanaji Malusare','Murarbaji Deshpande','Baji Prabhu Deshpande','Netaji Palkar'],ans:2,topic:'warrior',difficulty:'medium'},
+    {id:4,q:'In which year was Shivaji Maharaj crowned Chhatrapati?',opts:['1664','1670','1674','1680'],ans:2,topic:'general',difficulty:'easy'},
+    {id:5,q:'What weapon did Shivaji use in the Afzal Khan encounter?',opts:['Sword','Spear','Wagh Nakh (Tiger Claws)','Axe'],ans:2,topic:'battle',difficulty:'medium'},
+    {id:6,q:'Who was the mother of Chhatrapati Shivaji Maharaj?',opts:['Tarabai','Soyrabai','Jijabai','Putalabai'],ans:2,topic:'warrior',difficulty:'easy'},
+    {id:7,q:'Which fort was renamed Sinhagad after Tanaji\'s sacrifice?',opts:['Torna','Kondhana','Raigad','Lohagad'],ans:1,topic:'fort',difficulty:'medium'},
+    {id:8,q:'What was the capital of Swarajya for the last years of Shivaji\'s reign?',opts:['Rajgad','Torna','Raigad','Purandar'],ans:2,topic:'fort',difficulty:'medium'},
+    {id:9,q:'At which battle did Baji Prabhu Deshpande sacrifice his life?',opts:['Sinhagad','Pratapgad','Pavan Khind','Purandar'],ans:2,topic:'battle',difficulty:'hard'},
+    {id:10,q:'Who was Shivaji\'s father?',opts:['Shahaji Bhosale','Maloji Bhosale','Sambhaji Bhosale','Jijoji Bhosale'],ans:0,topic:'general',difficulty:'medium'},
+    {id:11,q:'In which year did Shivaji sack the port city of Surat?',opts:['1659','1664','1670','1674'],ans:1,topic:'battle',difficulty:'hard'},
+    {id:12,q:'Who was the first Admiral (Senapati) of Shivaji\'s navy?',opts:['Kanhoji Angre','Daulat Khan','Mayadeo Bhatt','Hiroji Indulkar'],ans:0,topic:'warrior',difficulty:'hard'},
+  ],
+  battles: [
+    {id:1,icon:'⚔',year:'1659',name:'Afzal Khan Encounter',nameM:'अफझलखान वध',location:'Pratapgad Fort',outcome:'victory',strategy:'Shivaji anticipated treachery. He wore chain mail and concealed wagh nakh (tiger claws). When Afzal Khan lunged to kill him, Shivaji struck first with the wagh nakh and disemboweled the giant general.',result:'Complete Maratha Victory — Bijapuri army of 10,000 fled in panic.',importance:'This battle established Shivaji as an unstoppable force. It gave vast territory and transformed the balance of power in the Deccan forever.'},
+    {id:2,icon:'🌙',year:'1663',name:'Shaista Khan Raid',nameM:'शाईस्तेखानावरील छापा',location:'Lal Mahal, Pune',outcome:'victory',strategy:'Shivaji led a 400-man night commando raid on Mughal Viceroy Shaista Khan\'s quarters, disguised as a wedding procession. They entered through a secret passage and attacked at 1 AM.',result:'Shaista Khan fled in his nightclothes, losing three fingers. His son was killed.',importance:'The Mughals realized no place was safe from Shivaji. Khan was transferred out of the Deccan in humiliation. A legendary act of guerrilla warfare.'},
+    {id:3,icon:'🔥',year:'1664',name:'Sack of Surat',nameM:'सुरतेची लूट',location:'Surat (Gujarat)',outcome:'victory',strategy:'Shivaji led 4,000 cavalry to attack the wealthiest Mughal port city. The Mughal governor hid inside the fort. The city was looted systematically for six days, sparing only mosques and the poor.',result:'Massive treasury acquired — estimated 1 crore rupees — to fund the Maratha navy.',importance:'Shocked both Mughals and European powers. Funded the creation of the Maratha navy. Proved Shivaji could strike anywhere in Mughal territory.'},
+    {id:4,icon:'🦁',year:'1670',name:'Battle of Sinhagad',nameM:'सिंहगडाची लढाई',location:'Sinhagad (Kondhana) Fort',outcome:'victory',strategy:'Tanaji Malusare led 500 warriors in a daring night assault. He used a trained monitor lizard with a rope to climb the sheer 300-foot cliff face and surprise the Mughal garrison.',result:'Victory — Fort captured. Tanaji Malusare was mortally wounded in the battle.',importance:'"Gad ala pan sinha gela" — Shivaji wept for his brave friend. The fort was renamed Sinhagad (Lion Fort) in Tanaji\'s honor. An immortal sacrifice.'},
+    {id:5,icon:'🛡',year:'1660',name:'Battle of Pavan Khind',nameM:'पावनखिंडीची लढाई',location:'Ghod Khind (Pavan Khind)',outcome:'victory',strategy:'Baji Prabhu Deshpande with just 300 soldiers held the narrow mountain pass against Siddi Masud\'s army of 10,000+. He fought a delaying battle for 6+ hours until hearing the cannon from Vishalgad signaling Shivaji\'s safety.',result:'Shivaji escaped to safety. Baji Prabhu was martyred. The enemy could not pass.',importance:'The pass was renamed "Pavan Khind" (Holy Pass) by Shivaji himself. Baji Prabhu\'s sacrifice is considered one of the greatest acts of loyalty in all of Indian history.'},
+    {id:6,icon:'📜',year:'1665',name:'Siege of Purandar',nameM:'पुरंदरचा वेढा',location:'Purandar Fort, Pune',outcome:'treaty',strategy:'Mirza Raja Jai Singh brought a massive Mughal force of 100,000 soldiers. Murarbaji Deshpande commanded the defense with great courage, conducting brave sorties despite being vastly outnumbered.',result:'Treaty of Purandar signed. Shivaji ceded 23 forts but retained 12. Sambhaji sent to Mughal service.',importance:'Murarbaji Deshpande died fighting heroically. Shivaji used this tactical retreat to survive and fight on. Swarajya lived to rise again.'},
+  ]
+};
+
+/* ═══ DATA MANAGER ═══ */
+let DB = {};
+function loadDB() {
+  try {
+    const saved = localStorage.getItem(STORE_KEY);
+    DB = saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(DEFAULT_DATA));
+  } catch(e) { DB = JSON.parse(JSON.stringify(DEFAULT_DATA)); }
+}
+function saveDB() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(DB)); } catch(e) { toast('Storage Error', 'Could not save data.'); }
+}
+function nextId(arr) { return arr.length ? Math.max(...arr.map(i=>i.id)) + 1 : 1; }
+
+/* ═══ VIEWS ═══ */
+let currentView = 'home';
+function showView(v) {
+  document.querySelectorAll('.view').forEach(el => el.classList.remove('active'));
+  document.getElementById('view-'+v).classList.add('active');
+  document.querySelectorAll('.tbtn').forEach(b => b.classList.remove('active'));
+  currentView = v;
+  if(v==='home') { updateDash(); document.querySelector('.tbtn').classList.add('active'); }
+  if(v==='chars') renderCharsTable();
+  if(v==='forts') renderFortsTable();
+  if(v==='battles') renderBattlesTable();
+  if(v==='timeline') renderTimeline();
+  if(v==='quiz') renderQuizTable();
+  if(v==='exam') resetExam();
+}
+
+/* ═══ DASHBOARD ═══ */
+function updateDash() {
+  document.getElementById('dashStats').innerHTML = `
+    <div class="stat-card" onclick="showView('chars')"><span class="stat-icon">⚔</span><span class="stat-num">${DB.chars.length}</span><span class="stat-lab">Warriors</span></div>
+    <div class="stat-card" onclick="showView('forts')"><span class="stat-icon">🏰</span><span class="stat-num">${DB.forts.length}</span><span class="stat-lab">Forts</span></div>
+    <div class="stat-card" onclick="showView('battles')"><span class="stat-icon">🗡</span><span class="stat-num">${DB.battles.length}</span><span class="stat-lab">Battles</span></div>
+    <div class="stat-card" onclick="showView('timeline')"><span class="stat-icon">📜</span><span class="stat-num">${DB.timeline.length}</span><span class="stat-lab">Events</span></div>
+    <div class="stat-card" onclick="showView('quiz')"><span class="stat-icon">❓</span><span class="stat-num">${DB.quiz.length}</span><span class="stat-lab">Questions</span></div>
+  `;
+}
+
+/* ═══════════════════════════════════
+   RENDER TABLES
+═══════════════════════════════════ */
+function renderCharsTable() {
+  const search = document.getElementById('charSearch').value.toLowerCase();
+  const filter = document.getElementById('charFilter').value;
+  let data = DB.chars.filter(c =>
+    (filter==='all'||c.cat===filter) &&
+    (c.name.toLowerCase().includes(search)||c.nameM.includes(search)||(c.role||'').toLowerCase().includes(search))
+  );
+  const t = document.getElementById('charsTable');
+  if(!data.length) { t.innerHTML=`<tr><td colspan="5"><div class="empty-state"><span class="empty-icon">⚔</span><div class="empty-msg">No warriors found. Add one!</div></div></td></tr>`; return; }
+  t.innerHTML = `<thead><tr><th>Icon</th><th>Name</th><th>Role</th><th>Category</th><th>Actions</th></tr></thead><tbody>` +
+    data.map(c=>`<tr>
+      <td style="font-size:1.5rem">${c.icon||'⚔'}</td>
+      <td><div class="td-name">${c.name}</div><div class="td-name-m">${c.nameM||''}</div></td>
+      <td style="font-size:.82rem;color:var(--tdim)">${c.role||''}</td>
+      <td><span class="td-badge badge-${c.cat}">${c.cat}</span></td>
+      <td><div class="action-btns">
+        <button class="act-btn edit-btn" onclick="openModal('char',${c.id})">Edit</button>
+        <button class="act-btn del-btn" onclick="confirmDelete('char',${c.id},'${c.name.replace(/'/g,"\\'")}')">Delete</button>
+      </div></td>
+    </tr>`).join('') + '</tbody>';
+}
+
+function renderFortsTable() {
+  const search = document.getElementById('fortSearch').value.toLowerCase();
+  const filter = document.getElementById('fortFilter').value;
+  let data = DB.forts.filter(f =>
+    (filter==='all'||f.difficulty===filter) &&
+    (f.name.toLowerCase().includes(search)||f.nameM.includes(search)||(f.district||'').toLowerCase().includes(search))
+  );
+  const t = document.getElementById('fortsTable');
+  if(!data.length) { t.innerHTML=`<tr><td colspan="5"><div class="empty-state"><span class="empty-icon">🏰</span><div class="empty-msg">No forts found. Add one!</div></div></td></tr>`; return; }
+  t.innerHTML = `<thead><tr><th>Icon</th><th>Fort Name</th><th>District · Year</th><th>Difficulty</th><th>Actions</th></tr></thead><tbody>` +
+    data.map(f=>`<tr>
+      <td style="font-size:1.5rem">${f.icon||'🏰'}</td>
+      <td><div class="td-name">${f.name}</div><div class="td-name-m">${f.nameM||''}</div></td>
+      <td style="font-size:.82rem;color:var(--tdim)">${f.district||''} · ${f.year||''}</td>
+      <td><span class="td-badge badge-${f.difficulty}">${f.difficulty}</span></td>
+      <td><div class="action-btns">
+        <button class="act-btn edit-btn" onclick="openModal('fort',${f.id})">Edit</button>
+        <button class="act-btn del-btn" onclick="confirmDelete('fort',${f.id},'${f.name.replace(/'/g,"\\'")}')">Delete</button>
+      </div></td>
+    </tr>`).join('') + '</tbody>';
+}
+
+function renderBattlesTable() {
+  const search = (document.getElementById('battleSearch')?.value||'').toLowerCase();
+  const filter = document.getElementById('battleFilter')?.value||'all';
+  let data = DB.battles.filter(b =>
+    (filter==='all'||b.outcome===filter) &&
+    (b.name.toLowerCase().includes(search)||(b.nameM||'').includes(search)||(b.location||'').toLowerCase().includes(search))
+  );
+  const t = document.getElementById('battlesTable');
+  if(!t) return;
+  if(!data.length) { t.innerHTML=`<tr><td colspan="5"><div class="empty-state"><span class="empty-icon">🗡</span><div class="empty-msg">No battles found. Add one!</div></div></td></tr>`; return; }
+  t.innerHTML = `<thead><tr><th>Icon</th><th>Battle Name</th><th>Year · Location</th><th>Outcome</th><th>Actions</th></tr></thead><tbody>` +
+    data.map(b=>`<tr>
+      <td style="font-size:1.5rem">${b.icon||'⚔'}</td>
+      <td><div class="td-name">${b.name}</div><div class="td-name-m">${b.nameM||''}</div></td>
+      <td style="font-size:.82rem;color:var(--tdim)">${b.year||''} · ${b.location||''}</td>
+      <td><span class="td-badge badge-${b.outcome||'victory'}">${b.outcome||'victory'}</span></td>
+      <td><div class="action-btns">
+        <button class="act-btn edit-btn" onclick="openModal('battle',${b.id})">Edit</button>
+        <button class="act-btn del-btn" onclick="confirmDelete('battle',${b.id},'${b.name.replace(/'/g,"\\'")}')">Delete</button>
+      </div></td>
+    </tr>`).join('') + '</tbody>';
+}
+
+function renderTimeline() {
+  const sorted = [...DB.timeline].sort((a,b)=>parseInt(a.year)-parseInt(b.year));
+  const wrap = document.getElementById('tlView');
+  if(!sorted.length) { wrap.innerHTML=`<div class="empty-state"><span class="empty-icon">📜</span><div class="empty-msg">No events yet. Add historical events!</div></div>`; return; }
+  wrap.innerHTML = sorted.map((e,i)=>`
+    <div class="tl-item">
+      <div class="tl-dot-col"><div class="tl-dot"></div>${i<sorted.length-1?'<div class="tl-line"></div>':''}</div>
+      <div>
+        <div class="tl-card">
+          <div class="tl-year-badge">${e.year}</div>
+          <div class="tl-event-name">${e.event}</div>
+          <div class="tl-desc">${e.desc}</div>
+          <div class="tl-actions">
+            <button class="act-btn edit-btn" onclick="openModal('tl',${e.id})">Edit</button>
+            <button class="act-btn del-btn" onclick="confirmDelete('tl',${e.id},'${e.event.replace(/'/g,"\\'")}')">Delete</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderQuizTable() {
+  const search = document.getElementById('quizSearch').value.toLowerCase();
+  const filter = document.getElementById('quizFilter').value;
+  let data = DB.quiz.filter(q =>
+    (filter==='all'||q.topic===filter) && q.q.toLowerCase().includes(search)
+  );
+  const t = document.getElementById('quizTable');
+  if(!data.length) { t.innerHTML=`<tr><td colspan="4"><div class="empty-state"><span class="empty-icon">❓</span><div class="empty-msg">No questions found. Add MCQ questions!</div></div></td></tr>`; return; }
+  t.innerHTML = `<thead><tr><th>#</th><th>Question</th><th>Topic · Difficulty</th><th>Actions</th></tr></thead><tbody>` +
+    data.map((q,i)=>`<tr>
+      <td style="font-family:'Cinzel Decorative',serif;color:var(--saffron);font-size:1rem">${i+1}</td>
+      <td>
+        <div style="font-size:.88rem;color:#fff;margin-bottom:.3rem">${q.q}</div>
+        <div style="font-size:.72rem;color:var(--tdim)">
+          ${q.opts.map((o,idx)=>`<span style="color:${idx===q.ans?'var(--saffron)':'var(--tdim)'}">${String.fromCharCode(65+idx)}) ${o}</span>`).join(' · ')}
+        </div>
+      </td>
+      <td><span class="td-badge badge-warrior" style="margin-bottom:.3rem;display:inline-block">${q.topic}</span><br><span class="td-badge badge-${q.difficulty==='easy'?'easy':q.difficulty==='hard'?'hard':'moderate'}">${q.difficulty||'medium'}</span></td>
+      <td><div class="action-btns">
+        <button class="act-btn edit-btn" onclick="openModal('quiz',${q.id})">Edit</button>
+        <button class="act-btn del-btn" onclick="confirmDelete('quiz',${q.id},'this question')">Delete</button>
+      </div></td>
+    </tr>`).join('') + '</tbody>';
+}
+
+/* ═══════════════════════════════════
+   MODAL SYSTEM
+═══════════════════════════════════ */
+let currentModalType = '', currentEditId = null;
+
+function openModal(type, id=null) {
+  currentModalType = type; currentEditId = id;
+  const overlay = document.getElementById('modalOverlay');
+  const titles = {char:'Character / Warrior',fort:'Fort Details',battle:'Battle / War',tl:'Timeline Event',quiz:'Quiz Question'};
+  document.getElementById('modalTitle').textContent = (id?'Edit ':'Add ') + titles[type];
+  document.getElementById('modalBody').innerHTML = buildForm(type, id);
+  overlay.classList.add('open');
+  document.body.style.overflow='hidden';
+  // Focus first input
+  setTimeout(()=>{ const inp=document.querySelector('#modalBody input,#modalBody textarea'); if(inp)inp.focus(); },100);
+}
+
+function buildForm(type, id) {
+  if(type==='char') {
+    const d = id ? DB.chars.find(c=>c.id===id) : {};
+    return `
+      <div class="form-grid">
+        <div class="form-row"><label class="form-label">Icon (emoji) <span>*</span></label><input class="form-input" id="fi_icon" value="${d.icon||'⚔'}" placeholder="⚔"></div>
+        <div class="form-row"><label class="form-label">Category <span>*</span></label>
+          <select class="form-select" id="fi_cat">
+            <option value="royal" ${d.cat==='royal'?'selected':''}>👑 Royal Family</option>
+            <option value="warrior" ${d.cat==='warrior'?'selected':''}>⚔ Warrior</option>
+            <option value="admin" ${d.cat==='admin'?'selected':''}>📜 Administrator</option>
+          </select></div>
+      </div>
+      <div class="form-row"><label class="form-label">Name (English) <span>*</span></label><input class="form-input" id="fi_name" value="${d.name||''}" placeholder="e.g. Tanaji Malusare"></div>
+      <div class="form-row"><label class="form-label">Name (Marathi)</label><input class="form-input" id="fi_nameM" value="${d.nameM||''}" placeholder="e.g. तानाजी मालुसरे"></div>
+      <div class="form-row"><label class="form-label">Role / Title <span>*</span></label><input class="form-input" id="fi_role" value="${d.role||''}" placeholder="e.g. General, Subhedar"></div>
+      <div class="form-grid">
+        <div class="form-row"><label class="form-label">Born</label><input class="form-input" id="fi_born" value="${d.born||''}" placeholder="e.g. 1630"></div>
+        <div class="form-row"><label class="form-label">Died</label><input class="form-input" id="fi_died" value="${d.died||''}" placeholder="e.g. 1680"></div>
+      </div>
+      <div class="form-row"><label class="form-label">Description <span>*</span></label><textarea class="form-textarea" id="fi_desc" placeholder="Detailed description of this person's life and contributions...">${d.desc||''}</textarea></div>
+      <div class="form-row"><label class="form-label">Famous Quote</label><textarea class="form-textarea" id="fi_quote" style="min-height:60px" placeholder="A memorable quote...">${d.quote||''}</textarea></div>
+      <div class="form-row"><label class="form-label">Legacy / Significance</label><textarea class="form-textarea" id="fi_legacy" style="min-height:60px" placeholder="Their lasting impact on Swarajya...">${d.legacy||''}</textarea></div>
+    `;
+  }
+  if(type==='fort') {
+    const d = id ? DB.forts.find(f=>f.id===id) : {};
+    return `
+      <div class="form-grid">
+        <div class="form-row"><label class="form-label">Icon (emoji)</label><input class="form-input" id="fi_icon" value="${d.icon||'🏰'}"></div>
+        <div class="form-row"><label class="form-label">Difficulty <span>*</span></label>
+          <select class="form-select" id="fi_difficulty">
+            <option value="easy" ${d.difficulty==='easy'?'selected':''}>🟢 Easy</option>
+            <option value="moderate" ${d.difficulty==='moderate'||!d.difficulty?'selected':''}>🟡 Moderate</option>
+            <option value="hard" ${d.difficulty==='hard'?'selected':''}>🔴 Hard</option>
+          </select></div>
+      </div>
+      <div class="form-row"><label class="form-label">Fort Name (English) <span>*</span></label><input class="form-input" id="fi_name" value="${d.name||''}" placeholder="e.g. Raigad Fort"></div>
+      <div class="form-row"><label class="form-label">Fort Name (Marathi)</label><input class="form-input" id="fi_nameM" value="${d.nameM||''}" placeholder="e.g. रायगड किल्ला"></div>
+      <div class="form-grid">
+        <div class="form-row"><label class="form-label">Year Captured/Built</label><input class="form-input" id="fi_year" value="${d.year||''}" placeholder="e.g. 1656" type="number"></div>
+        <div class="form-row"><label class="form-label">District</label><input class="form-input" id="fi_district" value="${d.district||''}" placeholder="e.g. Pune"></div>
+      </div>
+      <div class="form-row"><label class="form-label">Description <span>*</span></label><textarea class="form-textarea" id="fi_desc" placeholder="History and significance of this fort...">${d.desc||''}</textarea></div>
+      <div class="form-row"><label class="form-label">Key Battles Fought Here</label><input class="form-input" id="fi_battles" value="${d.battles||''}" placeholder="e.g. Coronation 1674 · Mughal Siege 1689"></div>
+      <div class="form-row"><label class="form-label">Trek Information</label><input class="form-input" id="fi_trek" value="${d.trek||''}" placeholder="e.g. 3-4 hrs · Moderate climb"></div>
+      <div class="form-row"><label class="form-label">Importance / Legacy</label><textarea class="form-textarea" id="fi_importance" style="min-height:60px" placeholder="Why this fort matters...">${d.importance||''}</textarea></div>
+    `;
+  }
+  if(type==='battle') {
+    const d = id ? DB.battles.find(b=>b.id===id) : {};
+    return `
+      <div class="form-grid">
+        <div class="form-row"><label class="form-label">Icon (emoji)</label><input class="form-input" id="fi_icon" value="${d.icon||'⚔'}"></div>
+        <div class="form-row"><label class="form-label">Year <span>*</span></label><input class="form-input" id="fi_year" value="${d.year||''}" placeholder="e.g. 1659"></div>
+      </div>
+      <div class="form-row"><label class="form-label">Battle Name (English) <span>*</span></label><input class="form-input" id="fi_name" value="${d.name||''}" placeholder="e.g. Afzal Khan Encounter"></div>
+      <div class="form-row"><label class="form-label">Battle Name (Marathi)</label><input class="form-input" id="fi_nameM" value="${d.nameM||''}" placeholder="e.g. अफझलखान वध"></div>
+      <div class="form-grid">
+        <div class="form-row"><label class="form-label">Location <span>*</span></label><input class="form-input" id="fi_location" value="${d.location||''}" placeholder="e.g. Pratapgad Fort"></div>
+        <div class="form-row"><label class="form-label">Outcome <span>*</span></label>
+          <select class="form-select" id="fi_outcome">
+            <option value="victory" ${d.outcome==='victory'||!d.outcome?'selected':''}>⚔ Victory</option>
+            <option value="defeat" ${d.outcome==='defeat'?'selected':''}>🛡 Defeat</option>
+            <option value="treaty" ${d.outcome==='treaty'?'selected':''}>📜 Treaty</option>
+          </select></div>
+      </div>
+      <div class="form-row"><label class="form-label">Strategy Used <span>*</span></label><textarea class="form-textarea" id="fi_strategy" placeholder="How was this battle fought? What strategy was used?">${d.strategy||''}</textarea></div>
+      <div class="form-row"><label class="form-label">Result</label><input class="form-input" id="fi_result" value="${d.result||''}" placeholder="e.g. Complete Maratha victory. Army fled."></div>
+      <div class="form-row"><label class="form-label">Historical Importance <span>*</span></label><textarea class="form-textarea" id="fi_importance2" style="min-height:70px" placeholder="Why does this battle matter in history?">${d.importance||''}</textarea></div>
+    `;
+  }
+  if(type==='tl') {
+    const d = id ? DB.timeline.find(e=>e.id===id) : {};
+    return `
+      <div class="form-row"><label class="form-label">Year <span>*</span></label><input class="form-input" id="fi_year" value="${d.year||''}" placeholder="e.g. 1674" type="number"></div>
+      <div class="form-row"><label class="form-label">Event Name <span>*</span></label><input class="form-input" id="fi_event" value="${d.event||''}" placeholder="e.g. Coronation at Raigad"></div>
+      <div class="form-row"><label class="form-label">Event Description <span>*</span></label><textarea class="form-textarea" style="min-height:120px" id="fi_desc" placeholder="Detailed description of what happened...">${d.desc||''}</textarea></div>
+    `;
+  }
+  if(type==='quiz') {
+    const d = id ? DB.quiz.find(q=>q.id===id) : {};
+    const opts = d.opts || ['','','',''];
+    const ans = d.ans !== undefined ? d.ans : 0;
+    return `
+      <div class="form-row"><label class="form-label">Question <span>*</span></label><textarea class="form-textarea" id="fi_q" style="min-height:80px" placeholder="Write your MCQ question here...">${d.q||''}</textarea></div>
+      <div class="form-row">
+        <label class="form-label">Answer Options <span>*</span> <span style="color:var(--tdim);font-size:.58rem;letter-spacing:0">(select correct one →)</span></label>
+        <div class="opts-builder">
+          ${['A','B','C','D'].map((L,i)=>`
+            <div class="opt-row">
+              <div class="opt-letter">${L}</div>
+              <input class="opt-input" id="fi_opt${i}" value="${opts[i]||''}" placeholder="Option ${L}">
+              <input type="radio" class="correct-radio" name="correctAns" value="${i}" ${ans===i?'checked':''}>
+              <span class="correct-hint">✓ Correct</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="form-row"><label class="form-label">Topic</label>
+          <select class="form-select" id="fi_topic">
+            <option value="general" ${d.topic==='general'?'selected':''}>General</option>
+            <option value="warrior" ${d.topic==='warrior'?'selected':''}>Warriors</option>
+            <option value="fort" ${d.topic==='fort'?'selected':''}>Forts</option>
+            <option value="battle" ${d.topic==='battle'?'selected':''}>Battles</option>
+          </select></div>
+        <div class="form-row"><label class="form-label">Difficulty</label>
+          <select class="form-select" id="fi_difficulty">
+            <option value="easy" ${d.difficulty==='easy'?'selected':''}>Easy</option>
+            <option value="medium" ${d.difficulty==='medium'||!d.difficulty?'selected':''}>Medium</option>
+            <option value="hard" ${d.difficulty==='hard'?'selected':''}>Hard</option>
+          </select></div>
+      </div>
+    `;
+  }
+}
+
+function saveEntry() {
+  const type = currentModalType, id = currentEditId;
+  const g = (i) => { const el=document.getElementById(i); return el ? el.value.trim() : ''; };
+
+  if(type==='char') {
+    if(!g('fi_name')||!g('fi_desc')) { toast('Missing Fields','Name and Description are required.'); return; }
+    const entry = { id:id||nextId(DB.chars), icon:g('fi_icon')||'⚔', name:g('fi_name'), nameM:g('fi_nameM'), role:g('fi_role'), cat:g('fi_cat'), born:g('fi_born'), died:g('fi_died'), desc:g('fi_desc'), quote:g('fi_quote'), legacy:g('fi_legacy') };
+    if(id) { const idx=DB.chars.findIndex(c=>c.id===id); DB.chars[idx]=entry; } else DB.chars.push(entry);
+  }
+  if(type==='fort') {
+    if(!g('fi_name')||!g('fi_desc')) { toast('Missing Fields','Name and Description are required.'); return; }
+    const entry = { id:id||nextId(DB.forts), icon:g('fi_icon')||'🏰', name:g('fi_name'), nameM:g('fi_nameM'), year:g('fi_year'), district:g('fi_district'), difficulty:g('fi_difficulty'), desc:g('fi_desc'), battles:g('fi_battles'), trek:g('fi_trek'), importance:g('fi_importance') };
+    if(id) { const idx=DB.forts.findIndex(f=>f.id===id); DB.forts[idx]=entry; } else DB.forts.push(entry);
+  }
+  if(type==='battle') {
+    if(!g('fi_name')||!g('fi_strategy')) { toast('Missing Fields','Name and Strategy are required.'); return; }
+    const entry = { id:id||nextId(DB.battles), icon:g('fi_icon')||'⚔', year:g('fi_year'), name:g('fi_name'), nameM:g('fi_nameM'), location:g('fi_location'), outcome:g('fi_outcome'), strategy:g('fi_strategy'), result:g('fi_result'), importance:document.getElementById('fi_importance2')?.value?.trim()||'' };
+    if(id) { const idx=DB.battles.findIndex(b=>b.id===id); DB.battles[idx]=entry; } else DB.battles.push(entry);
+  }
+  if(type==='tl') {
+    if(!g('fi_year')||!g('fi_event')||!g('fi_desc')) { toast('Missing Fields','Year, Event name, and Description are required.'); return; }
+    const entry = { id:id||nextId(DB.timeline), year:g('fi_year'), event:g('fi_event'), desc:g('fi_desc') };
+    if(id) { const idx=DB.timeline.findIndex(e=>e.id===id); DB.timeline[idx]=entry; } else DB.timeline.push(entry);
+  }
+  if(type==='quiz') {
+    const opts = [g('fi_opt0'),g('fi_opt1'),g('fi_opt2'),g('fi_opt3')];
+    const ansEl = document.querySelector('input[name="correctAns"]:checked');
+    if(!g('fi_q')||opts.some(o=>!o)||!ansEl) { toast('Missing Fields','Question, all 4 options, and correct answer are required.'); return; }
+    const entry = { id:id||nextId(DB.quiz), q:g('fi_q'), opts, ans:parseInt(ansEl.value), topic:g('fi_topic'), difficulty:g('fi_difficulty') };
+    if(id) { const idx=DB.quiz.findIndex(q=>q.id===id); DB.quiz[idx]=entry; } else DB.quiz.push(entry);
+  }
+
+  saveDB(); closeModal();
+  const labels = {char:'Warrior',fort:'Fort',battle:'Battle',tl:'Event',quiz:'Question'};
+  toast(`${labels[type]} ${id?'Updated':'Added'}!`, `Successfully saved to database.`);
+  if(currentView==='chars') renderCharsTable();
+  if(currentView==='forts') renderFortsTable();
+  if(currentView==='battles') renderBattlesTable();
+  if(currentView==='timeline') renderTimeline();
+  if(currentView==='quiz') renderQuizTable();
+  updateDash();
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+function closeModalOutside(e) { if(e.target===document.getElementById('modalOverlay')) closeModal(); }
+
+/* ═══ DELETE ═══ */
+let pendingDelete = null;
+function confirmDelete(type, id, name) {
+  pendingDelete = {type, id};
+  document.getElementById('confirmTitle').textContent = `Delete "${name}"?`;
+  document.getElementById('confirmMsg').textContent = `This will permanently remove this ${type} from the database. This cannot be undone.`;
+  document.getElementById('confirmYes').onclick = execDelete;
+  document.getElementById('confirmOverlay').classList.add('open');
+}
+function execDelete() {
+  const {type, id} = pendingDelete;
+  const arrKey = type==='tl' ? 'timeline' : type==='battle' ? 'battles' : type+'s';
+  DB[arrKey] = DB[arrKey].filter(i=>i.id!==id);
+  saveDB(); closeConfirm();
+  toast('Deleted!', 'Entry removed from database.');
+  if(currentView==='chars') renderCharsTable();
+  if(currentView==='forts') renderFortsTable();
+  if(currentView==='battles') renderBattlesTable();
+  if(currentView==='timeline') renderTimeline();
+  if(currentView==='quiz') renderQuizTable();
+  updateDash();
+}
+function closeConfirm() { document.getElementById('confirmOverlay').classList.remove('open'); pendingDelete=null; }
+
+/* ═══════════════════════════════════
+   EXAM SYSTEM
+═══════════════════════════════════ */
+let examConfig = { type:'quick', questions:[], idx:0, score:0, correct:0, wrong:0, startTime:0, timerInterval:null, timeLimit:0, answered:false };
+let selectedExamType = 'quick';
+
+const EXAM_CONFIGS = {
+  quick:    { label:'Quick Quiz',      count:5,   time:0,    topics:null,     desc:'5 random questions with no timer. Perfect for a quick knowledge check!' },
+  standard: { label:'Standard Exam',   count:10,  time:900,  topics:null,     desc:'10 questions with a 15-minute timer. Score is graded. Certificate available above 70%.' },
+  hard:     { label:'Hard Mode',       count:999, time:1200, topics:null,     desc:'All available questions with a 20-minute timer. Only the most prepared can ace this!' },
+  warrior:  { label:'Warriors Exam',   count:10,  time:600,  topics:['warrior'], desc:'10 questions focused only on Warriors and characters. Test your knowledge of the brave!'},
+  fort:     { label:'Forts Exam',      count:10,  time:600,  topics:['fort'],  desc:'10 questions about forts, their history, and significance. Are you a fort expert?'},
+  battle:   { label:'Battles Exam',    count:10,  time:600,  topics:['battle'],'desc':'10 questions about famous battles and military campaigns. Channel your inner strategist!'},
+};
+
+function selExamType(el) {
+  document.querySelectorAll('.exam-type-card').forEach(c=>c.classList.remove('sel'));
+  el.classList.add('sel'); selectedExamType = el.dataset.type;
+  const cfg = EXAM_CONFIGS[selectedExamType];
+  document.getElementById('examTypeDesc').innerHTML = `<strong style="color:var(--gold)">${cfg.label}:</strong> ${cfg.desc}`;
+}
+
+function resetExam() {
+  clearInterval(examConfig.timerInterval);
+  document.getElementById('examSetup').style.display='block';
+  document.getElementById('examScreen').style.display='none';
+  document.getElementById('examResult').style.display='none';
+  selectedExamType = 'quick';
+  document.querySelectorAll('.exam-type-card').forEach(c=>c.classList.remove('sel'));
+  document.querySelector('[data-type="quick"]').classList.add('sel');
+  document.getElementById('examTypeDesc').innerHTML = `<strong style="color:var(--gold)">Quick Quiz:</strong> ${EXAM_CONFIGS.quick.desc}`;
+}
+
+function startExam() {
+  const cfg = EXAM_CONFIGS[selectedExamType];
+  let pool = [...DB.quiz];
+  if(cfg.topics) pool = pool.filter(q=>cfg.topics.includes(q.topic));
+  if(pool.length < 3) { toast('Not Enough Questions', `Add more ${cfg.topics?cfg.topics.join('/'):'quiz'} questions first!`); return; }
+  // Shuffle
+  pool = pool.sort(()=>Math.random()-.5).slice(0, Math.min(cfg.count, pool.length));
+  examConfig = { type:selectedExamType, questions:pool, idx:0, score:0, correct:0, wrong:0, startTime:Date.now(), timerInterval:null, timeLimit:cfg.time, answered:false };
+  document.getElementById('examSetup').style.display='none';
+  document.getElementById('examScreen').style.display='block';
+  document.getElementById('examResult').style.display='none';
+  // Timer
+  if(cfg.time > 0) {
+    document.getElementById('eTimer').classList.remove('hidden');
+    examConfig.timerInterval = setInterval(updateTimer, 1000);
+  } else { document.getElementById('eTimer').classList.add('hidden'); }
+  renderExamQ();
+}
+
+function updateTimer() {
+  const elapsed = Math.floor((Date.now()-examConfig.startTime)/1000);
+  const remaining = examConfig.timeLimit - elapsed;
+  if(remaining <= 0) { clearInterval(examConfig.timerInterval); showExamResult(); return; }
+  const m=Math.floor(remaining/60), s=remaining%60;
+  const el=document.getElementById('eTimer');
+  el.textContent=`⏱ ${m}:${String(s).padStart(2,'0')}`;
+  el.classList.toggle('warn', remaining<=30);
+}
+
+function renderExamQ() {
+  const {questions,idx} = examConfig;
+  if(idx>=questions.length) { showExamResult(); return; }
+  const q = questions[idx];
+  examConfig.answered = false;
+  document.getElementById('eQNum').textContent=`${idx+1}/${questions.length}`;
+  document.getElementById('eProgFill').style.width=`${(idx/questions.length)*100}%`;
+  document.getElementById('eQTopic').textContent=`${q.topic.toUpperCase()} · ${(q.difficulty||'medium').toUpperCase()}`;
+  document.getElementById('eQText').textContent=q.q;
+  document.getElementById('eNextBtn').style.display='none';
+  const letters=['A','B','C','D'];
+  document.getElementById('eOpts').innerHTML = q.opts.map((o,i)=>`
+    <button class="exam-opt" onclick="answerExam(${i})" id="eopt${i}">
+      <span class="opt-circle">${letters[i]}</span>${o}
+    </button>
+  `).join('');
+}
+
+function answerExam(idx) {
+  if(examConfig.answered) return;
+  examConfig.answered = true;
+  const q = examConfig.questions[examConfig.idx];
+  const correct = q.ans;
+  document.querySelectorAll('.exam-opt').forEach((el,i)=>{
+    el.disabled=true; el.style.pointerEvents='none';
+    if(i===correct) el.classList.add('correct');
+    else if(i===idx&&i!==correct) el.classList.add('wrong');
+  });
+  if(idx===correct) { examConfig.correct++; examConfig.score+=100; document.getElementById('eScore').textContent=examConfig.score; document.getElementById('eCorrect').textContent=examConfig.correct; }
+  else { examConfig.wrong++; }
+  document.getElementById('eNextBtn').style.display='block';
+}
+
+function nextExamQ() { examConfig.idx++; renderExamQ(); }
+
+function showExamResult() {
+  clearInterval(examConfig.timerInterval);
+  const {questions,correct,wrong,score,startTime,type} = examConfig;
+  const total = questions.length, pct = Math.round((correct/total)*100);
+  const elapsed = Math.floor((Date.now()-startTime)/1000);
+  const m=Math.floor(elapsed/60), s=elapsed%60;
+  document.getElementById('examScreen').style.display='none';
+  document.getElementById('examResult').style.display='block';
+  document.getElementById('rScore').textContent=`${score} pts`;
+  const grades = [{t:90,g:'Swarajya Master 🏆',msg:'Exceptional! You are a true Historian of Swarajya. Shivaji Maharaj would be proud!'},{t:75,g:'History Scholar ⚔',msg:'Excellent work! Your knowledge of Maratha history is impressive.'},{t:60,g:'Maratha Learner 🛡',msg:'Good effort! Keep studying — great warriors always keep learning.'},{t:40,g:'Apprentice 📜',msg:'A good start! Read more about each character and fort to improve.'},{t:0,g:'Beginner 🌱',msg:'Every legend starts somewhere. Review the Warriors and Forts sections and try again!'}];
+  const grade = grades.find(g=>pct>=g.t);
+  document.getElementById('rGrade').textContent=grade.g;
+  document.getElementById('rMsg').textContent=grade.msg;
+  document.getElementById('rCorrect').textContent=correct;
+  document.getElementById('rWrong').textContent=wrong;
+  document.getElementById('rTime').textContent=`${m}:${String(s).padStart(2,'0')}`;
+  // Review section
+  document.getElementById('reviewSection').innerHTML = `
+    <div style="font-family:'Cinzel',serif;font-size:.65rem;letter-spacing:3px;color:var(--tdim);text-transform:uppercase;text-align:center;margin-bottom:1rem">Review Your Answers</div>
+    ${questions.map((q,i)=>{
+      const ua = examConfig.userAnswers ? examConfig.userAnswers[i] : -1;
+      return `<div style="background:var(--d3);border:1px solid var(--border);padding:1rem;margin-bottom:.6rem;border-left:3px solid ${true?'var(--border)':'var(--red)'}">
+        <div style="font-size:.82rem;color:#fff;margin-bottom:.4rem">${i+1}. ${q.q}</div>
+        <div style="font-size:.78rem;color:var(--saffron)">✓ Correct: ${String.fromCharCode(65+q.ans)}) ${q.opts[q.ans]}</div>
+      </div>`;
+    }).join('')}
+  `;
+}
+
+function downloadResult() {
+  const {questions,correct,wrong,score,type} = examConfig;
+  const total = questions.length, pct = Math.round((correct/total)*100);
+  const report = `SHIVNYANAM — EXAM RESULT\n${'='.repeat(40)}\nExam Type: ${EXAM_CONFIGS[type]?.label||type}\nDate: ${new Date().toLocaleDateString()}\n${'='.repeat(40)}\nScore: ${score} points\nCorrect: ${correct}/${total} (${pct}%)\nWrong: ${wrong}\n${'='.repeat(40)}\nQUESTION REVIEW:\n\n${questions.map((q,i)=>`${i+1}. ${q.q}\n   Correct Answer: ${String.fromCharCode(65+q.ans)}) ${q.opts[q.ans]}`).join('\n\n')}\n\n${'='.repeat(40)}\nJay Shivaji! Jay Bhavani! 🏆\nShivnyanam — शिवज्ञानम्`;
+  const blob = new Blob([report],{type:'text/plain'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`Shivnyanam_Exam_Result.txt`; a.click();
+  toast('Result Saved!','Exam report downloaded successfully.');
+}
+
+/* ═══ EXPORT DATA ═══ */
+function exportData() {
+  const blob = new Blob([JSON.stringify(DB,null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`shivnyanam_data_${new Date().toISOString().split('T')[0]}.json`; a.click();
+  toast('Data Exported!','JSON backup downloaded successfully.');
+}
+
+/* ═══ TOAST ═══ */
+let toastTimer;
+function toast(title, text) {
+  clearTimeout(toastTimer);
+  document.getElementById('toastTitle').textContent=title;
+  document.getElementById('toastText').textContent=text;
+  const el=document.getElementById('toast'); el.classList.add('show');
+  toastTimer=setTimeout(()=>el.classList.remove('show'),3500);
+}
+
+/* ═══ KEYBOARD SHORTCUTS ═══ */
+document.addEventListener('keydown', e=>{
+  if(e.key==='Escape'){closeModal();closeConfirm();}
+});
+
+/* ═══ LOGIN SYSTEM ═══ */
+// 🔐 Password बदलायचं असेल तर खालची line edit करा:
+const ADMIN_PASSWORD = 'ShivajiMaharaj1674';
+const SESSION_KEY = 'shivnyanam_admin_auth';
+let loginAttempts = 0;
+const MAX_ATTEMPTS = 5;
+
+function checkAuth() {
+  const session = sessionStorage.getItem(SESSION_KEY);
+  if(session === 'authenticated') {
+    document.getElementById('loginOverlay').classList.add('hidden');
+    document.getElementById('logoutBtn').classList.remove('hidden');
+  } else {
+    document.getElementById('loginOverlay').classList.remove('hidden');
+    document.getElementById('logoutBtn').classList.add('hidden');
+    setTimeout(()=>document.getElementById('loginInput').focus(), 100);
+  }
+}
+
+function doLogin() {
+  const input = document.getElementById('loginInput');
+  const val = input.value;
+  const errEl = document.getElementById('loginError');
+  const attEl = document.getElementById('loginAttempts');
+
+  if(!val) { errEl.textContent = 'Password enter करा.'; return; }
+
+  if(loginAttempts >= MAX_ATTEMPTS) {
+    errEl.textContent = '❌ जास्त चुकीचे attempts. Page refresh करा.';
+    input.disabled = true;
+    document.querySelector('.login-btn').disabled = true;
+    return;
+  }
+
+  if(val === ADMIN_PASSWORD) {
+    sessionStorage.setItem(SESSION_KEY, 'authenticated');
+    loginAttempts = 0;
+    errEl.textContent = '';
+    attEl.textContent = '';
+    input.classList.remove('shake');
+    document.getElementById('loginOverlay').classList.add('hidden');
+    document.getElementById('logoutBtn').classList.remove('hidden');
+    toast('Welcome! 🏆', 'Jay Shivaji! Admin panel unlock झाला.');
+  } else {
+    loginAttempts++;
+    input.value = '';
+    input.classList.remove('shake');
+    void input.offsetWidth; // reflow for animation restart
+    input.classList.add('shake');
+    const remaining = MAX_ATTEMPTS - loginAttempts;
+    errEl.textContent = '❌ चुकीचा password!';
+    attEl.textContent = remaining > 0 ? `${remaining} attempts शिल्लक आहेत.` : '';
+    if(remaining === 0) {
+      errEl.textContent = '❌ जास्त चुकीचे attempts. Page refresh करा.';
+      input.disabled = true;
+      document.querySelector('.login-btn').disabled = true;
+    }
+    setTimeout(()=>input.focus(), 100);
+  }
+}
+
+function doLogout() {
+  sessionStorage.removeItem(SESSION_KEY);
+  document.getElementById('logoutBtn').classList.add('hidden');
+  document.getElementById('loginInput').value = '';
+  document.getElementById('loginInput').disabled = false;
+  document.querySelector('.login-btn').disabled = false;
+  document.getElementById('loginError').textContent = '';
+  document.getElementById('loginAttempts').textContent = '';
+  loginAttempts = 0;
+  checkAuth();
+}
+
+/* ═══ INIT ═══ */
+loadDB();
+updateDash();
+document.getElementById('examTypeDesc').textContent=EXAM_CONFIGS.quick.desc;
+checkAuth();
+</script>
+</body>
+</html>
